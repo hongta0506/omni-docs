@@ -2,7 +2,7 @@
 
 > Scope: Camoufox worker containers for Facebook / Instagram / TikTok (crawler + customer login + auto-post).
 > Status: **DRAFT — decisions locked, implementation not started.**
-> This document is the contract for `internal/docker`, `internal/mcp`, `internal/channels`, `internal/profile`.
+> This document is the contract for `internal/docker`, `internal/mcp`, `internal/channel`, `internal/profile`.
 
 ---
 
@@ -364,5 +364,5 @@ from that path; it never writes back.
    shape and rotation story; host keys must be pinned either way.
 3. **Where the SSH control host lives** — does `omni-core` run on the control host, or does a small proxy agent
    relay? A hung SSH must never block the API server's goroutines.
-3. Who owns proxy procurement/renewal — is there an existing proxy-manager service, or does `internal/profile`
+4. Who owns proxy procurement/renewal — is there an existing proxy-manager service, or does `internal/profile`
    own it?
