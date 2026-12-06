@@ -57,6 +57,8 @@
 
 ## Bổ Sung Endpoints Thực Tế (`omni-core/internal/marketing/interfaces/http/`, 2026-12 Audit)
 
-- **Social Posts CRUD:** `social_post_handler.go`, `social_posts_handler.go` (`#1995`)
+- **Social Posts CRUD & Cookie Session (`#1995`):** `GET /api/v1/social/posts`, `POST /api/v1/social/posts`, `PATCH /api/v1/social/posts/{id}`, `DELETE /api/v1/social/posts/{id}`, `POST /api/v1/social-post/session` (`social_post_handler.go`, `social_posts_handler.go`)
+- **Competitor Spy, AI Content Studio & Auto-Post UI (Camoufox):** Xem [`./specs/COMPETITOR-SPY-CONTENT-AUTOPOST-CAMOUFOX-SPEC.md`](./specs/COMPETITOR-SPY-CONTENT-AUTOPOST-CAMOUFOX-SPEC.md) và [`./specs/CAMOUFOX-CRM-UI-DESIGN-SPEC.md`](./specs/CAMOUFOX-CRM-UI-DESIGN-SPEC.md)
 - **Care Sessions & Listening:** `/api/v1/automation/care-sessions`, `/api/v1/automation/care-sessions/{listen,listening-pairs,listen-settings,listen-status}`
 - **Broadcasts, Sequences, Blocks & Triggers:** `/api/v1/automation/broadcasts/{count-preview,group-options}`, `/api/v1/automation/broadcasts/{id}/{activate,count,pause}`, `/api/v1/automation/sequences/{id}/{preview,stats}`, `/api/v1/automation/block-folders`, `/api/v1/automation/template-folders`, `/api/v1/automation/triggers/{id}/contacts/{contactId}/{advance,resume}`
+- **MCP Tools (`crm_marketing_*` — 13 tools):** Xem [`../07-aiagent/specs/UNIFIED-CRM-MCP-FULL-SYSTEM-SPEC.md`](../07-aiagent/specs/UNIFIED-CRM-MCP-FULL-SYSTEM-SPEC.md) (§5.6).

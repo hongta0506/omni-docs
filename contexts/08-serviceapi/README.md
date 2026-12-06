@@ -24,6 +24,7 @@
 | [`api-mapping.md`](./api-mapping.md) | Bảng ánh xạ API thống nhất (40 routes): Service API & Analytics SLA. |
 | [`legacy-mapping/mapping-service-api-and-analytics.md`](./legacy-mapping/mapping-service-api-and-analytics.md) | *(Legacy)* Ánh xạ thiết kế ban đầu cho Service API, HMAC & Analytics SLA. |
 | [`analytics-reporting-cqrs-spec.md`](./analytics-reporting-cqrs-spec.md) / [`overview-report-contract-alignment-spec.md`](./overview-report-contract-alignment-spec.md) / [`reports-menu-and-analytics-spec.md`](./reports-menu-and-analytics-spec.md) | Đặc tả CQRS báo cáo & hợp đồng API các màn hình Reports/Analytics. |
+| [`UNIFIED-CRM-MCP-FULL-SYSTEM-SPEC.md`](../07-aiagent/specs/UNIFIED-CRM-MCP-FULL-SYSTEM-SPEC.md) | Hợp nhất 5 tools `zcrm.*` Agent Hands (`/api/v1/service/*`) và 7 tools `crm_analytics_*` vào Unified CRM MCP Engine (`SPEC-ARCH-MCP-FULL-001`). |
 | [`repository-port.md`](./repository-port.md) | Đặc tả Interface Repository tầng Domain & Bun ORM queries. |
 | [`usecases.md`](./usecases.md) | Đặc tả Use Cases & BDD Scenarios (Given-When-Then): HMAC-SHA256, Anti-Replay, IP Whitelist, Webhook Backoff, SLA Breach Engine. |
 | [`workflows.md`](./workflows.md) | Sơ đồ luồng nghiệp vụ Mermaid: Sequence HMAC Ingestion, Sequence Webhook Outbound Retry, State Machine SLA First Response Time. |
