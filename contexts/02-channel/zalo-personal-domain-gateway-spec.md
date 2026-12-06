@@ -238,3 +238,9 @@ type ZaloPersonalGatewayClient interface {
    Tạo record `zalo_group_scans` trạng thái `running` -> đẩy job vào worker pool chạy ngầm gọi Gateway -> cập nhật số lượng thành viên quét được.
 4. **Ensure Conversation**:
    Hàm `EnsureFriendConversation` phải gọi `ConversationService.EnsureByUID` trong BC Conversation để tạo record thật trong `conversations`, không được tự ý `uuid.New().String()`.
+
+---
+
+## 6. Tài liệu liên quan
+
+- [Đặc tả đồng bộ lịch sử tin nhắn từ điện thoại Zalo (`transfer-sync-v2` / CMD 590/591)](./zalo-phone-history-sync-spec.md) — Đối chiếu giao thức `CMD 590/591`, `CMD 601 act_type="transfer_sync2"`, `libzproto` E2EE, giải nén `zstd` và Protobuf `ConvSyncChunk` / `SyncChunk` để port sang Go (`pkg/zcago`).
