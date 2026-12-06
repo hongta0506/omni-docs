@@ -37,6 +37,9 @@
 | [`specs/ZALO-GROUP-MEMBER-SCRAPING-AUTOMATION-SPEC.md`](./specs/ZALO-GROUP-MEMBER-SCRAPING-AUTOMATION-SPEC.md) | Đặc tả tự động quét thành viên nhóm Zalo sang Lead CRM. |
 | [`specs/MULTI-CHANNEL-BROWSER-WORKER-SPEC.md`](./specs/MULTI-CHANNEL-BROWSER-WORKER-SPEC.md) | Đặc tả worker trình duyệt đa kênh Camoufox (FB/IG/TikTok, SSH nodes, dynamic pool). |
 | [`specs/STOREFRONT-WEBCHAT-CHANNEL-SPEC.md`](./specs/STOREFRONT-WEBCHAT-CHANNEL-SPEC.md) | Đặc tả kênh Webchat Storefront (`wc_token`, SSE stream, AI auto-reply & visitor sync). |
+| [`specs/LINE-PERSONAL-GATEWAY-LINEJS-SPEC.md`](./specs/LINE-PERSONAL-GATEWAY-LINEJS-SPEC.md) | **Phase 1 — LINE Personal Sidecar (`omni-gateway-line` + `@evex-dev/linejs`)**: Kiến trúc tách service Connect-RPC, QR + 6-digit PIN, E2EE (Letter Sealing), OBS Media, AES-256-GCM session vault và Sticky Proxy. |
+| [`specs/LINE-OA-OFFICIAL-API-SPEC.md`](./specs/LINE-OA-OFFICIAL-API-SPEC.md) | **Phase 2 (Planned) — LINE Official Account (`line_oa`)**: Kiến trúc Go Native dùng Messaging API v2, `X-Line-Signature`, Redis `replyToken` vs Push quota và `OfficialInboundForwarder`. |
+| [`ADR-LINE-DUAL-CHANNEL-AND-SIDECAR-GATEWAY.md`](../../architecture/adrs/ADR-LINE-DUAL-CHANNEL-AND-SIDECAR-GATEWAY.md) | ADR chốt hướng tách Sidecar Node 24 (`@evex-dev/linejs`) cho LINE Cá nhân vs Go Native cho LINE OA (kèm lý do loại `LineApiGo` / `line-selfbot`). |
 | [`telegram-personal-full-spec.md`](./telegram-personal-full-spec.md) / [`telegram-personal-gateway-spec.md`](./telegram-personal-gateway-spec.md) | Ma trận parity tính năng Telegram Personal và kiến trúc daemon MTProto `gotd/td`. |
 | [`zalo-phone-history-sync-spec.md`](./zalo-phone-history-sync-spec.md) | Đặc tả khôi phục lịch sử Zalo từ điện thoại (`transfer-sync-v2`, CMD 590/591). |
 

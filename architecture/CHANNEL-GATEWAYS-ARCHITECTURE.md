@@ -434,3 +434,20 @@ Khác với Zalo OA sử dụng webhook HTTP từ Zalo Developer Portal, **Zalo 
 4. **Realtime Broadcast**:
    - Gateway đẩy tin nhắn hệ thống vào hub WebSocket (`chat:message`).
    - Frontend (`message-bubble.vue`) nhận `content_type === 'system'` và render dạng badge chip nằm giữa dòng thời gian (system notification pill), không render dạng bubble tin nhắn thông thường.
+
+---
+
+## 10. LINE Dual-Channel Integration (LINE Personal Sidecar vs LINE Official Account)
+
+> **ADR:** [`ADR-LINE-DUAL-CHANNEL-AND-SIDECAR-GATEWAY.md`](./adrs/ADR-LINE-DUAL-CHANNEL-AND-SIDECAR-GATEWAY.md)  
+> **Phase 1 Spec (LINE Personal):** [`LINE-PERSONAL-GATEWAY-LINEJS-SPEC.md`](../contexts/02-channel/specs/LINE-PERSONAL-GATEWAY-LINEJS-SPEC.md)  
+> **Phase 2 Blueprint (LINE OA):** [`LINE-OA-OFFICIAL-API-SPEC.md`](../contexts/02-channel/specs/LINE-OA-OFFICIAL-API-SPEC.md)
+
+Tương tự Zalo và WhatsApp, LINE được tách thành hai kênh độc lập ngay từ đầu:
+
+| Đặc tính | LINE Personal (`line_personal` — Phase 1) | LINE Official Account (`line_oa` — Phase 2) |
+|---|---|---|
+| **Kiến trúc runtime** | **Sidecar Node 24 tách biệt (`omni-gateway-line`)** chạy `@evex-dev/linejs` v3.6.x, giao tiếp `omni-core` qua Connect-RPC | **Go Native trong `omni-core`** (`internal/channel/infrastructure/lineoa/`) + `OfficialInboundForwarder` |
+| **Xác thực & Phiên** | QR + **PIN 6 chữ số** (`onPincodeRequest`), TokenV3 + khóa Curve25519 E2EE lưu mã hóa AES-256-GCM trong Postgres (`line_personal_sessions`) | Messaging API v2 (`channel_secret` HMAC-SHA256 + `channel_access_token`) |
+| **Proxy & Bảo vệ** | Bắt buộc Sticky Proxy 1-1 qua `egress_bindings` (fail-closed) + outbound queue jitter | Không cần proxy |
+| **Tối ưu chi phí** | Miễn phí gửi tin (chỉ tốn chi phí proxy/sidecar) | Ưu tiên dùng `replyToken` lưu trên Redis (TTL ~50s, `GETDEL` single-use) trước khi fallback sang Push quota |

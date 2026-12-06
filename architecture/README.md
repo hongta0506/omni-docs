@@ -42,6 +42,7 @@ Hệ thống tài liệu kiến trúc kỹ thuật xuyên suốt toàn nền t�
 |---|---|
 | [`ADR-FRONTEND-WORKSPACE-VS-SEPARATE-APP.md`](./adrs/ADR-FRONTEND-WORKSPACE-VS-SEPARATE-APP.md) | Phân ranh giới CRM Website workspace (`omni-web-next`) vs Storefront công khai (`omni-storefront`). |
 | [`ADR-STOREFRONT-BC-VS-SEPARATE-SERVICE.md`](./adrs/ADR-STOREFRONT-BC-VS-SEPARATE-SERVICE.md) | Đặt Storefront làm Bounded Context 09 trong `omni-core` trước khi tách service. |
+| [`ADR-LINE-DUAL-CHANNEL-AND-SIDECAR-GATEWAY.md`](./adrs/ADR-LINE-DUAL-CHANNEL-AND-SIDECAR-GATEWAY.md) | Tách sidecar Node 24 (`omni-gateway-line` + `@evex-dev/linejs`) cho LINE Cá nhân và Go Native cho LINE OA. |
 | [`ADR-LEAD-VS-CUSTOMER-LIFECYCLE-SPEC.md`](./adrs/ADR-LEAD-VS-CUSTOMER-LIFECYCLE-SPEC.md) | Phân tách vòng đời Lead vs Customer Golden Record. |
 | [`BOUNDED-CONTEXT-BC7-AIAGENT-VS-BC8-SERVICEAPI.md`](./adrs/BOUNDED-CONTEXT-BC7-AIAGENT-VS-BC8-SERVICEAPI.md) | Ranh giới giữa AI Agent (`07-aiagent`) và Service API (`08-serviceapi`). |
 
@@ -49,7 +50,7 @@ Hệ thống tài liệu kiến trúc kỹ thuật xuyên suốt toàn nền t�
 
 ## 4. Đặc Tả Chuyên Sâu Theo Bounded Context (`contexts/<bc>/specs/`)
 
-- **Channel (`02-channel`):** [`ZALO-GROUP-MEMBER-SCRAPING-AUTOMATION-SPEC.md`](../contexts/02-channel/specs/ZALO-GROUP-MEMBER-SCRAPING-AUTOMATION-SPEC.md), [`MULTI-CHANNEL-BROWSER-WORKER-SPEC.md`](../contexts/02-channel/specs/MULTI-CHANNEL-BROWSER-WORKER-SPEC.md), [`STOREFRONT-WEBCHAT-CHANNEL-SPEC.md`](../contexts/02-channel/specs/STOREFRONT-WEBCHAT-CHANNEL-SPEC.md)
+- **Channel (`02-channel`):** [`ZALO-GROUP-MEMBER-SCRAPING-AUTOMATION-SPEC.md`](../contexts/02-channel/specs/ZALO-GROUP-MEMBER-SCRAPING-AUTOMATION-SPEC.md), [`MULTI-CHANNEL-BROWSER-WORKER-SPEC.md`](../contexts/02-channel/specs/MULTI-CHANNEL-BROWSER-WORKER-SPEC.md), [`STOREFRONT-WEBCHAT-CHANNEL-SPEC.md`](../contexts/02-channel/specs/STOREFRONT-WEBCHAT-CHANNEL-SPEC.md), [`LINE-PERSONAL-GATEWAY-LINEJS-SPEC.md`](../contexts/02-channel/specs/LINE-PERSONAL-GATEWAY-LINEJS-SPEC.md), [`LINE-OA-OFFICIAL-API-SPEC.md`](../contexts/02-channel/specs/LINE-OA-OFFICIAL-API-SPEC.md)
 - **Customer (`03-customer`):** [`CUSTOMER-APPOINTMENT-SCHEDULING-SPEC.md`](../contexts/03-customer/specs/CUSTOMER-APPOINTMENT-SCHEDULING-SPEC.md)
 - **Conversation (`04-conversation`):** 10 specs về Chat Filter, Unread Count, Media Rendering/Queue/Picker, Forwarding, Reaction Sync, Quote/Reply Sync, Read Receipts, Human Takeover Lease ([`contexts/04-conversation/README.md`](../contexts/04-conversation/README.md)).
 - **AI Agent (`07-aiagent`):** 10 specs về Agent Hands MCP, Floating Copilot Widget, Inbound Debounce & Re-engagement, Translation Flow, Copilot RAG & Action Harness, GoSO UI/Migration/Bridge/Dual-Transport ([`contexts/07-aiagent/README.md`](../contexts/07-aiagent/README.md)).

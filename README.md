@@ -142,6 +142,8 @@ Omni Core là **Channel-Agnostic** (hoàn toàn không phụ thuộc vào một 
 | **WhatsApp** | WPPConnect / Baileys Gateway RPC | `internal/channel/infrastructure/whatsapp` | Đang hoạt động (Issue #59) |
 | **Facebook Messenger** | Meta Graph API Webhook | Gateway sidecar | Đang hoạt động |
 | **Webchat Website** | Public HTTP + SSE Stream (`wc_token`) | `internal/channel/application/webchat` | Đang hoạt động |
+| **LINE Cá Nhân** | Sidecar Node 24 (`@evex-dev/linejs`, Connect-RPC, E2EE + QR/PIN) | `omni-gateway-line` + `internal/channel/infrastructure/line` ([Spec](./contexts/02-channel/specs/LINE-PERSONAL-GATEWAY-LINEJS-SPEC.md)) | Planned — Phase 1 |
+| **LINE Official Account (OA)** | LINE Messaging API v2 Webhook + Reply/Push (Go Native) | `internal/channel/infrastructure/lineoa` ([Spec](./contexts/02-channel/specs/LINE-OA-OFFICIAL-API-SPEC.md)) | Planned — Phase 2 |
 | **Egress Proxy Pool** | Quản lý pool proxy dân cư chống khóa tài khoản | `internal/channel` | Đang hoạt động |
 
 ---
