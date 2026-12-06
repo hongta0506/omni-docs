@@ -21,6 +21,7 @@ Hệ thống tài liệu kiến trúc kỹ thuật xuyên suốt toàn nền t�
 | [`PROTOBUF-CONNECT-RPC-SPEC.md`](./PROTOBUF-CONNECT-RPC-SPEC.md) | Chuẩn schema Protobuf, Buf CLI, codegen Go/TS và ánh xạ mã lỗi `connect.Code`. |
 | [`TIERED-STORAGE-CLIENT-EDGE-CACHE-SPEC.md`](./TIERED-STORAGE-CLIENT-EDGE-CACHE-SPEC.md) | Kiến trúc phân tầng lưu trữ 4 lớp (Zero-Raw-Message, IndexedDB Dexie.js, 7-day rolling buffer, OLAP). |
 | [`ROLE-BASED-RESOURCE-QUOTA-AND-USAGE-LIMIT-SPEC.md`](./ROLE-BASED-RESOURCE-QUOTA-AND-USAGE-LIMIT-SPEC.md) | Đặc tả `SPEC-ARCH-QUOTA-001` về hạn mức tài nguyên AI và tài khoản mạng xã hội theo vai trò. |
+| [`INTEGRATION-HUB-AND-CUSTOM-CONNECTOR-SPEC.md`](./INTEGRATION-HUB-AND-CUSTOM-CONNECTOR-SPEC.md) | **Hybrid 3-Tier Integration Hub (`SPEC-ARCH-INTEGRATION-HUB-001`)**: `pkg/fieldmap/` Declarative JSONPath Mapper, Custom ERP/Carrier Connectors + SSRF Guard, Live Dry-Run Sandbox & Layout UI (`/settings/integrations`). |
 | [`STANDARD-GITHUB-ISSUE-SPECIFICATION.md`](./STANDARD-GITHUB-ISSUE-SPECIFICATION.md) | Template chuẩn bắt buộc cho mọi GitHub Issue / PR của Backend và Frontend. |
 
 ---
