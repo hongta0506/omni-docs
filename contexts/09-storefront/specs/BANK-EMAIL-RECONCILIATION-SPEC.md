@@ -1,8 +1,8 @@
 # BANK EMAIL RECONCILIATION SPEC — Đối soát chuyển khoản bằng email
 
 > **Document Code:** `SPEC-STOREFRONT-BANK-RECON-001`
-> **Status:** NOTED / PLANNED — **chưa implement**. Sprint hiện tại chỉ có bank transfer + admin xác nhận tay.
-> **Liên quan:** [PAYMENT-METHODS-ADAPTER-SPEC.md](./PAYMENT-METHODS-ADAPTER-SPEC.md) §4, §5.
+> **Status:** PARTIALLY IMPLEMENTED (2 luồng chưa hợp nhất) — IMAP single-tenant reader (`wire_bankmail.go` / `000131`) & HMAC webhook/review queue (`reconciliation_handler.go` / `000146`) đã có; xem kiến trúc hợp nhất đa tenant + full flow tại [`ECOM-ORDER-LIFECYCLE-LOGISTICS-AND-ADMIN-UI-SPEC.md`](./ECOM-ORDER-LIFECYCLE-LOGISTICS-AND-ADMIN-UI-SPEC.md) (`SPEC-STOREFRONT-ECOM-FLOW-001` §3).
+> **Liên quan:** [PAYMENT-METHODS-ADAPTER-SPEC.md](./PAYMENT-METHODS-ADAPTER-SPEC.md) §4, §5 · [`ECOM-ORDER-LIFECYCLE-LOGISTICS-AND-ADMIN-UI-SPEC.md`](./ECOM-ORDER-LIFECYCLE-LOGISTICS-AND-ADMIN-UI-SPEC.md).
 
 ---
 

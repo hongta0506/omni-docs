@@ -3,7 +3,7 @@
 > Bounded Context thứ 9 của Omni Core. Phụ trách toàn bộ hành trình thương mại tự phục vụ cho **shopper bên ngoài** và vận hành đơn Website trong CRM: giỏ hàng (`cart`), phiên chốt đơn (`checkout`), giữ hàng & tồn kho, mã giảm giá & khuyến mãi (`coupon`, `promotion`, `discount`), đơn hàng Storefront (`order`, `accountorder`, `adminorder`), cấu hình thanh toán/VAT, và đối soát chuyển khoản ngân hàng (`reconciliation`, `bankmail`).
 >
 > **Trạng thái:** **ĐÃ TRIỂN KHAI** (`omni-core/internal/storefront/`).
-> **Đặc tả kiến trúc tham chiếu:** [`specs/STOREFRONT-BC9-SPEC.md`](./specs/STOREFRONT-BC9-SPEC.md), [`specs/STOREFRONT-COUPON-VOUCHER-SPEC.md`](./specs/STOREFRONT-COUPON-VOUCHER-SPEC.md), [`specs/BANK-EMAIL-RECONCILIATION-SPEC.md`](./specs/BANK-EMAIL-RECONCILIATION-SPEC.md).
+> **Đặc tả kiến trúc tham chiếu:** [`specs/STOREFRONT-BC9-SPEC.md`](./specs/STOREFRONT-BC9-SPEC.md), [`specs/STOREFRONT-COUPON-VOUCHER-SPEC.md`](./specs/STOREFRONT-COUPON-VOUCHER-SPEC.md), [`specs/BANK-EMAIL-RECONCILIATION-SPEC.md`](./specs/BANK-EMAIL-RECONCILIATION-SPEC.md), [`specs/ECOM-ORDER-LIFECYCLE-LOGISTICS-AND-ADMIN-UI-SPEC.md`](./specs/ECOM-ORDER-LIFECYCLE-LOGISTICS-AND-ADMIN-UI-SPEC.md).
 
 ---
 
@@ -36,3 +36,4 @@
 - [`api-mapping.md`](./api-mapping.md) — Danh sách HTTP handlers & endpoints thực tế trong `internal/storefront/interfaces/http/`.
 - [`business-spec.md`](./business-spec.md), [`repository-port.md`](./repository-port.md), [`usecases.md`](./usecases.md), [`workflows.md`](./workflows.md), [`test-matrix.md`](./test-matrix.md) — Đặc tả đầy đủ BC09 Storefront.
 - [`specs/STOREFRONT-BC9-SPEC.md`](./specs/STOREFRONT-BC9-SPEC.md), [`specs/STOREFRONT-COUPON-VOUCHER-SPEC.md`](./specs/STOREFRONT-COUPON-VOUCHER-SPEC.md), [`specs/PAYMENT-METHODS-ADAPTER-SPEC.md`](./specs/PAYMENT-METHODS-ADAPTER-SPEC.md), [`specs/BANK-EMAIL-RECONCILIATION-SPEC.md`](./specs/BANK-EMAIL-RECONCILIATION-SPEC.md) — Các đặc tả chuyên sâu Storefront, Coupon, Payment & Bank Email Reconciliation.
+- [`specs/ECOM-ORDER-LIFECYCLE-LOGISTICS-AND-ADMIN-UI-SPEC.md`](./specs/ECOM-ORDER-LIFECYCLE-LOGISTICS-AND-ADMIN-UI-SPEC.md) (`SPEC-STOREFRONT-ECOM-FLOW-001`) — **Full Flow E-Commerce Storefront**: Hợp nhất Bank Mail đa tenant, Vòng đời đơn 3 trục, Track Logs `storefront_order_events`, Tích hợp Logistics (`GHN`/`GHTK`/`Viettel Post`/`Self-Delivery`) & Thiết kế nút bấm nhân viên CRM.
