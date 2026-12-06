@@ -260,7 +260,9 @@ internal/channel/
 
 ---
 
-## 8. Yêu Cầu Giao Diện Frontend (`omni-web-next` `/channels/line`)
+## 8. Yêu Cầu Giao Diện Frontend (`omni-web-next` & `omni-web` Vue)
+
+> **Bản thiết kế chi tiết Vue 3 + Vuetify 4 (`omni-web`):** Xem [`LINE-CRM-UI-VUE-DESIGN-SPEC.md`](./LINE-CRM-UI-VUE-DESIGN-SPEC.md) (`SPEC-FE-VUE-LINE-001` — route `/settings/channels/line`, cập nhật `ChannelNavTabs.vue` & `src/api/channel-access.ts`).
 
 1. **Màn hình quản lý kênh `/channels/line`** (và link điều hướng từ `/channels` hub):
    - Wizard kết nối 4 bước:
@@ -281,4 +283,4 @@ internal/channel/
 | **Phase 1A** | Contract `line_personal.proto` + dựng service `omni-gateway-line` (Node 24 + `@evex-dev/linejs`, QR + PIN flow, `OmniEncryptedStorage`, sticky proxy `fetch`, inbound/outbound text + E2EE) | `omni-core/api/proto/channel/v1/` + repo `omni-gateway-line` | Test mock/unit + test thật QR/PIN và E2EE text 2 chiều qua proxy; stateless trên disk; pass healthcheck. |
 | **Phase 1B** | Tích hợp Go DDD `omni-core` (`channeltype.LinePersonal`, SQL migrations, `LinePersonalGatewayPort` + `grpc_client`, REST API, AES-256-GCM session vault, Conversation/Socket.IO/DLQ wiring) | `omni-core` (`internal/channel`, `pkg/migrate`) | Pass `verify_agents_rules.sh`, `go test -race ./...` (Postgres + Redis thật), zero `map[string]any` DTO violation. |
 | **Phase 1C** | Media OBS E2EE (`SendMediaMessage` + inbound R2/S3), Reactions, Unsend, Sync Friends / Sync Groups / Group Members → Lead Pool | `omni-gateway-line` + `omni-core` | Ảnh/file E2EE giải mã được & lưu R2/S3 bền vững; unsend/sync idempotent. |
-| **Phase 1D** | Giao diện `/channels/line` (Wizard QR + 6-digit PIN + Sticky Proxy) & badge/message rendering trong `/chat` | `omni-web-next` | Pass `rules-audit`, `typecheck`, `pnpm test`, `lint:ratchet`, `build` + runtime smoke & Playwright/manual E2E. |
+| **Phase 1D** | Giao diện `/channels/line` (`omni-web-next`) & `/settings/channels/line` (`omni-web` Vue theo `SPEC-FE-VUE-LINE-001`): Wizard QR + 6-digit PIN + Sticky Proxy & badge/message rendering trong `/chat` | `omni-web-next` + `omni-web` | Pass build/lint/test (Vitest & Playwright) + runtime smoke & E2E. |

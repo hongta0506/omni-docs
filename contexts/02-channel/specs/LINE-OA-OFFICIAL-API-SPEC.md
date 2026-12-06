@@ -131,3 +131,5 @@ LINE Messaging API cho phép trả lời **miễn phí không giới hạn** khi
 - **`omni-web-next`:**
   - `src/app/(dashboard)/channels/line/oa/page.tsx` (cấu hình Webhook URL, Channel ID, Secret/Token masked, Test Ping & Quota bar)
   - Tái dùng component Unified Inbox `/chat` hiển thị badge `LINE OA` khác biệt với `LINE Cá nhân`.
+- **`omni-web` (Vue 3 + Vuetify 4 — xem chi tiết [`LINE-CRM-UI-VUE-DESIGN-SPEC.md`](./LINE-CRM-UI-VUE-DESIGN-SPEC.md)):**
+  - `/settings/channels/line-oa` (`LineOaAccountsView.vue` + `LineOaQuotaBar.vue`), `use-settings-nav.ts` & cập nhật `src/api/channel-access.ts` (`line_oa`).

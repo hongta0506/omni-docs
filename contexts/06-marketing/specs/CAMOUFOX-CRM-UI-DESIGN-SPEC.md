@@ -5,6 +5,7 @@
 > **Ngôn ngữ giao diện:** Tiếng Việt (mã định danh, route, endpoint giữ nguyên tiếng Anh).  
 > **Tài liệu liên quan:**
 > - [`COMPETITOR-SPY-CONTENT-AUTOPOST-CAMOUFOX-SPEC.md`](./COMPETITOR-SPY-CONTENT-AUTOPOST-CAMOUFOX-SPEC.md) (`SPEC-MKT-SPY-AUTOPOST-001`)
+> - [`CAMOUFOX-CRM-UI-VUE-DESIGN-SPEC.md`](./CAMOUFOX-CRM-UI-VUE-DESIGN-SPEC.md) (`SPEC-FE-VUE-CAMOUFOX-001` — bản parity Vue 3 + Vuetify 4 cho `omni-web`)
 > - [`MULTI-CHANNEL-BROWSER-WORKER-SPEC.md`](../../02-channel/specs/MULTI-CHANNEL-BROWSER-WORKER-SPEC.md)
 > - [`FRONTEND-NAV-LAYOUT-SPEC.md`](../../../architecture/FRONTEND-NAV-LAYOUT-SPEC.md)
 > - [`FRONTEND-NEXTJS-ARCHITECTURE-SPEC.md`](../../../architecture/FRONTEND-NEXTJS-ARCHITECTURE-SPEC.md)
@@ -51,7 +52,7 @@ Mọi route Camoufox phải được khai báo trong `src/config/navigation.ts` 
 
 > [!WARNING] Visual Reference Errata — Đính chính 6 Mockup (`01`–`06`) trước khi code Frontend
 > 6 ảnh JPG trong `../assets/camoufox-ui/` là **visual reference** cho bố cục & luồng nghiệp vụ. Coding agents **không copy cứng** các chi tiết sinh nhầm bởi ảnh mẫu sau đây:
-> 1. **`01-channel-connect-novnc-drawer.jpg`**: Không hiển thị raw proxy IP (ví dụ `14.161.22.88`) hoặc credential cho User thường — chỉ hiển thị nhãn/vị trí proxy đã mask; thay phần text QR bị méo bằng iframe/canvas noVNC thật + polling `GET /api/v1/channel/browser/login-sessions/{id}`.
+> 1. **`01-channel-instagram-tiktok-novnc.jpg`**: Không hiển thị raw proxy IP (ví dụ `14.161.22.88`) hoặc credential cho User thường — chỉ hiển thị nhãn/vị trí proxy đã mask; thay phần text QR bị méo bằng iframe/canvas noVNC thật + polling `GET /api/v1/channel/browser/login-sessions/{id}`.
 > 2. **`02-channel-browser-workers-admin.jpg`**: Dung lượng RAM node (không hardcode `/ 30.0 GB`) và `containerLimit` phải đọc động từ `GET /api/v1/channel/browser/nodes`; ngưỡng tô cam/cảnh báo RAM Camoufox áp dụng ở mức **`> 400 MB`** (không tô cam mốc `380 MB`).
 > 3. **`03-marketing-crawler-sharding-proof.jpg`**: Card hệ thống bên trái chỉ hiển thị `crawler_accounts` (`fb_crawl_*`, `ig_crawl_*`, `tk_crawl_*`), còn target đối thủ (`@doi_thu_*`) nằm ở bảng `target_assignments`; `ProofViewerModal` lấy đúng platform/account từ `GET /api/v1/channel/browser/jobs/{id}/proof` (không trộn label `crawler-ig-1` vào job Facebook/TikTok).
 > 4. **`04-settings-containers-reconciliation.jpg`**: Giữ đúng thông số RAM theo `ContainerSpec` (`1g` cho `login`, theo cấu hình node/purpose cho `crawl`/`post`, không hoán đổi); tuyệt đối không đưa `zalo_oa_03`/`zalo_pro_02` hoặc nhãn `TTL 24/7` vào bảng container Camoufox (chỉ dùng `TTL 90m` / `20m` / idle reaper).

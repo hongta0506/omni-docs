@@ -244,9 +244,12 @@ Tuân thủ [`AGENTS.md`](../../../AGENTS.md) §2.1 & Gate Check 21 (không tr�
 
 ---
 
-## 7. Hợp Đồng Giao Diện CRM (`omni-web-next`) & Checklist Đối Chiếu Design
+## 7. Hợp Đồng Giao Diện CRM (`omni-web-next` & `omni-web`) & Checklist Đối Chiếu Design
 
-> **Đặc tả giao diện đã chốt (6 màn hình + mockup Stonekitlabs CRM):** Xem chi tiết tại [`CAMOUFOX-CRM-UI-DESIGN-SPEC.md`](./CAMOUFOX-CRM-UI-DESIGN-SPEC.md) (`SPEC-FE-CAMOUFOX-UI-001`) kèm ảnh mockup trong [`../assets/camoufox-ui/`](../assets/camoufox-ui/).
+> **Đặc tả giao diện đã chốt (6 màn hình + mockup Stonekitlabs CRM):**
+> - **Next.js (`omni-web-next`):** [`CAMOUFOX-CRM-UI-DESIGN-SPEC.md`](./CAMOUFOX-CRM-UI-DESIGN-SPEC.md) (`SPEC-FE-CAMOUFOX-UI-001`)
+> - **Vue 3 + Vuetify 4 (`omni-web`):** [`CAMOUFOX-CRM-UI-VUE-DESIGN-SPEC.md`](./CAMOUFOX-CRM-UI-VUE-DESIGN-SPEC.md) (`SPEC-FE-VUE-CAMOUFOX-001` — dùng chung 100% API `omni-core`, giữ sidebar `DefaultLayout.vue` / `use-settings-nav.ts` theo `#251` và dùng top-level `/social/*` để không đụng `/marketing` CE/EE)
+> - Ảnh tham chiếu tại [`../assets/camoufox-ui/`](../assets/camoufox-ui/).
 
 ### 7.1 Bản đồ màn hình cần có trong `omni-web-next`
 1. **Hạ tầng Worker & Profile (đang hoàn thiện ở GitLab `#784` cho Màn hình 1–4):**
@@ -282,4 +285,4 @@ Tuân thủ [`AGENTS.md`](../../../AGENTS.md) §2.1 & Gate Check 21 (không tr�
 | **Phase S2** | Competitor Spy (`<next_version>` migration cho `competitor_targets`, `spy_posts`, `spy_post_snapshots` sau khi kiểm tra `origin/staging`; Stage 1 Deterministic Parser cho FB/IG/TikTok, mirror media R2/S3, `viral_score`, API CRUD/Crawl) | `omni-core` (`BC 6` + `BC 2` bridge) |
 | **Phase S3** | AI Content Studio & Approval (`<next_version>` migration cho `content_briefs` + mở rộng `social_posts`, Stage 2 AI Enrichment + Multi-Platform Rewrite từ `BC 7` & `BC 5` kèm `similarity_score`, API `/api/v1/social/posts` duyệt/đăng/proof, Scheduler `FOR UPDATE SKIP LOCKED` → `PostRunner` + `proof_media_url`) | `omni-core` (`BC 6` + `BC 7` + `BC 10`) |
 | **Phase S4** | Seeding có kiểm soát (`crawler_accounts` comment/reaction có delay `5–45m` & daily cap) + Post-publish `T+24h`/`T+72h` tracking & đối chiếu bài Spy gốc | `omni-core` (`BC 6` + `BC 2`) |
-| **Phase S5** | Frontend CRM hoàn chỉnh trên `omni-web-next`: `#784` cho Màn hình 1–4 & Phase S5A/S5B cho Màn hình 5 (`/social/spy`) + Màn hình 6 (`/social/posts` Side-by-Side Studio, Approval, Calendar, Proof Lightbox, đồng bộ `/api/v1/social/posts`) | `omni-web-next` |
+| **Phase S5** | Frontend CRM hoàn chỉnh trên `omni-web-next` (`#784` cho Màn hình 1–4 & Phase S5A/S5B `#785`/`#786`) và bản parity Vue 3 + Vuetify 4 trên `omni-web` (Phases V1–V3 theo `SPEC-FE-VUE-CAMOUFOX-001`, dùng chung 100% API `/api/v1/channel/browser/*`, `/api/v1/marketing/spy/*`, `/api/v1/social/posts`) | `omni-web-next` + `omni-web` |
