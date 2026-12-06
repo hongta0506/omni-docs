@@ -45,9 +45,16 @@
 
 ---
 
-## Bổ Sung Endpoints Thực Tế (`omni-core/internal/serviceapi/interfaces/http/`, 2026-12 Audit)
+## 3. Bổ Sung Đầy Đủ Endpoints Thực Tế (`omni-core/internal/serviceapi/interfaces/http/`, Kiểm Toán 2026-12-06)
 
-- **DLQ Admin & Ops Approval:** `/api/v1/admin/dlq`, `/api/v1/admin/dlq/redrive-all`, `ops_approval_handler.go`
-- **Analytics & Reports:** `/api/v1/analytics/{overview,conversion-funnel,conversions,custom,response-time,sla,sla/schedule,team-performance}`, `/api/v1/analytics/agents/scorecard{/export}`, `/api/v1/analytics/conversations/analyze-stream`
-- **Saved & Export Reports:** `/api/v1/reports/{appointments,audit,automation,contacts,crm-usage,engagement,export,lead-pool,messages,nick-fleet,overview,pipeline,sales-performance}`, `/api/v1/saved-reports/{id}/run`, `/api/v1/dashboard/export-excel`
-- **Service Credentials, Kill Switch & MCP:** `/api/v1/service/credentials/{id}/kill-switch`, `mcp_tools_handler.go`, `retail_search_handler.go`, `whoami_handler.go`
+> Tổng thực tế trên `staging`: **80 `HandleFunc` (`71` unique `Method + Path`)** + Connect-RPC `AnalyticsService` & `ServiceApiService`.
+
+| Nhóm Nghiệp Vụ | Method & Endpoints Thực Tế | Mô Tả |
+|---|---|---|
+| **Agent Hands & Service Retail / Deals Gateway** | `POST /api/v1/service/customer-leads/lookup`, `POST /api/v1/service/quotes/propose`, `POST /api/v1/service/orders`, `PUT /api/v1/service/leads/status`, `POST /api/v1/service/leads/assign`, `GET /api/service/v1/{deals,pricebook,products,quotes}`, `POST /api/service/v1/{agent-write,deals,deals/{id}/transition,deals/{id}/win_propose,deals/{id}/win_propose/approve,deals/{id}/lose_propose,messages/channel-preview}`, `POST /api/v1/service-operations/{id}/{approve,reject}` | 5 tool Agent Hands REST (`mcp_tools_handler.go`), Service Retail Deals API & luồng duyệt tác vụ (`ops_approval_handler.go`) |
+| **Service Credentials, Kill-Switch & Webhooks** | `POST /api/v1/service/credentials/{id}/kill-switch`, `POST /api/v1/service/credentials/{id}/revoke`, `GET/POST/PUT/DELETE /api/v1/service/webhooks/{id}`, `GET /api/v1/service/webhooks/{id}/deliveries`, `POST /api/v1/service/webhooks/{id}/{reactivate,rotate-secret,test}`, `GET/POST /api/v1/service-events/types`, `GET /api/v1/config`, `GET /api/v1/search` | Cấp phát Credential, ngắt khẩn cấp theo Key, xoay secret webhook & xem event catalog |
+| **Analytics & Real-time SLA / Scorecards** | `GET /api/v1/analytics/{overview,conversion-funnel,conversions,response-time,sla,team-performance,agents/scorecard,agents/scorecard/export}`, `GET /analytics/response-time`, `PUT /api/v1/analytics/sla/schedule`, `POST /api/v1/analytics/custom`, `POST /api/v1/analytics/conversations/analyze-stream` | Báo cáo SLA, phễu chuyển đổi, chấm điểm đội sales / AI agents & stream phân tích |
+| **13 Reports Modules & Saved Reports** | `GET /api/v1/reports/{appointments,audit,automation,contacts,crm-usage,engagement,export,lead-pool,messages,nick-fleet,overview,pipeline,sales-performance}`, `GET/POST/DELETE /api/v1/saved-reports/{id}`, `POST /api/v1/saved-reports/{id}/run`, `GET /api/v1/dashboard/{metrics,export-excel}` | Đầy đủ báo cáo vận hành CRM & báo cáo lưu sẵn |
+| **DLQ Admin & Prometheus Metrics** | `GET /api/v1/admin/dlq`, `POST /api/v1/admin/dlq/redrive-all`, `GET /metrics` | Hàng đợi tin nhắn lỗi toàn sàn & exporter Prometheus |
+
+- **Tích hợp 7 MCP Tools (`crm_analytics_*`) + Hợp nhất Facade:** Xem [`../07-aiagent/specs/UNIFIED-CRM-MCP-FULL-SYSTEM-SPEC.md`](../07-aiagent/specs/UNIFIED-CRM-MCP-FULL-SYSTEM-SPEC.md) (§2.5 & §5.8).
