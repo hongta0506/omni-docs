@@ -115,3 +115,11 @@ Câu chữ **bị cấm**:
 
 Log để tra: `SYNC_HISTORY_STARTED/INGESTED/TIMEOUT/FAILED` (có `thread_type`) và `ZALO_OLD_MESSAGES_RECEIVED`
 (số tin mỗi batch, thread type). Grep theo `operation` id trong log là ra toàn bộ vòng đời.
+
+---
+
+## 7. Phân biệt `CMD 510/511` vs Phone-Backed Restore (`transfer-sync-v2` / `CMD 590/591`)
+
+`CMD 510/511` (`RequestOldMessages`) chỉ đọc từ buffer tạm phía server Zalo nên nhiều cuộc hội thoại DM cũ vẫn trả rỗng. Để kéo lịch sử trực tiếp từ điện thoại (bấm **"ĐỒNG BỘ NGAY"** trên app Zalo mobile, giải mã `libzproto` + giải nén `zstd` + decode Protobuf `ConvSyncChunk` / `SyncChunk`), xem đặc tả giao thức đầy đủ tại:
+
+- [`contexts/02-channel/zalo-phone-history-sync-spec.md`](../contexts/02-channel/zalo-phone-history-sync-spec.md) (tracking issue `hongta0506/omni-core#2005`).

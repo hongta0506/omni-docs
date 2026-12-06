@@ -45,6 +45,13 @@
 | **6. Marketing & Automation** | [`contexts/06-marketing/`](./contexts/06-marketing/) | 84 | Tags, Broadcast campaigns, Sequences nuôi dưỡng, Automation |
 | **7. AI Agent & Knowledge** | [`contexts/07-aiagent/`](./contexts/07-aiagent/) | 65 | Providers, AI Agents, RAG Knowledge base, Ops Radar |
 | **8. Service API & Gateway** | [`contexts/08-serviceapi/`](./contexts/08-serviceapi/) | 40 | Public API daemons, HMAC auth, Webhooks, SLA Analytics |
+| **9. Storefront** | [`contexts/09-storefront/`](./contexts/09-storefront/) | — | Giỏ hàng, Checkout, Coupons, Đơn Website, Bank Email Reconciliation |
+| **10. Content** | [`contexts/10-content/`](./contexts/10-content/) | — | Bài viết, Trang tĩnh, Blocks nội dung Storefront & CMS |
+
+### 2.3 Hướng Dẫn Sử Dụng CRM AI (`user-guide/`)
+> Thư mục chi tiết: [`user-guide/README.md`](./user-guide/README.md)
+
+* Bộ tài liệu hướng dẫn sử dụng chi tiết 10 cụm chức năng CRM AI kèm ảnh chụp màn hình thực tế từng bước (Quét Zalo, Tồn kho Website, Content Website, Hộp thư hợp nhất, Khách hàng/Deals, Đơn hàng/Đối soát, Marketing, AI Agent, Đa kênh & Cài đặt).
 
 ### 2.3 Đặc Tả Background Workers (`workers/`)
 > Thư mục chi tiết: [`workers/README.md`](./workers/README.md)
@@ -129,7 +136,8 @@ Omni Core là **Channel-Agnostic** (hoàn toàn không phụ thuộc vào một 
 | **Zalo OA / Bot** | Official API Webhook | `internal/channel/interfaces/http/integrations` | Đang hoạt động |
 | **Telegram Personal** | MTProto protocol | `internal/channel/interfaces/http/telegram` | Đang hoạt động |
 | **WhatsApp** | WPPConnect / Baileys Gateway RPC | `internal/channel/infrastructure/whatsapp` | Đang hoạt động (Issue #59) |
-| **Facebook Messenger** | Meta Graph API Webhook | Gateway sidecar | Kế hoạch tích hợp |
+| **Facebook Messenger** | Meta Graph API Webhook | Gateway sidecar | Đang hoạt động |
+| **Webchat Website** | Public HTTP + SSE Stream (`wc_token`) | `internal/channel/application/webchat` | Đang hoạt động |
 | **Egress Proxy Pool** | Quản lý pool proxy dân cư chống khóa tài khoản | `internal/channel` | Đang hoạt động |
 
 ---
@@ -138,7 +146,9 @@ Omni Core là **Channel-Agnostic** (hoàn toàn không phụ thuộc vào một 
 
 | Repo | Vai trò | Công nghệ |
 |---|---|---|
-| **`hongta0506/omni-core`** | Backend chính — Core Go DDD Clean Architecture đa kênh | Go 1.22+, Bun ORM, pgx/v5, Connect-RPC, NSQ |
-| **`hongta0506/omni-docs`** | **Repo này** — Tài liệu kiến trúc, specs, WBS và kế hoạch di trú | Markdown, JSON |
+| **`hongta0506/omni-core`** | Backend chính — Core Go DDD Clean Architecture đa kênh | Go 1.26+, Bun ORM, pgx/v5, Connect-RPC, NSQ |
+| **`hongta0506/omni-docs`** | **Repo này** — Tài liệu kiến trúc, specs, WBS và HDSD | Markdown, JSON |
+| **`hong.taxuan/omni-web-next`** | Frontend CRM AI hợp nhất | Next.js 16, React 19, Tailwind CSS v4 |
+| **`hong.taxuan/omni-storefront`** | Website Storefront thương mại điện tử & Webchat widget | Next.js 16, React 19 |
 | `ZaloCRM` | Codebase monolith cũ (Fastify/Node.js/Prisma) — cơ sở đối soát | Node.js, Fastify, Prisma |
 | `goso` | Gateway AI — Universal Harness, LLM router, Gate Approval | Go, Python |
