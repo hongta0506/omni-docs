@@ -1,7 +1,7 @@
 # Đặc Tả Tích Hợp Camoufox — Competitor Spy, AI Content Studio & Multi-Channel Auto-Post
 
 > **Mã tài liệu:** `SPEC-MKT-SPY-AUTOPOST-001`
-> **Trạng thái:** DESIGN SPEC READY FOR REVIEW (Chờ đối chiếu bản UI/Design tổng thể)
+> **Trạng thái:** DESIGN SPEC APPROVED — UI SPEC AT [`CAMOUFOX-CRM-UI-DESIGN-SPEC.md`](./CAMOUFOX-CRM-UI-DESIGN-SPEC.md)
 > **Bounded Contexts liên quan:** `internal/channel` (BC 2: `browser`), `internal/marketing` (BC 6: `spy`, `contentstudio`, `socialpost`), `internal/aiagent` (BC 7), `internal/content` (BC 10), `internal/deal` (BC 5)
 > **Tài liệu nền tảng:** [`MULTI-CHANNEL-BROWSER-WORKER-SPEC.md`](../../02-channel/specs/MULTI-CHANNEL-BROWSER-WORKER-SPEC.md) · [`NEXTGEN-GOLANG-DDD-SPEC.md`](../../../architecture/NEXTGEN-GOLANG-DDD-SPEC.md) · [`CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md`](../../../architecture/CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md) · [`GOLANG-DDD-PERFORMANCE-AND-PITFALLS.md`](../../../architecture/GOLANG-DDD-PERFORMANCE-AND-PITFALLS.md)
 
@@ -220,7 +220,7 @@ Tuân thủ [`AGENTS.md`](../../../AGENTS.md) §2.1 & Gate Check 21 (không tr�
 
 ## 7. Hợp Đồng Giao Diện CRM (`omni-web-next`) & Checklist Đối Chiếu Design
 
-> **Ghi chú dành cho bước Review Design (cập nhật sau 30 phút):** Dưới đây là bộ tiêu chuẩn tối thiểu mà bản Design mới cần đáp ứng để khớp 1-1 với kiến trúc Backend/Camoufox này.
+> **Đặc tả giao diện đã chốt (6 màn hình + mockup Stonekitlabs CRM):** Xem chi tiết tại [`CAMOUFOX-CRM-UI-DESIGN-SPEC.md`](./CAMOUFOX-CRM-UI-DESIGN-SPEC.md) (`SPEC-FE-CAMOUFOX-UI-001`) kèm ảnh mockup trong [`../assets/camoufox-ui/`](../assets/camoufox-ui/).
 
 ### 7.1 Bản đồ màn hình cần có trong `omni-web-next`
 1. **Hạ tầng Worker & Profile (đã có nền tảng):**
@@ -234,15 +234,15 @@ Tuân thủ [`AGENTS.md`](../../../AGENTS.md) §2.1 & Gate Check 21 (không tr�
    - Bộ chọn kênh phát hành rõ ràng: **Tài khoản cá nhân (Camoufox Browser Profile)** vs **Page/OA chính chủ (Official API)** + **Lịch đăng / Đăng ngay**.
    - **Hàng đợi Duyệt (`Pending Review`) & Lịch (Calendar)**: nút Duyệt / Từ chối (nhập lý do), trạng thái realtime (`publishing` → `published` / `failed`), nút xem **Ảnh hậu kiểm (`proof.png`)** trong Lightbox và mở link bài đã đăng (`external_post_url`).
 
-### 7.2 Design Cross-Check Checklist (8 điểm dùng để rà ngay khi có bản Design mới)
-- [ ] **1. Tách biệt rạch ròi Account Cá nhân (`BrowserProfile` + noVNC + Proxy tĩnh) vs Crawler System Account (`crawler_accounts`)** — tránh gộp chung khiến nhân viên bấm nhầm hoặc lộ proxy hệ thống.
-- [ ] **2. Luồng đăng nhập 2FA trên noVNC xử lý được cả trạng thái Timeout 90p / `SESSION_EXPIRED` khi đang chạy Auto-Post** (nút mở lại noVNC ngay tại cảnh báo lỗi trên bài đăng).
-- [ ] **3. Trong Spy Feed có hiển thị rõ `viral_score` / delta tương tác & nguồn gốc đối thủ**, không trộn lẫn với bài do mình viết.
-- [ ] **4. Studio AI Rewrite thể hiện được 1 bài Spy → sinh ra nhiều biến thể khác nhau theo từng kênh** (kèm chọn sản phẩm `BC 5` & Brand Voice) và lưu về trạng thái `Chờ duyệt` thay vì tự đăng.
-- [ ] **5. Hàng đợi `social_posts` có đầy đủ luồng Duyệt (`Approve / Reject`), Lên lịch, và Chọn `delivery_mode` (`Camoufox Profile` vs `Official API`)**.
-- [ ] **6. UI hiển thị được `proof.png` sau đăng + `external_post_url` + nút Retry / xem lỗi chi tiết khi `PostRunner` fail** (hết hạn cookie, hết RAM, selector lỗi).
-- [ ] **7. Đáp ứng 5 trạng thái UI bắt buộc (`Loading skeleton`, `Empty + CTA`, `Error + Retry`, `Active`, `In-Action`)**, mọi danh sách phân trang server-side (`?page=&page_size=`).
-- [ ] **8. Tuân thủ layout CRM mới (`FRONTEND-NAV-LAYOUT-SPEC.md`):** không đẻ thêm cột sidebar thứ 3, file component giữ sạch dưới `500` dòng và `<= 10 useState`.
+### 7.2 Design Cross-Check Checklist (8/8 đã đối chiếu theo `SPEC-FE-CAMOUFOX-UI-001`)
+- [x] **1. Tách biệt rạch ròi Account Cá nhân (`BrowserProfile` + noVNC + Proxy tĩnh) vs Crawler System Account (`crawler_accounts`)** — tách thành Màn hình 1 (User/Channel Connect) vs Màn hình 2 & 3 (Admin Ops / Marketing `master_org`).
+- [x] **2. Luồng đăng nhập 2FA trên noVNC xử lý được cả trạng thái Timeout 90p / `SESSION_EXPIRED` khi đang chạy Auto-Post** — nút *"Đăng nhập lại noVNC"* tại cảnh báo lỗi mở trực tiếp `RemoteLoginDrawer` cho đúng `browser_profile_id` (`CAMOUFOX-CRM-UI-DESIGN-SPEC.md` §3 Màn hình 1 & 6).
+- [x] **3. Trong Spy Feed có hiển thị rõ `viral_score` / delta tương tác & nguồn gốc đối thủ** — thẻ Viral Spy Card tách riêng nguồn `@handle · Platform`, badge `Viral Score`, `% delta` và mini sparkline (`05-marketing-competitor-spy-feed.jpg`).
+- [x] **4. Studio AI Rewrite thể hiện được 1 bài Spy → sinh ra nhiều biến thể khác nhau theo từng kênh** — workspace Side-by-Side ghim Spy gốc + Sản phẩm `BC 5` + Brand Voice bên trái, 4 tab biến thể bên phải lưu về `pending_review` (`06-marketing-ai-content-studio-approval.jpg`).
+- [x] **5. Hàng đợi `social_posts` có đầy đủ luồng Duyệt (`Approve / Reject`), Lên lịch, và Chọn `delivery_mode` (`Camoufox Profile` vs `Official API`)** — radio `delivery_mode`, schedule picker, dialog `Từ chối` & tab `Hàng đợi Duyệt` + `Lịch đăng` (`CAMOUFOX-CRM-UI-DESIGN-SPEC.md` §3 Màn hình 6).
+- [x] **6. UI hiển thị được `proof.png` sau đăng + `external_post_url` + nút Retry / xem lỗi chi tiết khi `PostRunner` fail** — `ProofViewerModal` / Lightbox (`03-marketing-crawler-sharding-proof.jpg`) + nút Retry / relogin noVNC.
+- [x] **7. Đáp ứng 5 trạng thái UI bắt buộc (`Loading skeleton`, `Empty + CTA`, `Error + Retry`, `Active`, `In-Action`)**, mọi danh sách phân trang server-side (`?page=&page_size=`) — khóa tại `CAMOUFOX-CRM-UI-DESIGN-SPEC.md` §1.
+- [x] **8. Tuân thủ layout CRM mới (`FRONTEND-NAV-LAYOUT-SPEC.md`):** không đẻ thêm cột sidebar thứ 3, file component giữ sạch dưới `500` dòng và `<= 10 useState` (`CAMOUFOX-CRM-UI-DESIGN-SPEC.md` §1, §2 & §4).
 
 ---
 
