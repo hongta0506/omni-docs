@@ -41,9 +41,22 @@ Mọi route Camoufox phải được khai báo trong `src/config/navigation.ts` 
 | **1** | **Kết nối Kênh & noVNC Login** | `Kênh` | `Instagram`, `TikTok` *(cạnh Zalo, Telegram, WhatsApp, Facebook)* | `/channels/instagram`, `/channels/tiktok` *(hoặc filter theo platform)* | User thường & Admin | `#784`, `#775` |
 | **2** | **Trình duyệt Worker & Hồ sơ Sticky** | `Kênh` | `Trình duyệt Worker (Admin)` | `/channels/browser-workers` | `master_org` / Admin Ops | `#784`, `#775` |
 | **3** | **Crawler Sharding & Auto-Post Jobs** | `Marketing` | `Crawler & Auto-Post (Camoufox)` | `/channels/browser-workers/crawler` | Marketing Lead & Admin | `#784`, `#776` |
-| **4** | **Giám sát Container & Đối soát** | `Cấu hình` | `Hạ tầng Worker Camoufox (Admin)` *(cạnh `settings.egress`)* | `/settings/browser-workers` *(hoặc tab Ops trong `/channels/browser-workers`)* | `master_org` | `#784`, `#2028` |
-| **5** | **Kho Spy Đối Thủ (Watchlist & Viral Feed)** | `Marketing` | `Kho Spy Đối Thủ` | `/social/spy` *(alias `/marketing/spy`)* | Marketing & Admin | Phase S5 (`SPEC-MKT-SPY-AUTOPOST-001`) |
-| **6** | **AI Content Studio, Duyệt Bài & Lịch Đăng** | `Marketing` | `AI Content Studio & Lịch Đăng` | `/social/posts` *(alias `/marketing/social-posts`)* | Content / Marketing & Approver (`marketing:social_post:approve`) | Phase S5 (`SPEC-MKT-SPY-AUTOPOST-001`) |
+| **4** | **Giám sát Container & Đối soát** | `Cấu hình` | `Hạ tầng Worker Camoufox (Admin)` *(cạnh `settings.egress`)* | `/settings/browser-workers` *(cùng `settings.browser_workers`)* | `master_org` | `#784`, `#2028` |
+| **5** | **Kho Spy Đối Thủ (Watchlist & Viral Feed)** | `Marketing` | `Kho Spy Đối Thủ` | `/social/spy` *(alias `/marketing/spy`)* | Marketing & Admin | Phase S5A (`SPEC-MKT-SPY-AUTOPOST-001`) |
+| **6** | **AI Content Studio, Duyệt Bài & Lịch Đăng** | `Marketing` | `AI Content Studio & Lịch Đăng` | `/social/posts` *(alias `/marketing/social-posts`, dùng API `/api/v1/social/posts`)* | Content / Marketing & Approver (`marketing:social_post:approve`) | Phase S5B (`SPEC-MKT-SPY-AUTOPOST-001`) |
+
+> [!IMPORTANT] Ràng buộc Navigation Gate (`ci-local.sh` & `test/settings-layout.test.mjs`)
+> - Khi thêm `/settings/browser-workers` vào nhóm `settings` trong `src/config/navigation.ts` (do GitLab `#784` sở hữu cho Màn hình 1–4), **bắt buộc** gắn `permission: 'master_org'`, tạo trang thật `src/app/.../settings/browser-workers/page.tsx`, và bổ sung key `settings.browser_workers` đầy đủ trong `src/messages/{vi,en,zh}.json`. Nhờ đó non-master-org user giữ nguyên bất biến **`measured.items === 37`** trong `ci-local.sh` và không làm fail `settings-layout.test.mjs`.
+> - Toàn bộ sub-panel `Marketing` & `Kênh` phải giữ lại đầy đủ các mục hiện có trong `CRM_NAV` (`Marketing Overview`, `Campaigns`, `Affiliate`, v.v.); ảnh mockup chỉ minh họa vùng trọng tâm.
+
+> [!WARNING] Visual Reference Errata — Đính chính 6 Mockup (`01`–`06`) trước khi code Frontend
+> 6 ảnh JPG trong `../assets/camoufox-ui/` là **visual reference** cho bố cục & luồng nghiệp vụ. Coding agents **không copy cứng** các chi tiết sinh nhầm bởi ảnh mẫu sau đây:
+> 1. **`01-channel-connect-novnc-drawer.jpg`**: Không hiển thị raw proxy IP (ví dụ `14.161.22.88`) hoặc credential cho User thường — chỉ hiển thị nhãn/vị trí proxy đã mask; thay phần text QR bị méo bằng iframe/canvas noVNC thật + polling `GET /api/v1/channel/browser/login-sessions/{id}`.
+> 2. **`02-channel-browser-workers-admin.jpg`**: Dung lượng RAM node (không hardcode `/ 30.0 GB`) và `containerLimit` phải đọc động từ `GET /api/v1/channel/browser/nodes`; ngưỡng tô cam/cảnh báo RAM Camoufox áp dụng ở mức **`> 400 MB`** (không tô cam mốc `380 MB`).
+> 3. **`03-marketing-crawler-sharding-proof.jpg`**: Card hệ thống bên trái chỉ hiển thị `crawler_accounts` (`fb_crawl_*`, `ig_crawl_*`, `tk_crawl_*`), còn target đối thủ (`@doi_thu_*`) nằm ở bảng `target_assignments`; `ProofViewerModal` lấy đúng platform/account từ `GET /api/v1/channel/browser/jobs/{id}/proof` (không trộn label `crawler-ig-1` vào job Facebook/TikTok).
+> 4. **`04-settings-containers-reconciliation.jpg`**: Giữ đúng thông số RAM theo `ContainerSpec` (`1g` cho `login`, theo cấu hình node/purpose cho `crawl`/`post`, không hoán đổi); tuyệt đối không đưa `zalo_oa_03`/`zalo_pro_02` hoặc nhãn `TTL 24/7` vào bảng container Camoufox (chỉ dùng `TTL 90m` / `20m` / idle reaper).
+> 5. **`05-marketing-competitor-spy-feed.jpg`**: Giữ đủ các mục menu Marketing hiện hữu trong `navigation.ts`; bổ sung xử lý lỗi HTTP `429 Rate Limit` (countdown reset quota `50 fetches/h`), `403` (`master_org`/auth), và `507`/`503` (node hết RAM) cho nút **"Quét ngay"**.
+> 6. **`06-marketing-ai-content-studio-approval.jpg`**: Topbar chỉ render **duy nhất 1 nút AI Copilot** theo `FRONTEND-NAV-LAYOUT-SPEC.md` (mockup bị vẽ đè 2 nút); đồng bộ endpoint về **`/api/v1/social/posts`** (snake_case + status `draft | scheduled | publishing | published | failed | archived`, bỏ `/api/v1/social-posts` và `queued`/`sent`).
 
 ---
 
@@ -70,7 +83,8 @@ Mọi route Camoufox phải được khai báo trong `src/config/navigation.ts` 
 ![Màn hình 2 — Trình duyệt Worker & Hồ sơ Sticky trên Rail Kênh](../assets/camoufox-ui/02-channel-browser-workers-admin.jpg)
 
 - **Route:** `/channels/browser-workers` (Rail `Kênh` active, Sub-panel `Trình duyệt Worker (Admin)` active, RBAC `master_org`).
-- **API:** `GET /api/v1/channel/browser/nodes`, `GET /api/v1/channel/browser/profiles?page=&page_size=`, `POST /api/v1/channel/browser/profiles`.
+- **API:** `GET /api/v1/channel/browser/nodes`, `GET /api/v1/channel/browser/profiles?page=&page_size=`, `POST /api/v1/channel/browser/profiles`, `POST /api/v1/channel/browser/profiles/{id}/verify`, `GET /api/v1/channel/browser/login-sessions/{id}` *(cho Drawer noVNC Màn hình 1)*.
+- **Lưu ý dữ liệu:** Tổng RAM node & giới hạn container lấy động từ `/nodes`; cảnh báo RAM container vượt ngưỡng `> 400 MB`.
 - **Thành phần:**
   - **Node Capacity Bar:** 2 card song song cho `Node Vultr .251` và `Node Vultr .105` hiển thị RAM trống / 30 GB, ước lượng `crawl slots` động, thanh tiến trình Disk `/mnt/data` (cảnh báo amber khi `>= 70%`), và số container đang chạy (`crawl`, `login`, `post`).
   - **Bảng `Hồ sơ Sticky & Proxy Tĩnh 1:1`:** Bộ lọc `Nền tảng` & `Chủ sở hữu` (`Hệ thống` vs `Khách hàng`), hiển thị Proxy tĩnh gắn chết lúc khởi tạo (read-only), dung lượng thư mục profile (`MB / 800 MB`, cảnh báo amber `> 400 MB`, đỏ `> 800 MB`), trạng thái cookie dẫn xuất (`ConnectedChannels`), và nút thao tác nhanh.
@@ -82,7 +96,7 @@ Mọi route Camoufox phải được khai báo trong `src/config/navigation.ts` 
 ![Màn hình 3 — Crawler Sharding 9 tài khoản & Auto-Post Proof Modal](../assets/camoufox-ui/03-marketing-crawler-sharding-proof.jpg)
 
 - **Route:** `/channels/browser-workers/crawler` (Rail `Marketing` active, Sub-panel `Crawler & Auto-Post (Camoufox)` active).
-- **API:** `GET /api/v1/channel/browser/crawler-targets?page=&page_size=`, `POST .../crawler-targets`, `GET /api/v1/channel/browser/jobs?page=&page_size=`, `POST .../post-jobs`.
+- **API:** `GET /api/v1/channel/browser/crawler-accounts?page=&page_size=`, `GET /api/v1/channel/browser/crawler-targets?page=&page_size=`, `POST .../crawler-targets`, `DELETE /api/v1/channel/browser/crawler-targets/{id}`, `GET /api/v1/channel/browser/jobs?page=&page_size=`, `POST .../post-jobs`, `GET /api/v1/channel/browser/jobs/{id}/proof`.
 - **Thành phần:**
   - **Grid 9 `crawler_accounts` (3 FB, 3 IG, 3 TikTok):** Hiển thị thanh hạn mức **`x / 50 lượt/giờ`** (vàng khi gần trần `>= 45/50`, đỏ `Checkpointed` khi bị khóa/checkpoint).
   - **Bảng gắn mục tiêu Sticky (`target_assignments`):** Ánh xạ `(platform, target_key) -> crawler_account` bất biến, trạng thái đồng bộ dữ liệu sang AI Knowledge / Spy Vault.
@@ -94,7 +108,8 @@ Mọi route Camoufox phải được khai báo trong `src/config/navigation.ts` 
 
 ![Màn hình 4 — Cấu hình Hạ tầng Worker Camoufox: Container & Force Reap](../assets/camoufox-ui/04-settings-containers-reconciliation.jpg)
 
-- **Route:** `/settings/browser-workers` (Rail `Cấu hình` active, Sub-panel `Hạ tầng Worker Camoufox (Admin)` cạnh `settings.egress`, RBAC `master_org`).
+- **Route:** `/settings/browser-workers` (Rail `Cấu hình` active, Sub-panel `Hạ tầng Worker Camoufox (Admin)` cạnh `settings.egress`, RBAC `master_org` — thuộc phạm vi GitLab `#784`).
+- **API:** `GET /api/v1/channel/browser/nodes`, `GET /api/v1/channel/browser/jobs?page=&page_size=`, `POST /api/v1/channel/browser/containers/{id}/reap` (`master_org` only, `403` nếu không đủ quyền), `GET /api/v1/channel/browser/jobs/{id}/proof`.
 - **Thành phần:**
   - **4 Metric Cards:** Tổng container `omni.managed=true`, số container quá hạn / orphan, tỷ lệ `shm_size >= 512m` (`100%`), trạng thái `SSH Transport` tới `.251` & `.105`.
   - **Bảng Container đang chạy:** `Container ID`, `Node`, `Mục đích` (`crawl | login | post`), `Hồ sơ`, `RAM Peak / Limit` (`no-swap`), `TTL còn lại`, `Trạng thái` (`Running` / `Adopted`).
@@ -123,16 +138,17 @@ Mọi route Camoufox phải được khai báo trong `src/config/navigation.ts` 
 ![Màn hình 6 — AI Content Studio Side-by-Side & Duyệt Bài](../assets/camoufox-ui/06-marketing-ai-content-studio-approval.jpg)
 
 - **Route:** `/social/posts` (Rail `Marketing` active, Sub-panel `AI Content Studio & Lịch Đăng` active).
-- **API:** `POST /api/v1/marketing/content-studio/generate-from-spy`, `GET /api/v1/marketing/content-studio/briefs`, `GET /api/v1/social-posts`, `POST .../approve`, `POST .../reject`, `POST .../publish-now`, `GET .../proof`.
+- **API (chuẩn snake_case `socialPostDTO`):** `POST /api/v1/marketing/content-studio/generate-from-spy`, `GET /api/v1/marketing/content-studio/briefs?page=&page_size=`, `GET /api/v1/social/posts?page=&page_size=`, `POST/PATCH/DELETE /api/v1/social/posts`, `POST /api/v1/social/posts/{id}/approve`, `POST .../reject`, `POST .../publish-now`, `GET .../proof`, `POST .../seeding` *(Phase S4)*.
 - **Thành phần:**
   - **3 Tab điều phối:** `Studio Side-by-Side` | `Hàng đợi Duyệt (Pending Review)` | `Lịch đăng (Calendar)`.
   - **Cột trái (38% — Ngữ liệu):** Ghim **Bài Spy Gốc** (metrics, hook trích xuất) + chọn **Sản phẩm CRM (`BC 5`)** để AI lấy giá/USP chính xác + chọn **Brand Voice (`BC 7`)**.
   - **Cột phải (62% — Biên tập đa kênh):**
-    - Tab biến thể độc lập theo từng kênh: `Facebook` | `Instagram` | `TikTok` | `Blog Website` (nháp SEO đẩy sang `BC 10 content`).
-    - Khu vực đính kèm media (`/data/uploads/` hoặc R2/S3).
-    - **Bộ chọn `delivery_mode` bắt buộc:** Radio chọn rõ **`Tài khoản cá nhân — Camoufox Profile`** (chọn từ `BrowserProfile` đã kết nối) vs **`Page/OA chính chủ — Official API`** (chọn từ `ChannelAccount`), kèm bộ chọn **Lịch đăng / Đăng ngay**.
-    - Thanh action cuối form: badge trạng thái (`Chờ duyệt` / `Đã duyệt` / `Từ chối`), nút `[Lưu nháp]`, `[Từ chối]` (mở dialog nhập `rejection_reason`), `[Gửi duyệt / Duyệt đăng]` (chỉ bật cho user có quyền `marketing:social_post:approve`).
-    - Trên tab `Hàng đợi Duyệt` & `Lịch đăng`: hiển thị trạng thái realtime (`scheduled` → `publishing` → `published` / `failed`), nút mở **Lightbox `proof.png`**, link **`external_post_url`**, và nút **`Thử lại`** / **`Đăng nhập lại noVNC`** khi gặp lỗi `PostRunner`.
+    - Tab biến thể độc lập theo từng kênh: `Facebook` | `Instagram` | `TikTok` | `Blog Website` (`BC 10 content` với đầy đủ các trường SEO: `title`, `slug`, `excerpt`, `body_html`, `status='draft'`).
+    - **Chỉ số chống đạo văn (`similarity_score`):** badge hiển thị `%` trùng lặp so với bài Spy gốc; nếu **`> 65%`** đổi màu đỏ cảnh báo và yêu cầu AI viết lại góc mới trước khi duyệt.
+    - Khu vực đính kèm media: trình duyệt upload thẳng lên **R2/S3** (lưu URL/key vào `media_urls`); backend tự stage về `/data/uploads/{tenant_id}/{user_id}/{job_id}/` trên node chạy `PostRunner` và dọn sạch sau job.
+    - **Bộ chọn `delivery_mode` bắt buộc:** Radio chọn rõ **`Tài khoản cá nhân — Camoufox Profile`** (chọn từ `BrowserProfile` đã kết nối) vs **`Page/OA chính chủ — Official API`** (chọn từ `ChannelAccount`), kèm bộ chọn **Lịch đăng / Đăng ngay** và toggle opt-in **Bật Seeding S4** (mặc định tắt, chỉ khả dụng sau Phase S4).
+    - Thanh action cuối form: badge trạng thái (`Chờ duyệt` / `Đã duyệt` / `Từ chối`), nút `[Lưu nháp]`, `[Từ chối]` (mở dialog nhập `rejection_reason`), `[Gửi duyệt / Duyệt đăng]` (chỉ bật cho user có quyền `marketing:social_post:approve`; `403` khóa nếu thiếu quyền).
+    - Trên tab `Hàng đợi Duyệt` & `Lịch đăng`: hiển thị trạng thái realtime (`draft` → `scheduled` → `publishing` → `published` / `failed`), nút mở **Lightbox `proof.png`** (`GET .../proof`), link **`external_post_url`**, thẻ đối chiếu hiệu quả **`T+24h` & `T+72h`** với bài Spy gốc, và nút **`Thử lại`** / **`Đăng nhập lại noVNC`** khi gặp lỗi `PostRunner`, `429 Rate Limit` hoặc `507 InsufficientCapacity`.
 
 ---
 
