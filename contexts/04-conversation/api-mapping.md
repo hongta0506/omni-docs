@@ -121,3 +121,11 @@
 | `PUT` | `/api/v1/system-notifications/:id/archive` | `commands.ArchiveNotificationHandler` | `NotificationService.Archive` | Lưu trữ thông báo |
 | `GET` | `/api/v1/system-notifications/templates` | `queries.ListNotificationTemplatesHandler` | `NotificationService.ListTemplates` | Danh sách mẫu thông báo tự động |
 | `PUT` | `/api/v1/system-notifications/templates/:id`| `commands.UpdateNotificationTemplateHandler`| `NotificationService.UpdateTemplate` | Sửa nội dung mẫu thông báo |
+
+---
+
+## Bổ Sung Endpoints Thực Tế (`omni-core/internal/conversation/interfaces/http/`, 2026-12 Audit)
+
+- **Human Takeover & Bot Control:** `/api/v1/conversations/{id}/human-takeover`, `/api/v1/conversations/{id}/agent-control`, `/api/v1/conversations/{id}/bot-control`, `/api/v1/conversations/{id}/control`, `/api/v1/conversations/{id}/release`, `/api/v1/chat/send-handoff`
+- **Message Actions & Reactions:** `/api/v1/conversations/{id}/messages/{msgId}/{edit,undo}`, `/api/v1/conversations/{id}/messages/{msg_id}/reactions`, `/api/v1/conversations/{id}/reactions`, `/api/v1/conversations/{id}/forward`
+- **Sync Buffer, Folders & Presets:** `sync_buffer_handler.go`, `/api/v1/conversations/ensure-by-uid`, `/api/v1/conversations/{counts,event-counts}`, `/api/v1/account-folders/{reorder,sync-by-owner}`, `/api/v1/chat/folders`, `/api/v1/chat/presets`, `shared_media_handler.go`

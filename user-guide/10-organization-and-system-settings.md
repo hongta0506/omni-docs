@@ -61,6 +61,9 @@
 ![Nhật ký Quản trị](./assets/10-organization-and-system-settings/15-audit-logs.png)
 ![Thông báo Hệ thống](./assets/10-organization-and-system-settings/16-system-notifications.png)
 ![Khóa API & Webhook](./assets/10-organization-and-system-settings/17-api-keys.png)
+![API Tokens & Developer Gateway](./assets/10-organization-and-system-settings/21-dev-public-token.png)
+![Sao lưu & Phục hồi dữ liệu](./assets/10-organization-and-system-settings/19-dev-backup.png)
+![Cờ tính năng thử nghiệm (Feature Flags)](./assets/10-organization-and-system-settings/20-dev-feature-flags.png)
 
 ### Các bước sử dụng:
 - **Nhật ký Quản trị:** Tra cứu lịch sử đăng nhập, thay đổi quyền và thao tác nhạy cảm phục vụ kiểm toán.

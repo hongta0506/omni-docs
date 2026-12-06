@@ -9,6 +9,7 @@
 Màn hình **Nội dung Storefront** là nơi biên tập và xuất bản toàn bộ **Bài viết (Blog/Tin tức)**, **Trang tĩnh (Landing Page, Giới thiệu, Chính sách)** và **Danh mục/Thẻ nội dung** hiển thị trực tiếp trên Website Storefront.
 
 ![Nội dung Storefront](./assets/03-content-media-and-social/01-storefront-content.png)
+![Tạo Nội Dung Storefront Mới](./assets/03-content-media-and-social/01c-storefront-content-create.png)
 
 ### Các bước thực hiện:
 1. Vào menu **Marketing → Nội dung Storefront** (`/storefront/content`).
@@ -41,6 +42,7 @@ Màn hình **Kho Phương Tiện & Tài Nguyên Số (DAM)** lưu trữ tập tr
 Màn hình **Bài đăng mạng xã hội** giúp đội Marketing soạn thảo, lên lịch và theo dõi các bài đăng đồng bộ lên kênh mạng xã hội (Facebook Page...).
 
 ![Bài đăng mạng xã hội](./assets/03-content-media-and-social/03-social-posts.png)
+![Soạn Bài Đăng Mạng Xã Hội](./assets/03-content-media-and-social/03b-social-posts-compose.png)
 
 ### Các bước thực hiện:
 1. Vào menu **Social Posts** (`/social/posts`).

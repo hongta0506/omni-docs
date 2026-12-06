@@ -52,3 +52,11 @@
 | `GET` | `/api/v1/marketing/sequences` | `sequences_handler.go:List` | `queries.ListSequences` | `ListSequences` |
 | `POST` | `/api/v1/marketing/sequences` | `sequences_handler.go:Create` | `commands.CreateSequence` | `CreateSequence` |
 | `GET` | `/api/v1/reports/campaign-summary`| `reports_handler.go:Summary` | `queries.GetCampaignSummary` | `GetCampaignSummary` |
+
+---
+
+## Bổ Sung Endpoints Thực Tế (`omni-core/internal/marketing/interfaces/http/`, 2026-12 Audit)
+
+- **Social Posts CRUD:** `social_post_handler.go`, `social_posts_handler.go` (`#1995`)
+- **Care Sessions & Listening:** `/api/v1/automation/care-sessions`, `/api/v1/automation/care-sessions/{listen,listening-pairs,listen-settings,listen-status}`
+- **Broadcasts, Sequences, Blocks & Triggers:** `/api/v1/automation/broadcasts/{count-preview,group-options}`, `/api/v1/automation/broadcasts/{id}/{activate,count,pause}`, `/api/v1/automation/sequences/{id}/{preview,stats}`, `/api/v1/automation/block-folders`, `/api/v1/automation/template-folders`, `/api/v1/automation/triggers/{id}/contacts/{contactId}/{advance,resume}`

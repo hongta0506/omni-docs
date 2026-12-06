@@ -114,3 +114,13 @@
 | `PUT` | `/api/v1/departments/:id` | `commands.UpdateDepartmentHandler` | `OrganizationService.UpdateDepartment` | Sửa tên, đổi trưởng phòng, chuyển nhánh cấp trên |
 | `DELETE` | `/api/v1/departments/:id` | `commands.DeleteDepartmentHandler` | `OrganizationService.DeleteDepartment` | Xóa phòng ban (chuyển nhân viên sang phòng khác) |
 | `GET` | `/api/v1/settings/organization` | `queries.GetTenantSettingsHandler` | `OrganizationService.GetSettings` | Cấu hình chung của tenant: logo, múi giờ, định dạng tiền |
+
+---
+
+## Bổ Sung Endpoints Thực Tế (`omni-core/internal/identity/interfaces/http/`, 2026-12 Audit)
+
+- **CRM Statuses & Filter Presets:** `/api/v1/settings/crm-statuses` (`#1986`), `/api/v1/filter-presets`, `/api/v1/filter-presets/{id}` (`filter_presets_tail.go`)
+- **Admin Entitlements & Quotas:** `/api/v1/admin/entitlements`, `/api/v1/admin/entitlements/{orgId}`, `/api/v1/admin/user-quotas`, `/api/v1/admin/user-quotas/{userId}`, `/api/v1/admin/tenants/{id}/suspend`
+- **RBAC & Departments Tree:** `/api/v1/departments/{id}/members-tree`, `/api/v1/admin/rbac/migrate-legacy-users`, `/api/v1/admin/rbac/seed-default-groups`
+- **Privacy, Nick Cap, Vault & Audit:** `privacy_handler.go`, `privacy_lock_tail.go`, `nick_cap_handler.go`, `vault_media_token.go`, `onboarding_handler.go`, `/api/v1/audit-logs`, `/api/v1/activity-logs`
+- **Dashboard & Auth Sessions:** `/api/v1/dashboard/{kpi,message-volume,pipeline,sources}`, `/api/v1/auth/sessions/{id}/revoke`, `/api/v1/auth/sessions/revoke-others`, `/api/v1/auth/switch-tenant`

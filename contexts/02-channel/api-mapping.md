@@ -87,3 +87,13 @@ Xem tài liệu chi tiết bắt buộc tuân thủ: [zalo-personal-domain-gatew
 - DDL PostgreSQL: `zalo_friends`, `zalo_groups`, `zalo_group_members`, `zalo_group_scans`, `zalo_scanned_members`.
 - Go RPC Interface `ZaloPersonalGatewayClient` chống sinh code mock/fake.
 
+
+---
+
+## Bổ Sung Endpoints Thực Tế (`omni-core/internal/channel/interfaces/http/`, 2026-12 Audit)
+
+- **Webchat Public & Visitor History:** `POST /api/v1/public/webchat/session`, `POST /api/v1/public/webchat/messages`, `GET /api/v1/public/webchat/messages`, `GET /api/v1/public/webchat/stream`, `GET /api/v1/public/storefront/chat-config`, `webchat_visitor_history_handler.go`
+- **Channel Sessions & Heartbeat:** `/api/v1/channel-sessions`, `/api/v1/channel-sessions/{accountId}/{health,invalidate,reconnect}`, `/api/v1/channel-sessions/heartbeat`
+- **DLQ & Egress Admin:** `/api/v1/channel/dlq`, `/api/v1/channel/dlq/{id}/redrive`, `/api/v1/admin/egress`, `/api/v1/admin/egress/bindings`, `/api/v1/admin/egress/proxies`, `/api/v1/egress-proxies`
+- **Zalo Bot, Labels, Stories & Bulk Friends:** `/api/v1/channels/zalo/bot/*`, `labels_handler.go`, `/api/v1/channel-accounts/{accountId}/stories`, `/api/v1/crm/friends/bulk-{status,tags,unfriend}`
+- **Facebook Personal, Telegram & WhatsApp Sync:** `/api/v1/channels/facebook-personal/{accounts,connect}`, `/api/v1/channels/telegram/accounts/{id}/{sync,sync-history}`, `/api/v1/channels/whatsapp/accounts/{id}/sync-history`

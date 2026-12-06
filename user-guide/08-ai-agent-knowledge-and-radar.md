@@ -9,6 +9,10 @@
 Màn hình **Trợ lý AI & Tri thức Doanh nghiệp** cho phép tạo nhân vật AI CSKH, nạp tài liệu kiến thức sản phẩm/chính sách (Knowledge Base) và bật **Tự động trả lời (Auto-Reply)** theo từng kênh/tài khoản.
 
 ![Trợ lý AI & Tri thức Doanh nghiệp](./assets/08-ai-agent-knowledge-and-radar/01-ai-assistant.png)
+![Danh sách AI Agents & Trợ lý Tự động](./assets/08-ai-agent-knowledge-and-radar/05-ai-agents-list.png)
+![Knowledge Base Copilot](./assets/08-ai-agent-knowledge-and-radar/07-ai-copilot-knowledge.png)
+![GOSO AI Engine](./assets/08-ai-agent-knowledge-and-radar/08-ai-goso.png)
+![Cấu hình AI Inbound & Debounce](./assets/08-ai-agent-knowledge-and-radar/09-ai-inbound-settings.png)
 
 ### Các bước thiết lập AI tự động trả lời:
 1. Vào **Cài đặt → Trợ lý AI** (`/settings/ai-assistant`).
@@ -26,6 +30,7 @@ Màn hình **Trợ lý AI & Tri thức Doanh nghiệp** cho phép tạo nhân v�
 Màn hình **Agent Hands** quản lý các hành động (Tool/Skill) mà AI được phép tự thực thi hoặc yêu cầu nhân viên duyệt trước khi chạy (tạo đơn hàng, tra cứu tồn kho, đặt lịch hẹn, gắn thẻ khách hàng...).
 
 ![Agent Hands & Ủy quyền Tự trị](./assets/08-ai-agent-knowledge-and-radar/02-agent-hands.png)
+![Hàng chờ Phê duyệt AI Approvals](./assets/08-ai-agent-knowledge-and-radar/06-ai-approvals.png)
 
 ### Các bước cấu hình:
 1. Vào **Cài đặt → Agent Hands** (`/settings/agent-hands`).

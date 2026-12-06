@@ -9,6 +9,7 @@
 Màn hình **Sản phẩm & Danh mục bán lẻ** quản lý toàn bộ SKU, giá bán, mô tả, hình ảnh, danh mục hiển thị trên Website Storefront và tư vấn bán hàng trong CRM.
 
 ![Sản phẩm & Danh mục bán lẻ](./assets/02-products-inventory-and-pricing/01-products.png)
+![Biểu mẫu Thêm sản phẩm mới](./assets/02-products-inventory-and-pricing/01b-products-create-modal.png)
 
 ### Các bước thực hiện:
 1. Vào menu **Sản phẩm → Sản phẩm** (`/products`).
@@ -59,6 +60,7 @@ Màn hình **Bảng giá** hỗ trợ cấu hình chính sách giá bán lẻ, g
 Màn hình **Mã giảm giá** tạo và theo dõi các mã voucher dùng trên Website Storefront khi khách hàng thanh toán hoặc dùng trong đơn hàng CRM.
 
 ![Quản lý Mã Giảm Giá](./assets/02-products-inventory-and-pricing/04-coupons.png)
+![Tạo Mã Giảm Giá Mới](./assets/02-products-inventory-and-pricing/04b-coupons-create-modal.png)
 
 ### Các bước thực hiện:
 1. Vào menu **Marketing → Mã giảm giá** (`/promotions/coupons`).
@@ -75,6 +77,7 @@ Màn hình **Mã giảm giá** tạo và theo dõi các mã voucher dùng trên 
 Màn hình **Khuyến mãi tự áp** cấu hình các chương trình ưu đãi tự động trừ tiền hoặc tặng quà khi đơn hàng thỏa điều kiện (không cần khách nhập mã).
 
 ![Khuyến mãi tự áp](./assets/02-products-inventory-and-pricing/05-promotions.png)
+![Tạo Chương Trình Khuyến Mãi Mới](./assets/02-products-inventory-and-pricing/05b-promotions-create-modal.png)
 
 ### Các bước thực hiện:
 1. Vào menu **Marketing → Khuyến mãi** (`/promotions/promotions`).

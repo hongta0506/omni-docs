@@ -53,3 +53,12 @@
 | `GET` | `/api/v1/work-items` | `work_items_handler.go:List` | `queries.ListWorkItems` | `ListWorkItems` |
 | `POST` | `/api/v1/work-items/:id/approve` | `work_items_handler.go:Approve` | `commands.ApproveWorkItem` | `ApproveWorkItem` |
 | `POST` | `/api/v1/work-items/:id/reject` | `work_items_handler.go:Reject` | `commands.RejectWorkItem` | `RejectWorkItem` |
+
+---
+
+## Bổ Sung Endpoints Thực Tế (`omni-core/internal/aiagent/interfaces/http/`, 2026-12 Audit)
+
+- **Agent Hands & Tools:** `/api/v1/ai/agent-hands`, `/api/v1/ai/agent-hands/{autonomy,keys,rotate,sync-tools}`, `/api/v1/ai/agents/{id}/tools/{tool}`
+- **Clef Decision Engine (`decision_*`):** `/api/v1/admin/decision/{status,llm,logs,playground,orgs/{orgId},engine/disable,engine/reactivate}`
+- **AI Agents Knowledge, Bindings & Auto-Reply:** `/api/v1/ai-agents/accounts/{id}/auto-reply`, `/api/v1/ai-agents/{id}/{bindings,channel-reply,context-files,documents,files,sync-knowledge,rotate-secret/promote,rotate-secret/stage}`, `/api/v1/ai-agents/config/proactive`
+- **Ops Radar & Metric Advice:** `ops_radar_groups.go`, `opsradar_handler.go`, `radar_reports.go`, `metric_advice_*`, `copilot_trace_handler.go`, `goso_config_handler.go`

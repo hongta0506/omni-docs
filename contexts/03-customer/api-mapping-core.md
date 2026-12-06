@@ -84,3 +84,12 @@ type Contact struct {
      path, handler := customerv1connect.NewCustomerServiceHandler(customerServer)
      mux.Handle(path, handler)
      ```
+
+---
+
+## Bổ Sung Endpoints Thực Tế (`omni-core/internal/customer/interfaces/http/`, 2026-12 Audit)
+
+- **Unified Contacts & Merge/Duplicates:** `/api/v1/contacts/by-zalo-uid/{uid}`, `/api/v1/contacts/backfill-orphan-friends`, `/api/v1/contacts/duplicates`, `/api/v1/contacts/duplicates/{groupId}/{merge,dismiss}`, `/api/v1/contacts/{id}/{cockpit,engagement-timeline,followup-history,friendships,link-parent,merge-into,notes-paged}`
+- **Storefront Contact & Action Hub:** `storefront_contact_handler.go`, `action_hub_handler.go`, `/api/v1/contacts/{id}/apply-ai-suggestion`
+- **RFM, Scoring & Stuck Leads:** `rfm_handler.go`, `scoring_handler.go`, `scoring_inbound_handler.go`, `object_scoring_handler.go`, `recompute_all_tail.go`, `stuck_scan_tail.go`
+- **Appointments & Manual Follow-up:** `/api/v1/appointments/{id}/status`, `/api/v1/appointments/{settings,today,upcoming}`, `/api/v1/chat/contacts/{id}/manual-enroll`

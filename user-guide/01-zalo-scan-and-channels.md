@@ -9,6 +9,7 @@
 Màn hình **Tài khoản Zalo Cá nhân** là nơi thêm, theo dõi trạng thái online/offline và cấu hình từng nick Zalo đang kết nối vào CRM.
 
 ![Quản lý Tài khoản Zalo Cá nhân](./assets/01-zalo-scan-and-channels/01-channels-zalo.png)
+![Thêm Tài khoản Zalo / Quét mã QR](./assets/01-zalo-scan-and-channels/01b-channels-zalo-qr-modal.png)
 
 ### Các bước thực hiện:
 1. Vào menu **Kênh liên lạc → Zalo** (`/channels/zalo`) hoặc **Cài đặt → Kênh Zalo cá nhân** (`/settings/channels/zalo`).
@@ -19,6 +20,8 @@ Màn hình **Tài khoản Zalo Cá nhân** là nơi thêm, theo dõi trạng th�
 > **Mẹo an toàn:** Nếu quản lý nhiều nick Zalo, hãy cấu hình Proxy/Egress riêng cho từng nick và kiểm tra ngưỡng tại mục **Trần An Toàn SDK Zalo** (Mục 7) để tránh bị khóa tính năng.
 
 ![Cài đặt Kênh Zalo Cá nhân](./assets/01-zalo-scan-and-channels/05-settings-zalo.png)
+![Cài đặt Riêng tư & OTP Zalo](./assets/01-zalo-scan-and-channels/05b-settings-zalo-privacy.png)
+![Cài đặt Liên lạc Nội bộ Zalo](./assets/01-zalo-scan-and-channels/05c-settings-zalo-internal.png)
 
 ---
 
@@ -75,6 +78,7 @@ Màn hình **Quét nhóm & thành viên** là công cụ thu thập danh sách t
 Dành cho doanh nghiệp kết nối **Zalo OA chính thức** (gửi ZNS, tin nhắn OA) và **Zalo Bot**.
 
 ![Quản lý Zalo Official Account (OA)](./assets/01-zalo-scan-and-channels/06-settings-zalo-oa.png)
+![Kênh Zalo OA](./assets/01-zalo-scan-and-channels/06b-channels-zalo-oa.png)
 
 ### Các bước kết nối Zalo OA:
 1. Vào **Cài đặt → Zalo OA** (`/settings/channels/zalo/oa`).
@@ -82,6 +86,7 @@ Dành cho doanh nghiệp kết nối **Zalo OA chính thức** (gửi ZNS, tin n
 3. Kiểm tra trạng thái token (`Active`) và cấu hình AI Agent tự động trả lời cho OA nếu cần.
 
 ![Quản lý Zalo Bot](./assets/01-zalo-scan-and-channels/07-settings-zalo-bot.png)
+![Kênh Zalo Bot](./assets/01-zalo-scan-and-channels/07b-channels-zalo-bot.png)
 
 ### Các bước cấu hình Zalo Bot:
 1. Vào **Cài đặt → Zalo Bot** (`/settings/channels/zalo/bot`).
