@@ -24,6 +24,7 @@
 | [`api-mapping.md`](./api-mapping.md) | Bảng ánh xạ API thống nhất (85 routes): Deals, Quotes, Products, Pricebook & Order Store. |
 | [`legacy-mapping/mapping-deals-and-orders.md`](./legacy-mapping/mapping-deals-and-orders.md) | *(Legacy)* Ánh xạ chi tiết thiết kế ban đầu từ Fastify + Pancake webhook integration. |
 | [`order-store-and-link-spec.md`](./order-store-and-link-spec.md) | Đặc tả Order Store đa kênh & liên kết đơn hàng. |
+| [`specs/MULTI-ERP-INVENTORY-SYNC-SPEC.md`](./specs/MULTI-ERP-INVENTORY-SYNC-SPEC.md) | **Multi-ERP Inventory & COGS Sync (`SPEC-DEAL-ERP-INVENTORY-001`)**: `ERPInventoryAdapter` (KiotViet, Pancake, Sapo, Nhanh.vn, MISA), `inventory_movements`, giữ kho đa kênh Website/Chat/POS chống bán âm & đồng bộ giá vốn `cost_price`. |
 | [`repository-port.md`](./repository-port.md) | Đặc tả Interface Repository tầng Domain & Bun ORM queries. |
 | [`usecases.md`](./usecases.md) | Đặc tả Use Cases & BDD Scenarios (Given-When-Then): Kanban Deal Pipeline, Quote Snapshot, Chiết khấu phê duyệt, Đồng bộ Pancake. |
 | [`workflows.md`](./workflows.md) | Sơ đồ luồng nghiệp vụ Mermaid: State Machine Deal Pipeline, Sequence Pancake POS Order Sync, State Machine Quote Lifecycle. |
