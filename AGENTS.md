@@ -176,10 +176,23 @@ gh pr merge <PR_NUMBER_OR_URL> --squash --delete-branch
 ```
 
 ### 4.3 Sprint Board Automation (MANDATORY)
-- **Project Board**: `Omni Core - Backend DDD Sprint Board` (ID: `PVT_kwHOD3RGJc4Bkgl_`)
+- **GitHub Project Board (applies to `hongta0506/omni-core`, `hongta0506/omni-web`, `hongta0506/omni-docs`, `hongta0506/omni-gateway-line`):** `Omni — Delivery Sprint Board (Core + Web + Docs)` (`https://github.com/users/hongta0506/projects/11`, ID: `PVT_kwHOD3RGJc4Bkgl_`)
 - **Field Status ID**: `PVTSSF_lAHOD3RGJc4Bkgl_zhjQ8L0`
 - **Option IDs**: Todo (`f75ad846`), In Progress (`47fc9ee4`), Done (`98236657`)
+- **GitLab Boards (Label-Driven Columns):**
+  - `hong.taxuan/omni-web-next` (Project ID `88149435`, Board **`Development`**): MUST include label **`Todo`** on creation (columns: `Todo` -> `In Progress` -> `Done`).
+  - `hong.taxuan/omni-storefront` (Project ID `89052029`, Board **`Storefront Delivery (WordPress → Next)`**): MUST include priority column label **`P0`**, **`P1`**, or **`P2`** plus `Todo` on creation (columns: `P0` / `P1` / `P2` / `In Progress` / `blocked` / `Done`).
 - **Rules**:
+  0. **MANDATORY ON ISSUE CREATION (NO ORPHAN ISSUES):** Whenever creating a new issue, **ALWAYS** add it to the Sprint Board (`Status = Todo`) in the same task and verify via API/CLI before reporting completion:
+     ```bash
+     # 1. Add GitHub issue to Project #11 and capture <ITEM_ID>
+     gh project item-add 11 --owner hongta0506 --url <ISSUE_URL>
+     # Or via GraphQL mutation: addProjectV2ItemById(input: { projectId: "PVT_kwHOD3RGJc4Bkgl_", contentId: "<ISSUE_NODE_ID>" })
+     # 2. Set Status = Todo (f75ad846) on the newly added item:
+     gh project item-edit --project-id PVT_kwHOD3RGJc4Bkgl_ --id <ITEM_ID> \
+       --field-id PVTSSF_lAHOD3RGJc4Bkgl_zhjQ8L0 --single-select-option-id f75ad846
+     ```
+     On GitLab, pass the Board column label directly on `POST .../issues` (`labels: "P1,Todo,..."` for `omni-web-next` & `omni-storefront`) so the issue appears on the Board immediately.
   1. Query active tasks before starting. Never pick up an `In Progress` task.
   2. Transition the task to `In Progress` immediately upon starting work:
      ```bash

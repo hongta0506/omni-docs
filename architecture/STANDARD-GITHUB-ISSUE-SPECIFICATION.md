@@ -120,6 +120,7 @@ For **EVERY** endpoint that returns a list, collection, or search result:
 2. **Leaving Generic Pagination Placeholders:** Never write simply "pagination support". Specify query params and response shape.
 3. **Closing with Unchecked Items:** Never close an issue with remaining `- [ ]`. Any uncompleted feature must be spun off into a new tracked issue before closing.
 4. **Permitting Boundary Leaks:** Never leave the `Affected Submodule & Strict File Boundaries` section empty or vague.
+5. **Creating Orphan Issues Outside the Sprint Board:** Never create a GitHub issue (`omni-core`, `omni-web`, `omni-docs`, `omni-gateway-line`) without immediately adding it to **GitHub Project #11** (`PVT_kwHOD3RGJc4Bkgl_`, `Status = Todo` `f75ad846`), and never create a GitLab issue without its required Board column label (`Todo` on `omni-web-next`; `P0`/`P1`/`P2` + `Todo` on `omni-storefront`).
 ---
 
 ## 5. Standard Frontend Issue Specification (`omni-web` Mandatory)
@@ -177,3 +178,24 @@ git checkout staging && git pull origin staging
 git checkout -b feat/<issue-number>-<short-kebab-desc>
 ```
 ```
+
+---
+
+## 6. Mandatory Board Placement Checklist (GitHub & GitLab)
+
+Every agent creating an issue across any Omni repository MUST place it on the Sprint Board before completing the task:
+
+- **GitHub (`hongta0506/omni-core`, `hongta0506/omni-web`, `hongta0506/omni-docs`, `hongta0506/omni-gateway-line`):**
+  - Target Board: **Project #11 — `Omni — Delivery Sprint Board (Core + Web + Docs)`** (`PVT_kwHOD3RGJc4Bkgl_`)
+  - Status Field: `PVTSSF_lAHOD3RGJc4Bkgl_zhjQ8L0` (`Todo`: `f75ad846`, `In Progress`: `47fc9ee4`, `Done`: `98236657`)
+  - Add & set `Status = Todo`:
+    ```bash
+    gh project item-add 11 --owner hongta0506 --url <ISSUE_URL>
+    # Or GraphQL: addProjectV2ItemById(input: { projectId: "PVT_kwHOD3RGJc4Bkgl_", contentId: "<ISSUE_NODE_ID>" })
+    gh project item-edit --project-id PVT_kwHOD3RGJc4Bkgl_ --id <ITEM_ID> \
+      --field-id PVTSSF_lAHOD3RGJc4Bkgl_zhjQ8L0 --single-select-option-id f75ad846
+    ```
+- **GitLab Boards (Label-driven):**
+  - `hong.taxuan/omni-web-next` (`88149435`, Board **`Development`**): attach `Todo` on creation.
+  - `hong.taxuan/omni-storefront` (`89052029`, Board **`Storefront Delivery (WordPress → Next)`**): attach `P0`/`P1`/`P2` + `Todo` on creation.
+- [ ] **Verification:** Re-query the issue via GitHub GraphQL (`projectItems`) or GitLab REST API to confirm it appears on the Board under `Todo` / `P1`.
