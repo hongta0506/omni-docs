@@ -11,7 +11,7 @@
 | **Tổng routes thô (Raw Scan)** | **792** | Quét tự động từ toàn bộ codebase Fastify/Node.js production (bao gồm biến thể params, internal, dev routes). |
 | **Routes nghiệp vụ chuẩn hóa** | **615** | Phạm vi di trú chính thức, phân bổ trên 8 Bounded Contexts. |
 | **Background Workers** | **27** | Queue workers, cron jobs, đồng bộ dữ liệu và webhooks. |
-| **Bounded Contexts (BC)** | **8** | Phân rã độc lập theo chuẩn DDD Clean Architecture tại `omni-core/internal/`. |
+| **Bounded Contexts (BC)** | **10** | 8 BC di trú từ Fastify + BC 09 (`storefront`) & BC 10 (`content`) tại `omni-core/internal/`. |
 | **Giao thức hỗ trợ** | **Multi-Protocol** | Connect-RPC (HTTP/2 Protobuf), RESTful JSON (ServeMux Go 1.22+), SSE Stream, WebSocket Hub. |
 
 ---
@@ -30,10 +30,11 @@
 | [`GOLANG-DDD-PERFORMANCE-AND-PITFALLS.md`](./architecture/GOLANG-DDD-PERFORMANCE-AND-PITFALLS.md) | Quy chuẩn hiệu năng & chống 5 anti-patterns Go DDD | Khắc phục rò rỉ Memory/GC, N+1 query, Aggregate phình to, Context lifecycle và tư duy OOP sai lầm trong Go. |
 | [`CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md`](./architecture/CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md) | Quản trị lỗi, ngoại lệ & khả năng chống chịu xuyên suốt 8 BCs | Phân loại Exception Taxonomy (Transient, Terminal, Security/Policy), Circuit Breaker, Exponential Backoff, DLQ & 3 tầng Observability (Loki/Prometheus/Postgres). |
 | [`PROTOBUF-CONNECT-RPC-SPEC.md`](./architecture/PROTOBUF-CONNECT-RPC-SPEC.md) | Quy chuẩn Protobuf & Connect-RPC RPC Delivery | Chuẩn hóa schema protobuf, cấu hình Buf CLI, sinh mã nguồn Go và ánh xạ mã lỗi Connect-RPC. |
-| [`ZALOCRM-FUNCTIONAL-CATALOG.md`](./architecture/ZALOCRM-FUNCTIONAL-CATALOG.md) | Danh mục chức năng nghiệp vụ chi tiết | 792 endpoints & 27 workers phân tích từ mã nguồn Fastify, catalog 34 modules nghiệp vụ nguyên bản. |
-| [`COPILOT-RAG-GUIDE-AND-AUTOMATION-ACTION-HARNESS-SPEC.md`](./architecture/COPILOT-RAG-GUIDE-AND-AUTOMATION-ACTION-HARNESS-SPEC.md) | RAG Hướng dẫn sử dụng & Action Harness Tự động hóa | Tra cứu RAG docs hệ thống trên GoSO Copilot toàn cục và Autonomy Gate L1 đề xuất tạo/gắn flow bám đuổi an toàn. |
+| [`ZALOCRM-FUNCTIONAL-CATALOG.md`](./archive/legacy-zalocrm/ZALOCRM-FUNCTIONAL-CATALOG.md) | Danh mục chức năng nghiệp vụ ZaloCRM cũ *(đã lưu trữ tại `archive/`)* | 792 endpoints & 27 workers phân tích từ mã nguồn Fastify, catalog 34 modules nghiệp vụ nguyên bản. |
+| [`COPILOT-RAG-GUIDE-AND-AUTOMATION-ACTION-HARNESS-SPEC.md`](./contexts/07-aiagent/specs/COPILOT-RAG-GUIDE-AND-AUTOMATION-ACTION-HARNESS-SPEC.md) | RAG Hướng dẫn sử dụng & Action Harness Tự động hóa | Tra cứu RAG docs hệ thống trên GoSO Copilot toàn cục và Autonomy Gate L1 đề xuất tạo/gắn flow bám đuổi an toàn. |
+| [`ROLE-BASED-RESOURCE-QUOTA-AND-USAGE-LIMIT-SPEC.md`](./architecture/ROLE-BASED-RESOURCE-QUOTA-AND-USAGE-LIMIT-SPEC.md) | Hạn mức Tài nguyên & Định mức theo Vai trò | Quy tắc quota AI & tài khoản social xuyên suốt `identity`, `channel`, `aiagent`. |
 
-### 2.2 Đặc Tả 8 Bounded Contexts (`contexts/`)
+### 2.2 Đặc Tả 10 Bounded Contexts (`contexts/`)
 > Thư mục chi tiết: [`contexts/README.md`](./contexts/README.md)
 
 | Bounded Context | Thư Mục | Endpoints | Nội Dung Chính |
@@ -76,7 +77,7 @@
 
 | File | Mô tả |
 |---|---|
-| [`scan-prod-routes.ts`](./scripts/scan-prod-routes.ts) / `.js` | Script TypeScript/Node.js quét tự động toàn bộ Fastify routes, HTTP methods và controllers từ codebase monolith ZaloCRM. |
+| [`scan-prod-routes.js`](./scripts/scan-prod-routes.js) | Script Node.js quét tự động toàn bộ Fastify routes, HTTP methods và controllers từ codebase monolith ZaloCRM. |
 | [`scan-omni-web.js`](./scripts/scan-omni-web.js) | Quét tự động toàn bộ API endpoint calls và HTTP methods từ codebase frontend `omni-web`. |
 | [`compare-web-vs-core.js`](./scripts/compare-web-vs-core.js) | So khớp tự động giữa frontend calls (`omni-web`) và Go ServeMux routes (`omni-core`), phát hiện lệch 404/405. |
 | [`check-bp-count.js`](./scripts/check-bp-count.js) | Kiểm toán và đối soát số lượng endpoint table trong Master Architecture Blueprint với backend Go. |
@@ -88,13 +89,15 @@
 | [`ENV-CONFIG-SPEC.md`](./operations/ENV-CONFIG-SPEC.md) | Đặc tả biến môi trường toàn diện | Chuẩn hóa 12-factor cấu hình runtime cho Postgres, Redis, NSQ, SOCKS5 pool, R2/S3 storage và AI providers. |
 | [`LOCAL-DEV-AND-DOCKER.md`](./operations/LOCAL-DEV-AND-DOCKER.md) | Hướng dẫn môi trường phát triển cục bộ & Docker stack | Docker Compose setup Postgres 16 (extensions: uuid, unaccent, pg_trgm), Redis 7, NSQ, Loki & Grafana. |
 | [`DATABASE-MIGRATION-SPEC.md`](./operations/DATABASE-MIGRATION-SPEC.md) | Quy chuẩn migration & seeding dữ liệu gốc | Quản lý schema qua Bun ORM, quy tắc advisory lock, zero-downtime expand-contract, và seeding dữ liệu baseline. |
+| [`ZALO-HISTORY-SYNC.md`](./operations/ZALO-HISTORY-SYNC.md) | Đặc tả đồng bộ lịch sử chat Zalo | Luồng operation `202` + polling `status`, `lastMsgID` pagination, giới hạn mobile consent & CMD 590/591. |
 
-### 2.7 Quy Chuẩn & Quy Trình Phát Triển
+### 2.7 Quy Chuẩn, Lưu Trữ & Quy Trình Phát Triển
 
 | File | Mô tả |
 |---|---|
-| [`AGENTS.md`](./AGENTS.md) | Hướng dẫn bắt buộc cho AI coding agents: Docs-First, Preload Skills (`business-analyst`, `ddd-*`, `golang-ddd-*`), Sprint Board automation, chuẩn layout thư mục 4 tầng DDD. |
-| [`CLAUDE.md`](./CLAUDE.md) | Quy định SDLC, phân chia 8 Bounded Contexts, quy trình Git branching (`staging` target, conventional commits) và tự động hóa trạng thái task trên GitHub Project Board. |
+| [`AGENTS.md`](./AGENTS.md) | Tài liệu chuẩn duy nhất cho AI coding agents: Docs-First, Preload Skills, 4-Layer DDD layout, Go Performance & Anti-Patterns, Git/Sprint Board, Engineering Rigor & DB Migrations/Seeds. |
+| [`CLAUDE.md`](./CLAUDE.md) | File trỏ gọn về [`AGENTS.md`](./AGENTS.md) và các tài liệu lõi cho Claude Code. |
+| [`archive/README.md`](./archive/README.md) | Tài liệu lịch sử ZaloCRM v1 đã lưu trữ (`ZALOCRM-FUNCTIONAL-CATALOG.md` & 12 sơ đồ cũ). |
 
 ---
 

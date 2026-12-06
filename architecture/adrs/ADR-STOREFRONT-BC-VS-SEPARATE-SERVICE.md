@@ -175,10 +175,10 @@ Bước 1 và 2 làm được **ngay bây giờ** mà không cần quyết đị
 
 ## 7. Tài Liệu Liên Quan
 
-- [`STOREFRONT-BC9-SPEC.md`](./STOREFRONT-BC9-SPEC.md) — đặc tả BC 9.
-- [`FRONTEND-STOREFRONT-NEXTJS-SPEC.md`](./FRONTEND-STOREFRONT-NEXTJS-SPEC.md) — app Next.js riêng.
-- [`../contexts/09-storefront/README.md`](../contexts/09-storefront/README.md) — trách nhiệm, invariant, event.
-- [`MODULAR-MONOLITH-TO-MICROSERVICES.md`](./MODULAR-MONOLITH-TO-MICROSERVICES.md) — điều kiện và runbook tách service.
+- [`STOREFRONT-BC9-SPEC.md`](../../contexts/09-storefront/specs/STOREFRONT-BC9-SPEC.md) — đặc tả BC 9.
+- [`FRONTEND-STOREFRONT-NEXTJS-SPEC.md`](../FRONTEND-STOREFRONT-NEXTJS-SPEC.md) — app Next.js riêng.
+- [`../contexts/09-storefront/README.md`](../../contexts/09-storefront/README.md) — trách nhiệm, invariant, event.
+- [`MODULAR-MONOLITH-TO-MICROSERVICES.md`](../MODULAR-MONOLITH-TO-MICROSERVICES.md) — điều kiện và runbook tách service.
 - [`BOUNDED-CONTEXT-BC7-AIAGENT-VS-BC8-SERVICEAPI.md`](./BOUNDED-CONTEXT-BC7-AIAGENT-VS-BC8-SERVICEAPI.md) — tiền lệ loại bỏ God Context.
-- [`MASTER-ARCHITECTURE-BLUEPRINT.md`](./MASTER-ARCHITECTURE-BLUEPRINT.md) — bản đồ tổng thể.
+- [`MASTER-ARCHITECTURE-BLUEPRINT.md`](../MASTER-ARCHITECTURE-BLUEPRINT.md) — bản đồ tổng thể.
 - [`ADR-LEAD-VS-CUSTOMER-LIFECYCLE-SPEC.md`](./ADR-LEAD-VS-CUSTOMER-LIFECYCLE-SPEC.md) — tiền lệ định dạng ADR trong repo.

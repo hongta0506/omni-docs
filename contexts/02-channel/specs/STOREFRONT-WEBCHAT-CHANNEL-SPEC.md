@@ -2,7 +2,7 @@
 
 > **Document Code:** `SPEC-STOREFRONT-WEBCHAT-001`
 > **Status:** ACTIVE — đặc tả đủ để triển khai; backend issue [#1786](https://github.com/hongta0506/omni-core/issues/1786), admin issue [omni-web#257](https://github.com/hongta0506/omni-web/issues/257)
-> **Liên quan:** [STOREFRONT-BC9-SPEC.md](./STOREFRONT-BC9-SPEC.md), [CHANNEL-GATEWAYS-ARCHITECTURE.md](./CHANNEL-GATEWAYS-ARCHITECTURE.md), [CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md](./CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md)
+> **Liên quan:** [STOREFRONT-BC9-SPEC.md](../../09-storefront/specs/STOREFRONT-BC9-SPEC.md), [CHANNEL-GATEWAYS-ARCHITECTURE.md](../../../architecture/CHANNEL-GATEWAYS-ARCHITECTURE.md), [CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md](../../../architecture/CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md)
 
 ---
 

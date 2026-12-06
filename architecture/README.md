@@ -1,67 +1,57 @@
 # Omni Core Architecture Documentation
 
-Hệ thống tài liệu kiến trúc kỹ thuật của nền tảng **Omni Core** (Go Backend Clean DDD + Connect-RPC).
+Hệ thống tài liệu kiến trúc kỹ thuật xuyên suốt toàn nền tảng **Omni Core** (Go Backend Clean DDD + Connect-RPC + Next.js Frontends).
+
+> **Lưu ý cấu trúc gọn:** Các đặc tả chi tiết thuộc về riêng từng Bounded Context đã được chuyển về `../contexts/<bc>/specs/`; các Architecture Decision Records nằm tại `./adrs/`; tài liệu di trú lịch sử ZaloCRM v1 nằm tại [`../archive/README.md`](../archive/README.md).
 
 ---
 
-## Cấu Trúc Tài Liệu Chuẩn Hóa
+## 1. Kiến Trúc Cốt Lõi & Xuyên Suốt Hệ Thống (`architecture/`)
 
-### 1. [MASTER-ARCHITECTURE-BLUEPRINT.md](./MASTER-ARCHITECTURE-BLUEPRINT.md) (Tài liệu gốc toàn diện)
-Hợp nhất toàn bộ thiết kế kiến trúc và bản đồ chuyển đổi:
-- **Bản đồ 8 Bounded Contexts & 615 Endpoints**: Danh mục đối chiếu chi tiết giữa giao diện `omni-web`, hệ thống tiền nhiệm ZaloCRM và các entity Go DDD.
-- **Quy chuẩn thiết kế Clean Architecture & Sub-module Directory Layout**: Cấu trúc 4 tầng chuẩn hóa (`domain/`, `application/`, `infrastructure/`, `interfaces/`) và phân bổ sub-domain.
-- **Kiến trúc Đa Giao Thức (Multi-Protocol Delivery)**: Phục vụ đồng thời Connect-RPC (gRPC/HTTP2), RESTful HTTP (ServeMux Go 1.22+) và SSE/WebSocket.
-- **Chiến Lược Lưu Trữ & ORM**: PostgreSQL kết hợp Bun ORM, Transactional Outbox pattern cho Domain Events.
-- **Ma trận Phân Quyền RBAC & UI Permissions**: Kiểm soát truy cập đa vai trò.
-- **Audit Hiện Trạng Hệ Thống Cũ**: Khảo sát hiện trạng và kế hoạch thay thế.
+| Tài liệu | Trọng tâm |
+|---|---|
+| [`MASTER-ARCHITECTURE-BLUEPRINT.md`](./MASTER-ARCHITECTURE-BLUEPRINT.md) | Bản thiết kế kiến trúc tổng thể: 8+ Bounded Contexts, ma trận 615 endpoints, ORM (Bun + pgx/v5), RBAC 4 cấp, Outbox, Multi-protocol. |
+| [`NEXTGEN-GOLANG-DDD-SPEC.md`](./NEXTGEN-GOLANG-DDD-SPEC.md) | Quy chuẩn Go Clean DDD: Domain zero-deps, `ValidatedAggregate`, CQRS commands/queries, Connect-RPC & streaming. |
+| [`GOLANG-DDD-PERFORMANCE-AND-PITFALLS.md`](./GOLANG-DDD-PERFORMANCE-AND-PITFALLS.md) | Quy chuẩn hiệu năng & 5 anti-patterns Go DDD (Memory/GC, Pragmatic CQRS, Aggregate bloat, Context lifecycle, OOP traps). |
+| [`CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md`](./CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md) | Exception Taxonomy, Retry + Jitter, Circuit Breaker, DLQ & Observability 3 lớp. |
+| [`OBSERVABILITY-LOGS-GRAFANA.md`](./OBSERVABILITY-LOGS-GRAFANA.md) | Chuẩn log Loki, metrics Prometheus và dashboard Grafana ([`dashboards/goso-agent-lifecycle.json`](./dashboards/goso-agent-lifecycle.json)). |
+| [`CHANNEL-GATEWAYS-ARCHITECTURE.md`](./CHANNEL-GATEWAYS-ARCHITECTURE.md) | Kiến trúc cổng đa kênh (Zalo OA vs zca-js/zcago, Telegram MTProto, WhatsApp, Egress Proxy Pool). |
+| [`MODULAR-MONOLITH-TO-MICROSERVICES.md`](./MODULAR-MONOLITH-TO-MICROSERVICES.md) | Chiến lược và runbook 4 bước tách Bounded Context thành Microservice độc lập. |
+| [`PROTOBUF-CONNECT-RPC-SPEC.md`](./PROTOBUF-CONNECT-RPC-SPEC.md) | Chuẩn schema Protobuf, Buf CLI, codegen Go/TS và ánh xạ mã lỗi `connect.Code`. |
+| [`TIERED-STORAGE-CLIENT-EDGE-CACHE-SPEC.md`](./TIERED-STORAGE-CLIENT-EDGE-CACHE-SPEC.md) | Kiến trúc phân tầng lưu trữ 4 lớp (Zero-Raw-Message, IndexedDB Dexie.js, 7-day rolling buffer, OLAP). |
+| [`ROLE-BASED-RESOURCE-QUOTA-AND-USAGE-LIMIT-SPEC.md`](./ROLE-BASED-RESOURCE-QUOTA-AND-USAGE-LIMIT-SPEC.md) | Đặc tả `SPEC-ARCH-QUOTA-001` về hạn mức tài nguyên AI và tài khoản mạng xã hội theo vai trò. |
+| [`STANDARD-GITHUB-ISSUE-SPECIFICATION.md`](./STANDARD-GITHUB-ISSUE-SPECIFICATION.md) | Template chuẩn bắt buộc cho mọi GitHub Issue / PR của Backend và Frontend. |
 
-### 2. [NEXTGEN-GOLANG-DDD-SPEC.md](./NEXTGEN-GOLANG-DDD-SPEC.md) (Quy Chuẩn Code Golang DDD)
-- Nguyên tắc DDD thuần khiết: Zero external dependencies trong domain layer.
-- `ValidatedAggregate` pattern bảo vệ invariants.
-- CQRS commands/queries trong application layer.
+---
 
-### 3. [CHANNEL-GATEWAYS-ARCHITECTURE.md](./CHANNEL-GATEWAYS-ARCHITECTURE.md) (Tích Hợp Kênh Đa Kênh)
-- Kiến trúc tích hợp Zalo Dual-Channel (Zalo OA chính thức vs Zalo cá nhân zca-js daemon).
-- WhatsApp Gateway (gRPC service / Baileys).
-- Telegram MTProto & Inbound Event Forwarder / Outbound Message Router.
-- Quản lý Pool Proxy Egress và chống rate-limit.
+## 2. Kiến Trúc Frontend (`FRONTEND-*.md`)
 
-### 4. [MODULAR-MONOLITH-TO-MICROSERVICES.md](./MODULAR-MONOLITH-TO-MICROSERVICES.md) (Chiến Lược Phân Rã Microservices)
-- Đánh giá hiện trạng Modular Monolith và độ sẵn sàng phân rã (90% Microservice-ready).
-- Điều kiện kích hoạt việc phân rã theo tải I/O (Channel) hoặc CPU/Memory (AIAgent).
-- Kỹ thuật tách Database-per-Service, Connect-RPC client, NSQ Event Broker và Outbox per service.
-- Quy trình 4 bước bốc một Bounded Context thành Microservice độc lập.
+| Tài liệu | Trọng tâm |
+|---|---|
+| [`FRONTEND-NEXTJS-ARCHITECTURE-SPEC.md`](./FRONTEND-NEXTJS-ARCHITECTURE-SPEC.md) | Kiến trúc chuẩn CRM Next.js 16 (App Router, React 19, Tailwind v4, shadcn/ui, Zustand, TanStack Query). |
+| [`FRONTEND-STOREFRONT-NEXTJS-SPEC.md`](./FRONTEND-STOREFRONT-NEXTJS-SPEC.md) | Đặc tả app Storefront Next.js cho shopper công khai (`omni-storefront`). |
+| [`FRONTEND-NAV-LAYOUT-SPEC.md`](./FRONTEND-NAV-LAYOUT-SPEC.md) | Bố cục điều hướng 3 tầng (9 rail + 69 panel CRM, Website workspace, layout budgets). |
+| [`FRONTEND-I18N-INTERNATIONALIZATION-SPEC.md`](./FRONTEND-I18N-INTERNATIONALIZATION-SPEC.md) | Quy chuẩn đa ngôn ngữ Frontend (`vi` / `en`). |
+| [`FRONTEND-I18N-AUDIT.md`](./FRONTEND-I18N-AUDIT.md) | Báo cáo kiểm toán i18n kết hợp [`scripts/i18n-audit.py`](../scripts/i18n-audit.py). |
 
-### 5. [ZALOCRM-FUNCTIONAL-CATALOG.md](./ZALOCRM-FUNCTIONAL-CATALOG.md) (Tham Chiếu Nghiệp Vụ ZaloCRM)
-- Danh mục tra cứu 792 API endpoints và 27 background workers của hệ thống cũ.
+---
 
-### 6. [GOLANG-DDD-PERFORMANCE-AND-PITFALLS.md](./GOLANG-DDD-PERFORMANCE-AND-PITFALLS.md) (Quy Chuẩn Hiệu Năng & Chống Anti-Patterns Go DDD)
-- Ngăn chặn 5 cạm bẫy thực chiến: Rò rỉ Memory/GC, Phình to kiến trúc, N+1 Query & Aggregate quá tải, Vòng đời Concurrency/Context, Tư duy Java/C# trong Go.
-- Chiến lược Pragmatic CQRS: Read model chiếu thẳng DTO không re-hydrate Aggregate.
-- Checklist kiểm tra bắt buộc cho mọi AI Coding Agent trước khi mở PR.
+## 3. Quyết Định Kiến Trúc (`adrs/`)
 
-### 7. [CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md](./CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md) (Quản Trị Lỗi, Ngoại Lệ & Khả Năng Phục Hồi)
-- Chuẩn hóa Exception Taxonomy toàn hệ thống (Transient, Terminal, Security/Policy).
-- Ma trận mã lỗi và chiến lược tự chữa lành cho toàn bộ 8 Bounded Contexts.
-- Cơ chế Exponential Backoff with Jitter, Sliding Window Circuit Breaker, và Dead Letter Queue (DLQ).
-- Quy chuẩn 3 lớp Observability: Metric Prometheus, Structured JSON stream ra stdout cho Grafana Loki, và lưu DB PostgreSQL cho nút Redrive trên giao diện Web.
+| ADR | Nội dung |
+|---|---|
+| [`ADR-FRONTEND-WORKSPACE-VS-SEPARATE-APP.md`](./adrs/ADR-FRONTEND-WORKSPACE-VS-SEPARATE-APP.md) | Phân ranh giới CRM Website workspace (`omni-web-next`) vs Storefront công khai (`omni-storefront`). |
+| [`ADR-STOREFRONT-BC-VS-SEPARATE-SERVICE.md`](./adrs/ADR-STOREFRONT-BC-VS-SEPARATE-SERVICE.md) | Đặt Storefront làm Bounded Context 09 trong `omni-core` trước khi tách service. |
+| [`ADR-LEAD-VS-CUSTOMER-LIFECYCLE-SPEC.md`](./adrs/ADR-LEAD-VS-CUSTOMER-LIFECYCLE-SPEC.md) | Phân tách vòng đời Lead vs Customer Golden Record. |
+| [`BOUNDED-CONTEXT-BC7-AIAGENT-VS-BC8-SERVICEAPI.md`](./adrs/BOUNDED-CONTEXT-BC7-AIAGENT-VS-BC8-SERVICEAPI.md) | Ranh giới giữa AI Agent (`07-aiagent`) và Service API (`08-serviceapi`). |
 
-### 8. [PROTOBUF-CONNECT-RPC-SPEC.md](./PROTOBUF-CONNECT-RPC-SPEC.md) (Quy Chuẩn Protobuf & Connect-RPC)
-- Chuẩn hóa quy trình thiết kế Protobuf schema cho 8 Bounded Contexts.
-- Cấu hình công cụ Buf CLI (`buf.yaml`, `buf.gen.yaml`), linting và breaking change prevention.
-- Cơ chế sinh mã tự động cho Go và Connect-RPC client/server.
-- Quy chuẩn ánh xạ mã lỗi giữa domain `pkg/errors` và `connect.Code`.
+---
 
-### 9. [CROSS-CHANNEL-MESSAGE-REACTION-SYNC-SPEC.md](./CROSS-CHANNEL-MESSAGE-REACTION-SYNC-SPEC.md) (Đặc Tả Đồng Bộ Cảm Xúc Tin Nhắn Đa Kênh)
-- Đồng bộ phản ứng tin nhắn hai chiều giữa Omni Core và Zalo, Facebook Messenger, Telegram, WhatsApp.
-- Giải pháp xử lý race-condition kéo lịch sử (Backfill CMD 610/611), dynamic msgType cho media, và chuẩn hóa schema frontend.
+## 4. Đặc Tả Chuyên Sâu Theo Bounded Context (`contexts/<bc>/specs/`)
 
-### 10. [AI-COPILOT-FLOATING-WIDGET-AND-AGENT-SELECTION-SPEC.md](./AI-COPILOT-FLOATING-WIDGET-AND-AGENT-SELECTION-SPEC.md) (Floating AI Copilot Widget & Agent Selection)
-- Đặc tả Floating Chat Bubble AI Copilot góc phải dưới toàn app kèm tự động bắt ngữ cảnh hội thoại/khách hàng.
-
-### 11. [FRONTEND-NEXTJS-ARCHITECTURE-SPEC.md](./FRONTEND-NEXTJS-ARCHITECTURE-SPEC.md) (Đặc Tả Kiến Trúc Chuẩn Frontend Next.js)
-- Kiến trúc chuẩn Next.js 16 (App Router, Turbopack, React 19, Tailwind CSS v4, shadcn/ui, Zustand, TanStack Query).
-- Ánh xạ 1:1 với 8 Bounded Contexts backend và quy chuẩn kỷ luật kỹ thuật kế thừa từ dự án Lottery (`CLAUDE.md` & `AGENTS.md`).
-- Loại bỏ sidecar 502 Bad Gateway và kết nối trực tiếp bảng cấu hình `ai_agents` / `tenants.default_ai_agent_key`.
-
-
+- **Channel (`02-channel`):** [`ZALO-GROUP-MEMBER-SCRAPING-AUTOMATION-SPEC.md`](../contexts/02-channel/specs/ZALO-GROUP-MEMBER-SCRAPING-AUTOMATION-SPEC.md), [`MULTI-CHANNEL-BROWSER-WORKER-SPEC.md`](../contexts/02-channel/specs/MULTI-CHANNEL-BROWSER-WORKER-SPEC.md), [`STOREFRONT-WEBCHAT-CHANNEL-SPEC.md`](../contexts/02-channel/specs/STOREFRONT-WEBCHAT-CHANNEL-SPEC.md)
+- **Customer (`03-customer`):** [`CUSTOMER-APPOINTMENT-SCHEDULING-SPEC.md`](../contexts/03-customer/specs/CUSTOMER-APPOINTMENT-SCHEDULING-SPEC.md)
+- **Conversation (`04-conversation`):** 10 specs về Chat Filter, Unread Count, Media Rendering/Queue/Picker, Forwarding, Reaction Sync, Quote/Reply Sync, Read Receipts, Human Takeover Lease ([`contexts/04-conversation/README.md`](../contexts/04-conversation/README.md)).
+- **AI Agent (`07-aiagent`):** 10 specs về Agent Hands MCP, Floating Copilot Widget, Inbound Debounce & Re-engagement, Translation Flow, Copilot RAG & Action Harness, GoSO UI/Migration/Bridge/Dual-Transport ([`contexts/07-aiagent/README.md`](../contexts/07-aiagent/README.md)).
+- **Storefront (`09-storefront`):** [`STOREFRONT-BC9-SPEC.md`](../contexts/09-storefront/specs/STOREFRONT-BC9-SPEC.md), [`STOREFRONT-COUPON-VOUCHER-SPEC.md`](../contexts/09-storefront/specs/STOREFRONT-COUPON-VOUCHER-SPEC.md), [`PAYMENT-METHODS-ADAPTER-SPEC.md`](../contexts/09-storefront/specs/PAYMENT-METHODS-ADAPTER-SPEC.md), [`BANK-EMAIL-RECONCILIATION-SPEC.md`](../contexts/09-storefront/specs/BANK-EMAIL-RECONCILIATION-SPEC.md).
+- **Lịch sử ZaloCRM v1:** [`ZALOCRM-FUNCTIONAL-CATALOG.md`](../archive/legacy-zalocrm/ZALOCRM-FUNCTIONAL-CATALOG.md).

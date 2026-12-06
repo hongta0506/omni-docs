@@ -21,7 +21,16 @@
 
 | Tài liệu | Mô tả |
 |---|---|
-| [`mapping-ai-agent-and-goclaw-bridge.md`](./mapping-ai-agent-and-goclaw-bridge.md) | Ánh xạ chi tiết endpoints AI Agents, GoClaw Providers bridge, Vector Knowledge chunking, Ops Radar anomaly detection. |
+| [`api-mapping.md`](./api-mapping.md) | Bảng ánh xạ API thống nhất (65 routes): AI Agents, GoClaw Providers, Knowledge Base & Ops Radar. |
+| [`legacy-mapping/mapping-ai-agent-and-goclaw-bridge.md`](./legacy-mapping/mapping-ai-agent-and-goclaw-bridge.md) | *(Legacy)* Đối soát endpoints AI Agents & GoClaw Providers bridge giai đoạn chuyển đổi. |
+| [`repository-port.md`](./repository-port.md) | Đặc tả Interface Repository tầng Domain & Bun ORM queries. |
+| [`clef-decision-engine-spec.md`](./clef-decision-engine-spec.md) | Đặc tả Clef Decision Engine phân loại & định tuyến phản hồi. |
+| [`specs/AGENT-HANDS-MCP-SERVICE-API-SPEC.md`](./specs/AGENT-HANDS-MCP-SERVICE-API-SPEC.md) | Đặc tả Agent Hands MCP tools & approvals. |
+| [`specs/AI-COPILOT-FLOATING-WIDGET-AND-AGENT-SELECTION-SPEC.md`](./specs/AI-COPILOT-FLOATING-WIDGET-AND-AGENT-SELECTION-SPEC.md) | Floating AI Copilot Widget & lựa chọn Agent. |
+| [`specs/AI-INBOUND-DEBOUNCE-AND-PROACTIVE-ENGAGEMENT-SPEC.md`](./specs/AI-INBOUND-DEBOUNCE-AND-PROACTIVE-ENGAGEMENT-SPEC.md) | Đặc tả `SPEC-ARCH-AIA-003` Inbound Debounce Buffer & Proactive Re-engagement. |
+| [`specs/COPILOT-RAG-GUIDE-AND-AUTOMATION-ACTION-HARNESS-SPEC.md`](./specs/COPILOT-RAG-GUIDE-AND-AUTOMATION-ACTION-HARNESS-SPEC.md) | Đặc tả `SPEC-AI-COPILOT-003` RAG hướng dẫn sử dụng & Action Harness. |
+| [`specs/AI-TRANSLATION-REPLY-FLOW.md`](./specs/AI-TRANSLATION-REPLY-FLOW.md) | Luồng dịch tự động tin nhắn & gợi ý trả lời đa ngôn ngữ. |
+| [`specs/GOSO-OMNICORE-DUAL-TRANSPORT-SPEC.md`](./specs/GOSO-OMNICORE-DUAL-TRANSPORT-SPEC.md) / [`GOSO-BRIDGE-WEBHOOK-CONTRACT-SPEC.md`](./specs/GOSO-BRIDGE-WEBHOOK-CONTRACT-SPEC.md) / [`GOSO-AGENT-MIGRATION-PARITY-PLAN.md`](./specs/GOSO-AGENT-MIGRATION-PARITY-PLAN.md) / [`GOSO-AI-AGENT-SDLC-USECASE-FLOW-SPEC.md`](./specs/GOSO-AI-AGENT-SDLC-USECASE-FLOW-SPEC.md) / [`FRONTEND-GOSO-AI-AGENT-UI-SPEC.md`](./specs/FRONTEND-GOSO-AI-AGENT-UI-SPEC.md) | Bộ đặc tả kiến trúc cầu nối GoSO, Dual-Transport gRPC/HTTP, parity migration & UI. |
 | [`usecase-pluggable-ai-harness-and-swarm.md`](./usecase-pluggable-ai-harness-and-swarm.md) | **Đặc tả Pluggable AI Harness & Multi-Agent Swarm**: Chuẩn hóa Port suy luận, OpenAI-compatible Adapter, bầy Agent chuyên trách, Tool Calling liên BC và Safety Gates (Copilot vs Hands-Free). |
 | [`usecases.md`](./usecases.md) | Đặc tả Use Cases & BDD Scenarios (Given-When-Then): RAG Tenant Isolation, Circuit Breaker Fallback, Safe Handoff, Token Spike Alert, Swarm Router & Tool Calling. |
 | [`workflows.md`](./workflows.md) | Sơ đồ luồng nghiệp vụ Mermaid: Sequence RAG Search & LLM Fallback, Swarm Router Tool Execution, State Machine Safe Human Handoff, Flowchart Ops Radar Anomaly, Class Diagram Harness Port. |

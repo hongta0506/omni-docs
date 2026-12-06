@@ -229,3 +229,22 @@ Every frontend issue created on `hongta0506/omni-web` MUST follow the authoritat
 - **Design system:** Vuetify 3 + Lucide icons, semantic theme tokens only, zero arbitrary inline overrides, tooltips on icon buttons, `v-dialog` confirmation before destructive actions.
 - **Anti-cheat zero mock:** never inject dummy arrays or fake objects. Every call hits a real endpoint or surfaces the real HTTP error.
 - **Frontend quality gate:** 100% TypeScript, no bare `any` without a type guard, `pnpm run build` passes with 0 errors, EventBus/Socket.IO/intervals cleaned in `onUnmounted()`, flat lists use server-side `page` / `limit`.
+
+---
+
+## 5. Engineering Rigor, Docker-First & Database Migrations (Consolidated from CLAUDE.md)
+
+### 5.1 Core Engineering Principles
+- **Think Before Coding:** No guessing. State assumptions clearly; list trade-offs when multiple viable options exist; pause and clarify ambiguous requirements.
+- **Simplicity First (YAGNI):** Write the minimum code that solves the problem. Use Go stdlib and DB constraints/indexes before adding abstractions; never create single-implementation interfaces unless required for mock injection in tests. Mark intentional simplifications with `// ponytail: [current limit and upgrade path]`.
+- **Surgical Changes:** Touch only what is necessary for the task scope. Do not reformat or refactor unrelated functioning code; flag dead code instead of deleting it unprompted.
+- **Goal-Driven Execution:** Write a failing unit test or reproduction test first (`Prove-It`), implement until green, and verify 100% test pass rate before and after refactoring.
+
+### 5.2 Docker-First Environment
+- Never assume local host tooling when running CI-equivalent checks: run linting, testing, and building via `make` targets or `docker compose run --rm omni-core ...`.
+
+### 5.3 Database Schema Migrations & Decentralized Seeds
+- **Migrations (Issue #1269):** Sequential pairs in `pkg/migrate/migrations/*.sql` (`000001_name.up.sql` and `000001_name.down.sql`). Loose scripts in `deploy/postgres/` are prohibited.
+- **Seeds (Issue #1300):** Platform metadata strictly in `seeds/platform_admin.sql` and `seeds/platform_rbac.sql`. Domain seeds are decentralized to `internal/<bc>/infrastructure/persistence/seeds/`. All seeds MUST be idempotent (`ON CONFLICT DO NOTHING` or `WHERE NOT EXISTS`).
+- **Runner:** CLI tool at `cmd/seed/main.go` and package `pkg/seeder`.
+- **Quality Gate Check 11 (Issue #1301):** CI scans SQL files in PR diffs, rejecting loose root seeds (whitelisting only `platform_admin.sql` / `platform_rbac.sql`), enforcing the `internal/<bc>/infrastructure/persistence/seeds/` path, and verifying idempotency.

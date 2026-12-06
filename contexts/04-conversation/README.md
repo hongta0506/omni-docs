@@ -26,6 +26,10 @@
 | [`usecases.md`](./usecases.md) | Đặc tả Use Cases & User Stories theo chuẩn BDD (Given-When-Then): Inbound Idempotency, Outbox Dispatch, Cursor Seek, Watermark, Recall. |
 | [`workflows.md`](./workflows.md) | Sơ đồ luồng nghiệp vụ Mermaid: Sequence Inbound/Outbox, State Machine vòng đời tin nhắn, Lưu đồ phân trang Seek Index. |
 | [`test-matrix.md`](./test-matrix.md) | Ma trận kiểm thử nghiệp vụ, điều kiện biên, kiểm thử tải và xử lý tranh chấp đa luồng (Skip Locked, Race Conditions). |
+| [`specs/CHAT-FILTER-AND-ACTIONS-SPEC.md`](./specs/CHAT-FILTER-AND-ACTIONS-SPEC.md) / [`CHAT-UNREAD-COUNT-MAPPING-SPEC.md`](./specs/CHAT-UNREAD-COUNT-MAPPING-SPEC.md) | Bộ lọc hộp thư, thao tác nhanh hội thoại & chuẩn hóa đếm tin chưa đọc. |
+| [`specs/HUMAN-TAKEOVER-CONVERSATION-LEASE-SPEC.md`](./specs/HUMAN-TAKEOVER-CONVERSATION-LEASE-SPEC.md) | Đặc tả cơ chế nhân viên tiếp quản hội thoại (Human Takeover Lease) tạm dừng AI. |
+| [`specs/CROSS-CHANNEL-MESSAGE-REACTION-SYNC-SPEC.md`](./specs/CROSS-CHANNEL-MESSAGE-REACTION-SYNC-SPEC.md) / [`QUOTE`](./specs/CROSS-CHANNEL-QUOTE-AND-REPLY-SYNC-SPEC.md) / [`FORWARDING`](./specs/CROSS-CHANNEL-MESSAGE-FORWARDING-SPEC.md) / [`RECEIPTS`](./specs/CROSS-CHANNEL-READ-RECEIPTS-AND-DELIVERY-SPEC.md) | Đặc tả đồng bộ reaction, quote/reply, chuyển tiếp tin nhắn & trạng thái đã nhận/đã xem đa kênh. |
+| [`specs/MEDIA-ASYNC-PROCESSING-QUEUE-SPEC.md`](./specs/MEDIA-ASYNC-PROCESSING-QUEUE-SPEC.md) / [`MEDIA-LIBRARY-AND-CHAT-PICKER-SPEC.md`](./specs/MEDIA-LIBRARY-AND-CHAT-PICKER-SPEC.md) / [`IMAGE-RENDERING`](./specs/CROSS-CHANNEL-IMAGE-AND-MEDIA-RENDERING-SPEC.md) | Xử lý media bất đồng bộ, thư viện media & render ảnh/file đa kênh. |
 
 ---
 

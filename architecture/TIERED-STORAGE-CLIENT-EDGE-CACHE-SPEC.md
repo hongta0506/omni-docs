@@ -314,3 +314,51 @@ Khi cấp quản lý yêu cầu phân tích chuyên sâu (ví dụ: đánh giá 
    - Trả nguyên bản URL CDN ngoài qua WebSocket để trình duyệt client tự fetch về IndexedDB.
 3. **Giai đoạn 3 (Deprecate Media Tables & Clean Endpoints):**
    - Đóng gói migration drop bảng `media_assets`, `media_folders` khi `omni-web` đã hoàn tất migrate sang `mediaBlobs`.
+
+---
+
+## 10. Kiến Trúc Lưu Trữ 4 Phân Tầng & Lộ Trình OLAP Mở Rộng *(Tổng hợp từ RFC phân tầng)*
+
+### 10.1 Vấn đề khi lưu trữ thuần PostgreSQL
+1. **Phình đĩa (Disk Bloat) & Nghẽn I/O Database:** Tin nhắn văn bản, reaction, audit logs và metadata JSONB sinh hàng triệu dòng/tháng khiến B-Tree index trên `created_at`, `conversation_id`, `external_message_id` vượt Buffer Pool RAM.
+2. **Hết hạn URL Media bên thứ 3:** URL CDN (`zadn.vn`, Telegram MTProto link) hết hạn sau 24–72 giờ gây vỡ ảnh/tệp tin lịch sử.
+3. **Rủi ro nhét Blob vào DB:** Lưu Base64/Binary vào PostgreSQL làm phình WAL, nghẽn Replication và đội chi phí backup.
+
+### 10.2 Sơ đồ 4 Phân tầng (Hot / Relay / Cold OLAP / Client Edge)
+
+```
+                    [ Inbound Gateway (Zalo / Tele / WA) ]
+                                      │
+              ┌───────────────────────┼───────────────────────┐
+              ▼                       ▼                       ▼
+    [ Tier 1: PostgreSQL ]    [ Tier 2: Ephemeral Relay ] [ Tier 3: Cold Archive / OLAP ]
+    (Hot Data: 7–60 ngày)     (MinIO / Local <= 7 ngày)   (ClickHouse / MongoDB - Optional)
+    - Partition theo tháng    - Transit buffer tạm        - Nén text 1:5 – 1:10
+    - Foreign keys & CRM      - Tự động purge sau 7 ngày  - Vector / OLAP SLA analytics
+              │                       │
+              └───────────┬───────────┘
+                          ▼
+              [ Tier 4: Browser Edge Cache ]
+              (IndexedDB via Dexie.js)
+              - 0ms instant render & Cache-First SWR
+              - Offline Image/Video Blob Vault
+```
+
+- **Tier 1 (PostgreSQL Partitioning):** Áp dụng `PARTITION BY RANGE (created_at)` theo tháng nếu lưu cửa sổ nóng 30–60 ngày (hoặc Rolling Hot-Buffer 7 ngày như mục 9); hết chu kỳ thì detach partition không lock bảng.
+- **Tier 2 (Ephemeral Media Relay Buffer):** MinIO/Local Disk chỉ làm transit buffer tối đa 7 ngày rồi purge sạch khi client đã đồng bộ về Tier 4.
+- **Tier 3 (Cold Archive & OLAP — Tùy chọn doanh nghiệp):** ClickHouse (nén 1:5–1:10, truy vấn SLA/AI vector dưới 1s) hoặc MongoDB/ScyllaDB nếu cần lưu JSON payload thô dài hạn.
+
+### 10.3 So sánh kỹ thuật Client Storage: IndexedDB vs LocalStorage
+
+| Tiêu chí | LocalStorage | IndexedDB (`Dexie.js`) | Kết luận |
+|---|---|---|---|
+| **Dung lượng tối đa** | Giới hạn cứng ~5MB | Hàng trăm MB đến vài GB (theo đĩa máy) | IndexedDB đáp ứng được lịch sử chat lớn |
+| **Cơ chế I/O** | Đồng bộ (Synchronous Blocking) | Bất đồng bộ (Async Non-blocking Web Worker) | LocalStorage gây đơ UI khi đọc/ghi JSON dài |
+| **Hỗ trợ kiểu dữ liệu** | Chỉ lưu String (phải Base64) | Hỗ trợ lưu trực tiếp `Blob`, `ArrayBuffer`, `Object` | IndexedDB lưu trực tiếp file ảnh nhị phân |
+| **Khả năng Index** | Không hỗ trợ (phải parse toàn bộ) | Hỗ trợ Index đa trường (`[conversationId+sentAt]`) | IndexedDB cho phép query phân trang tức thì |
+
+### 10.4 Lộ trình Phân kỳ (Phased Roadmap)
+1. **Giai đoạn 1:** Tích hợp `Dexie.js` trên Frontend (IndexedDB cache tin nhắn + `mediaBlobs`).
+2. **Giai đoạn 2:** Ephemeral Media Relay Buffer 7 ngày + WebP thumbnail/worker giải phóng phụ thuộc CDN hết hạn.
+3. **Giai đoạn 3:** PostgreSQL monthly partitioning / 7-day rolling hot-buffer.
+4. **Giai đoạn 4 (Tùy chọn Enterprise):** ClickHouse & CDC pipeline cho Data Mining / OLAP dài hạn.

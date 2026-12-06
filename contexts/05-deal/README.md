@@ -21,7 +21,10 @@
 
 | Tài liệu | Mô tả |
 |---|---|
-| [`mapping-deals-and-orders.md`](./mapping-deals-and-orders.md) | Ánh xạ chi tiết toàn bộ endpoints: Deals, Quotes, Products, Pricebook, Order Store và Pancake webhook integration. |
+| [`api-mapping.md`](./api-mapping.md) | Bảng ánh xạ API thống nhất (85 routes): Deals, Quotes, Products, Pricebook & Order Store. |
+| [`legacy-mapping/mapping-deals-and-orders.md`](./legacy-mapping/mapping-deals-and-orders.md) | *(Legacy)* Ánh xạ chi tiết thiết kế ban đầu từ Fastify + Pancake webhook integration. |
+| [`order-store-and-link-spec.md`](./order-store-and-link-spec.md) | Đặc tả Order Store đa kênh & liên kết đơn hàng. |
+| [`repository-port.md`](./repository-port.md) | Đặc tả Interface Repository tầng Domain & Bun ORM queries. |
 | [`usecases.md`](./usecases.md) | Đặc tả Use Cases & BDD Scenarios (Given-When-Then): Kanban Deal Pipeline, Quote Snapshot, Chiết khấu phê duyệt, Đồng bộ Pancake. |
 | [`workflows.md`](./workflows.md) | Sơ đồ luồng nghiệp vụ Mermaid: State Machine Deal Pipeline, Sequence Pancake POS Order Sync, State Machine Quote Lifecycle. |
 | [`test-matrix.md`](./test-matrix.md) | Ma trận kiểm thử: Invariant Deal Won/Lost, Triệt tiêu sai số tiền tệ `MoneyVO (int64)` và Optimistic Lock trên Kanban. |

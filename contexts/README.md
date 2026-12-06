@@ -26,10 +26,12 @@
 ## 2. Quy Chuẩn Cấu Trúc Nội Bộ Mỗi Bounded Context
 
 Mỗi context trong thư mục này cung cấp:
-1. `README.md`: Tổng quan nghiệp vụ, bảng phân rã Aggregates, Invariants và danh sách Use Cases.
-2. `api-mapping.md`: Bảng ánh xạ route Fastify cũ ➔ Go Command/Query Handler & Connect-RPC service.
-3. `repository-port.md`: Đặc tả Interface Repository tầng Domain (chỉ nhận `*Validated<Aggregate>`), Bun ORM queries và transaction boundaries.
-4. `use-cases/` (nếu có): Step-by-step xử lý logic cho các nghiệp vụ phức tạp.
+1. `README.md`: Tổng quan nghiệp vụ, bảng phân rã Aggregates, Invariants và danh sách Use Cases / Specs.
+2. `business-spec.md` & `domain-spec.md`: Đặc tả nghiệp vụ và mô hình Domain.
+3. `api-mapping.md`: Bảng ánh xạ endpoint thống nhất sang Go Command/Query Handler & Connect-RPC service (các bảng đối soát Fastify v1 cũ lưu tại `legacy-mapping/` nếu có).
+4. `repository-port.md`: Đặc tả Interface Repository tầng Domain (chỉ nhận `*Validated<Aggregate>`), Bun ORM queries và transaction boundaries.
+5. `usecases.md`, `workflows.md`, `test-matrix.md`: Đặc tả BDD, sơ đồ luồng Mermaid và ma trận kiểm thử.
+6. `specs/` *(nếu có)*: Các đặc tả tính năng chuyên sâu thuộc quyền sở hữu của Bounded Context đó.
 
 ---
 

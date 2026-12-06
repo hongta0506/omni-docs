@@ -1,6 +1,6 @@
 # ADR — Workspace Website Trong Cùng App Hay App Riêng
 
-**Trạng thái:** Accepted (2026-11-17) · **Ngày:** 2026-11-17 · **Liên quan:** [FRONTEND-NAV-LAYOUT-SPEC](./FRONTEND-NAV-LAYOUT-SPEC.md), [STOREFRONT-BC9-SPEC](./STOREFRONT-BC9-SPEC.md), [ADR-STOREFRONT-BC-VS-SEPARATE-SERVICE](./ADR-STOREFRONT-BC-VS-SEPARATE-SERVICE.md)
+**Trạng thái:** Accepted (2026-11-17) · **Ngày:** 2026-11-17 · **Liên quan:** [FRONTEND-NAV-LAYOUT-SPEC](../FRONTEND-NAV-LAYOUT-SPEC.md), [STOREFRONT-BC9-SPEC](../../contexts/09-storefront/specs/STOREFRONT-BC9-SPEC.md), [ADR-STOREFRONT-BC-VS-SEPARATE-SERVICE](./ADR-STOREFRONT-BC-VS-SEPARATE-SERVICE.md)
 
 ---
 
@@ -74,7 +74,7 @@ ADR này chỉ nói về **màn hình cấu hình** website (nhận diện, tran
 | Logic nghiệp vụ | có (qua backend) | **không** — chỉ render + gọi API |
 | Widget chat | cấu hình + đọc hội thoại trong inbox | hiển thị widget cho khách |
 
-Hệ quả: mọi đặc tả có màn hình khách nhìn thấy phải ghi rõ repo đích — xem [`STOREFRONT-WEBCHAT-CHANNEL-SPEC.md`](./STOREFRONT-WEBCHAT-CHANNEL-SPEC.md) §1.1 và [`PAYMENT-METHODS-ADAPTER-SPEC.md`](./PAYMENT-METHODS-ADAPTER-SPEC.md) §7.1.
+Hệ quả: mọi đặc tả có màn hình khách nhìn thấy phải ghi rõ repo đích — xem [`STOREFRONT-WEBCHAT-CHANNEL-SPEC.md`](../../contexts/02-channel/specs/STOREFRONT-WEBCHAT-CHANNEL-SPEC.md) §1.1 và [`PAYMENT-METHODS-ADAPTER-SPEC.md`](../../contexts/09-storefront/specs/PAYMENT-METHODS-ADAPTER-SPEC.md) §7.1.
 
 ### 4.2 Điều kiện bắt buộc
 

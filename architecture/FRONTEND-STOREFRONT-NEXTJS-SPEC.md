@@ -198,6 +198,6 @@ Không có route handler nào trả về access token trong body.
 
 ## 9. Tài Liệu Liên Quan
 
-- [`STOREFRONT-BC9-SPEC.md`](./STOREFRONT-BC9-SPEC.md) — ranh giới BC, bảng dữ liệu, luồng nghiệp vụ.
+- [`STOREFRONT-BC9-SPEC.md`](../contexts/09-storefront/specs/STOREFRONT-BC9-SPEC.md) — ranh giới BC, bảng dữ liệu, luồng nghiệp vụ.
 - [`FRONTEND-NEXTJS-ARCHITECTURE-SPEC.md`](./FRONTEND-NEXTJS-ARCHITECTURE-SPEC.md) — chuẩn chung Next.js của Omni Platform.
 - [`../contexts/09-storefront/README.md`](../contexts/09-storefront/README.md) — trách nhiệm và invariant.

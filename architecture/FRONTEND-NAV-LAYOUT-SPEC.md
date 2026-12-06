@@ -134,7 +134,7 @@ Mỗi panel ≤ 10 mục hiển thị, phần còn lại qua ô lọc. Không m�
 
 ### 3.7 Workspace Website
 
-Cùng khung, rail 8 đích, cây riêng: `Tổng quan · Giao diện · Trang · Danh mục · Bán hàng · Vận chuyển · Thanh toán · Tên miền`. Ranh giới và lý do tách: xem [ADR-FRONTEND-WORKSPACE-VS-SEPARATE-APP](./ADR-FRONTEND-WORKSPACE-VS-SEPARATE-APP.md).
+Cùng khung, rail 8 đích, cây riêng: `Tổng quan · Giao diện · Trang · Danh mục · Bán hàng · Vận chuyển · Thanh toán · Tên miền`. Ranh giới và lý do tách: xem [ADR-FRONTEND-WORKSPACE-VS-SEPARATE-APP](./adrs/ADR-FRONTEND-WORKSPACE-VS-SEPARATE-APP.md).
 
 ### 3.8 Nút AI Copilot (cam)
 
@@ -244,7 +244,7 @@ Phase 1–2 làm được ngay, không chờ backend.
 
 ## 9. Liên Quan
 
-- [STOREFRONT-BC9-SPEC.md](./STOREFRONT-BC9-SPEC.md) §2.2 — ranh giới BC 09
-- [ADR-FRONTEND-WORKSPACE-VS-SEPARATE-APP.md](./ADR-FRONTEND-WORKSPACE-VS-SEPARATE-APP.md)
+- [STOREFRONT-BC9-SPEC.md](../contexts/09-storefront/specs/STOREFRONT-BC9-SPEC.md) §2.2 — ranh giới BC 09
+- [ADR-FRONTEND-WORKSPACE-VS-SEPARATE-APP.md](./adrs/ADR-FRONTEND-WORKSPACE-VS-SEPARATE-APP.md)
 - [FRONTEND-STOREFRONT-NEXTJS-SPEC.md](./FRONTEND-STOREFRONT-NEXTJS-SPEC.md)
 - Mã hiện tại: `src/components/layout/sidebar.tsx`, `app-shell.tsx`, `top-nav.tsx`, `mobile-bottom-nav.tsx`

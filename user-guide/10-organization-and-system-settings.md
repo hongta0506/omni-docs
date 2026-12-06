@@ -21,6 +21,7 @@
 
 ![Quản lý Nhân sự & Đội ngũ](./assets/10-organization-and-system-settings/04-users.png)
 ![Sơ đồ tổ chức & Phòng ban](./assets/10-organization-and-system-settings/07-departments.png)
+![Nhóm quyền & Phân quyền theo vai trò](./assets/10-organization-and-system-settings/05-permission-groups.png)
 ![Phân quyền & Nhóm quyền RBAC](./assets/10-organization-and-system-settings/06-rbac.png)
 
 ### Các bước thiết lập đội ngũ:

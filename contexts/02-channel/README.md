@@ -34,6 +34,11 @@
 | [`workflows.md`](./workflows.md) | **Sơ đồ luồng & UML**: Sequence Diagram điều phối tin nhắn Inbound/Outbound, State Machine phiên kết nối, Flowchart phân luồng Official vs Unofficial. |
 | [`test-matrix.md`](./test-matrix.md) | **Ma trận kiểm thử**: Test Scenarios từ Sticky Proxy Binding, Token Bucket Rate Limiting, HMAC Verification, đến Jitter Outbound Delay. |
 | [`architecture/CHANNEL-GATEWAYS-ARCHITECTURE.md`](../../architecture/CHANNEL-GATEWAYS-ARCHITECTURE.md) | Kiến trúc chi tiết các Channel Gateways: Zalo Personal sidecar, Telegram MTProto, WhatsApp Gateway, Egress Proxy Pool. |
+| [`specs/ZALO-GROUP-MEMBER-SCRAPING-AUTOMATION-SPEC.md`](./specs/ZALO-GROUP-MEMBER-SCRAPING-AUTOMATION-SPEC.md) | Đặc tả tự động quét thành viên nhóm Zalo sang Lead CRM. |
+| [`specs/MULTI-CHANNEL-BROWSER-WORKER-SPEC.md`](./specs/MULTI-CHANNEL-BROWSER-WORKER-SPEC.md) | Đặc tả worker trình duyệt đa kênh Camoufox (FB/IG/TikTok, SSH nodes, dynamic pool). |
+| [`specs/STOREFRONT-WEBCHAT-CHANNEL-SPEC.md`](./specs/STOREFRONT-WEBCHAT-CHANNEL-SPEC.md) | Đặc tả kênh Webchat Storefront (`wc_token`, SSE stream, AI auto-reply & visitor sync). |
+| [`telegram-personal-full-spec.md`](./telegram-personal-full-spec.md) / [`telegram-personal-gateway-spec.md`](./telegram-personal-gateway-spec.md) | Ma trận parity tính năng Telegram Personal và kiến trúc daemon MTProto `gotd/td`. |
+| [`zalo-phone-history-sync-spec.md`](./zalo-phone-history-sync-spec.md) | Đặc tả khôi phục lịch sử Zalo từ điện thoại (`transfer-sync-v2`, CMD 590/591). |
 
 ---
 
