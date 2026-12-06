@@ -44,7 +44,7 @@
 | **3. Customer & Lead** | [`contexts/03-customer/`](./contexts/03-customer/) | 92 | Contact Golden Record, Lead pool, Lists, Appointments, Repo Port |
 | **4. Conversation & Media** | [`contexts/04-conversation/`](./contexts/04-conversation/) | 82 | Chat inbox, Messages, Presets, Folders, Media assets, Invariants |
 | **5. Deal & E-commerce** | [`contexts/05-deal/`](./contexts/05-deal/) | 85 | Deals pipeline, Quotes báo giá, Products, Order store Pancake |
-| **6. Marketing & Automation** | [`contexts/06-marketing/`](./contexts/06-marketing/) | 84 | Tags, Broadcast campaigns, Sequences nuôi dưỡng, Automation |
+| **6. Marketing & Automation** | [`contexts/06-marketing/`](./contexts/06-marketing/) | 84 | Tags, Broadcast campaigns, Sequences nuôi dưỡng, Automation, [Competitor Spy & Auto-Post (Camoufox)](./contexts/06-marketing/specs/COMPETITOR-SPY-CONTENT-AUTOPOST-CAMOUFOX-SPEC.md) |
 | **7. AI Agent & Knowledge** | [`contexts/07-aiagent/`](./contexts/07-aiagent/) | 65 | Providers, AI Agents, RAG Knowledge base, Ops Radar |
 | **8. Service API & Gateway** | [`contexts/08-serviceapi/`](./contexts/08-serviceapi/) | 40 | Public API daemons, HMAC auth, Webhooks, SLA Analytics |
 | **9. Storefront** | [`contexts/09-storefront/`](./contexts/09-storefront/) | — | Giỏ hàng, Checkout, Coupons, Đơn Website, Bank Email Reconciliation |

@@ -1,7 +1,7 @@
 # Multi-Channel Browser Worker — Resource, Networking & Identity Spec
 
 > Scope: Camoufox worker containers for Facebook / Instagram / TikTok (crawler + customer login + auto-post).
-> Status: **DRAFT — decisions locked, implementation not started.**
+> Status: **CORE GO ORCHESTRATOR IMPLEMENTED (`#2029`–`#2031`); Worker Image & End-to-End CRM Pipeline (Competitor Spy → AI Content → Auto-Post) specified in [`COMPETITOR-SPY-CONTENT-AUTOPOST-CAMOUFOX-SPEC.md`](../../06-marketing/specs/COMPETITOR-SPY-CONTENT-AUTOPOST-CAMOUFOX-SPEC.md).**
 > This document is the contract for `internal/docker`, `internal/mcp`, `internal/channel`, `internal/profile`.
 
 ---
@@ -348,10 +348,11 @@ from that path; it never writes back.
 
 ## 9. What this document does not decide yet
 
-- MCP transport for the remote nodes (SSE vs. stdio over SSH) — needs a spike.
-- Whether `camoufox-mcp-server` forks or wraps upstream — affects the interception tool surface.
-- Normalizer prompt contract for the unified schema (§5 of the original brief) — separate spec.
-- Per-platform proof-of-post selectors — must be measured against live pages, not guessed.
+*(Đã chốt tiếp phần tích hợp CRM & Worker MCP contract trong [`COMPETITOR-SPY-CONTENT-AUTOPOST-CAMOUFOX-SPEC.md`](../../06-marketing/specs/COMPETITOR-SPY-CONTENT-AUTOPOST-CAMOUFOX-SPEC.md):)*
+
+- **MCP transport:** Đã khóa **HTTP JSON-RPC 2.0 trên loopback qua SSH tunnel** (`POST http://127.0.0.1:<port>/mcp` tại `internal/channel/infrastructure/browser/mcp_client.go`, 7 tool MVP + 3 tool v1.1).
+- **Normalizer & CRM Pipeline (Competitor Spy → AI Content Studio → `social_posts` Auto-Post + Proof):** Xem toàn bộ schema DB, 2-Stage Normalizer, API contract & Design checklist tại [`COMPETITOR-SPY-CONTENT-AUTOPOST-CAMOUFOX-SPEC.md`](../../06-marketing/specs/COMPETITOR-SPY-CONTENT-AUTOPOST-CAMOUFOX-SPEC.md).
+- Các điểm còn kiểm đo khi build container `omni/camoufox-worker`: packaging `camoufox-mcp-server` và verify live selectors cho composer FB / IG / TikTok trên từng phiên bản web mục tiêu.
 
 ---
 

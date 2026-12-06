@@ -24,6 +24,7 @@
 | [`api-mapping.md`](./api-mapping.md) | Bảng ánh xạ API thống nhất (84 routes): Tags, Campaigns, Broadcasts, Sequences & Automation. |
 | [`legacy-mapping/mapping-marketing-and-channels.md`](./legacy-mapping/mapping-marketing-and-channels.md) | *(Legacy)* Ánh xạ thiết kế ban đầu cho campaign & channel dispatching. |
 | [`automation-sequence-worker-spec.md`](./automation-sequence-worker-spec.md) | Đặc tả worker thực thi kịch bản nuôi dưỡng & automation sequence. |
+| [`specs/COMPETITOR-SPY-CONTENT-AUTOPOST-CAMOUFOX-SPEC.md`](./specs/COMPETITOR-SPY-CONTENT-AUTOPOST-CAMOUFOX-SPEC.md) | **Camoufox Competitor Spy, AI Content Studio & Auto-Post**: Đặc tả khép kín từ theo dõi đối thủ (FB/IG/TikTok), 2-Stage Normalizer, Viral Velocity, AI viết lại content (`BC 7`/`BC 5`/`BC 10`), duyệt bài `social_posts` tới `PostRunner` & ảnh `proof.png`. |
 | [`repository-port.md`](./repository-port.md) | Đặc tả Interface Repository tầng Domain & Bun ORM queries. |
 | [`usecases.md`](./usecases.md) | Đặc tả Use Cases & BDD Scenarios (Given-When-Then): Anti-Ban Broadcast, Rate Limiter Jitter, Drip Sequence, Auto-Exit on Reply. |
 | [`workflows.md`](./workflows.md) | Sơ đồ luồng nghiệp vụ Mermaid: Sequence Broadcast Jitter Dispatcher, State Machine Sequence Drip, Flowchart Automation Engine. |
