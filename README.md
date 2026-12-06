@@ -9,7 +9,8 @@
 | Chỉ số | Giá trị | Giải thích |
 |---|---|---|
 | **Tổng routes thô (Raw Scan)** | **792** | Quét tự động từ toàn bộ codebase Fastify/Node.js production (bao gồm biến thể params, internal, dev routes). |
-| **Routes nghiệp vụ chuẩn hóa** | **615** | Phạm vi di trú chính thức, phân bổ trên 8 Bounded Contexts. |
+| **Routes nghiệp vụ chuẩn hóa** | **615** | Phạm vi di trú chính thức ban đầu, phân bổ trên 8 Bounded Contexts. |
+| **Routes thực tế `omni-core` (`staging`)** | **1,363 HTTP + 20 gRPC** | Đo trực tiếp từ `omni-core/internal/*/interfaces/{http,grpc}` trên cả 10 Bounded Contexts (2026-12). |
 | **Background Workers** | **27** | Queue workers, cron jobs, đồng bộ dữ liệu và webhooks. |
 | **Bounded Contexts (BC)** | **10** | 8 BC di trú từ Fastify + BC 09 (`storefront`) & BC 10 (`content`) tại `omni-core/internal/`. |
 | **Giao thức hỗ trợ** | **Multi-Protocol** | Connect-RPC (HTTP/2 Protobuf), RESTful JSON (ServeMux Go 1.22+), SSE Stream, WebSocket Hub. |
@@ -33,6 +34,8 @@
 | [`ZALOCRM-FUNCTIONAL-CATALOG.md`](./archive/legacy-zalocrm/ZALOCRM-FUNCTIONAL-CATALOG.md) | Danh mục chức năng nghiệp vụ ZaloCRM cũ *(đã lưu trữ tại `archive/`)* | 792 endpoints & 27 workers phân tích từ mã nguồn Fastify, catalog 34 modules nghiệp vụ nguyên bản. |
 | [`COPILOT-RAG-GUIDE-AND-AUTOMATION-ACTION-HARNESS-SPEC.md`](./contexts/07-aiagent/specs/COPILOT-RAG-GUIDE-AND-AUTOMATION-ACTION-HARNESS-SPEC.md) | RAG Hướng dẫn sử dụng & Action Harness Tự động hóa | Tra cứu RAG docs hệ thống trên GoSO Copilot toàn cục và Autonomy Gate L1 đề xuất tạo/gắn flow bám đuổi an toàn. |
 | [`ROLE-BASED-RESOURCE-QUOTA-AND-USAGE-LIMIT-SPEC.md`](./architecture/ROLE-BASED-RESOURCE-QUOTA-AND-USAGE-LIMIT-SPEC.md) | Hạn mức Tài nguyên & Định mức theo Vai trò | Quy tắc quota AI & tài khoản social xuyên suốt `identity`, `channel`, `aiagent`. |
+| [`CRM-FUNCTION-AND-MCP-COVERAGE-MATRIX.md`](./architecture/CRM-FUNCTION-AND-MCP-COVERAGE-MATRIX.md) | Ma trận kiểm toán Function & MCP 10 BCs | Đối soát `1,363 HTTP routes` thực tế trên 10 BCs, 5 silo cần hợp nhất và độ phủ MCP quy hoạch. |
+| [`UNIFIED-CRM-MCP-FULL-SYSTEM-SPEC.md`](./contexts/07-aiagent/specs/UNIFIED-CRM-MCP-FULL-SYSTEM-SPEC.md) | Đặc tả Unified CRM MCP Server toàn hệ thống | Kiến trúc Dual-Transport (MCP HTTP + Connect-RPC `GOSOCRMConnectorService`), 98 MCP Tools cho 10 BCs, RBAC/HITL & UI Copilot Chat. |
 
 ### 2.2 Đặc Tả 10 Bounded Contexts (`contexts/`)
 > Thư mục chi tiết: [`contexts/README.md`](./contexts/README.md)
@@ -47,8 +50,8 @@
 | **6. Marketing & Automation** | [`contexts/06-marketing/`](./contexts/06-marketing/) | 84 | Tags, Broadcast campaigns, Sequences nuôi dưỡng, Automation, [Competitor Spy & Auto-Post (Camoufox)](./contexts/06-marketing/specs/COMPETITOR-SPY-CONTENT-AUTOPOST-CAMOUFOX-SPEC.md) |
 | **7. AI Agent & Knowledge** | [`contexts/07-aiagent/`](./contexts/07-aiagent/) | 65 | Providers, AI Agents, RAG Knowledge base, Ops Radar |
 | **8. Service API & Gateway** | [`contexts/08-serviceapi/`](./contexts/08-serviceapi/) | 40 | Public API daemons, HMAC auth, Webhooks, SLA Analytics |
-| **9. Storefront** | [`contexts/09-storefront/`](./contexts/09-storefront/) | — | Giỏ hàng, Checkout, Coupons, Đơn Website, Bank Email Reconciliation |
-| **10. Content** | [`contexts/10-content/`](./contexts/10-content/) | — | Bài viết, Trang tĩnh, Blocks nội dung Storefront & CMS |
+| **9. Storefront** | [`contexts/09-storefront/`](./contexts/09-storefront/) | 61 | Giỏ hàng, Checkout, Coupons, Đơn Website, Bank Email Reconciliation |
+| **10. Content** | [`contexts/10-content/`](./contexts/10-content/) | 14 | Bài viết, Trang tĩnh, Blocks nội dung Storefront & CMS |
 
 ### 2.3 Hướng Dẫn Sử Dụng CRM AI (`user-guide/`)
 > Thư mục chi tiết: [`user-guide/README.md`](./user-guide/README.md)

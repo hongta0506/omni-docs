@@ -62,3 +62,5 @@
 - **Clef Decision Engine (`decision_*`):** `/api/v1/admin/decision/{status,llm,logs,playground,orgs/{orgId},engine/disable,engine/reactivate}`
 - **AI Agents Knowledge, Bindings & Auto-Reply:** `/api/v1/ai-agents/accounts/{id}/auto-reply`, `/api/v1/ai-agents/{id}/{bindings,channel-reply,context-files,documents,files,sync-knowledge,rotate-secret/promote,rotate-secret/stage}`, `/api/v1/ai-agents/config/proactive`
 - **Ops Radar & Metric Advice:** `ops_radar_groups.go`, `opsradar_handler.go`, `radar_reports.go`, `metric_advice_*`, `copilot_trace_handler.go`, `goso_config_handler.go`
+- **Unified CRM MCP Server (`SPEC-ARCH-MCP-FULL-001`):** `POST /mcp/v1` (JSON-RPC 2.0 Streamable HTTP `2025-03-26`), `GET /mcp/v1/tools`, Connect-RPC `goso.v1.GOSOCRMConnectorService` (xem [`./specs/UNIFIED-CRM-MCP-FULL-SYSTEM-SPEC.md`](./specs/UNIFIED-CRM-MCP-FULL-SYSTEM-SPEC.md)).
+- **AI Copilot Chat, Proposals & Traces:** `POST /api/v1/ai/copilot/chat` (SSE), `GET /api/v1/ai/copilot/proposals`, `POST /api/v1/ai/copilot/proposals/{id}/{approve,reject}`, `GET /api/v1/ai/copilot/sessions`, `GET /api/v1/ai/copilot/sessions/{id}/turns`.

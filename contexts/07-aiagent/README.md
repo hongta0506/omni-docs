@@ -13,7 +13,7 @@
 | **Aggregate Roots** | `AIAgent`, `AIProvider`, `KnowledgeBase`, `RadarAlert` |
 | **Entities con** | `KnowledgeDocument`, `DocumentChunk`, `AgentSkill`, `RadarMetric` |
 | **Value Objects** | `ModelConfigVO` (Temperature, MaxTokens), `EmbeddingVector`, `HandoffCondition` |
-| **Giao thức** | Connect-RPC (`aiagent.v1.AIAgentService`), REST (`/api/v1/ai-agents/*`, `/api/v1/goclaw-providers/*`, `/api/v1/ops-radar/*`) |
+| **Giao thức** | Connect-RPC (`aiagent.v1.AIAgentService`, `goso.v1.GOSOCRMConnectorService`), MCP Streamable HTTP (`POST /mcp/v1`), REST (`/api/v1/ai-agents/*`, `/api/v1/ai/copilot/*`, `/api/v1/goclaw-providers/*`, `/api/v1/ops-radar/*`) |
 
 ---
 
@@ -21,6 +21,7 @@
 
 | Tài liệu | Mô tả |
 |---|---|
+| [`specs/UNIFIED-CRM-MCP-FULL-SYSTEM-SPEC.md`](./specs/UNIFIED-CRM-MCP-FULL-SYSTEM-SPEC.md) | **Đặc tả chuẩn toàn hệ thống (`SPEC-ARCH-MCP-FULL-001`)**: Unified CRM MCP Server (Dual Transport HTTP/Connect-RPC), 98 MCP Tools cho 10 BCs, 10 Resources, 6 Prompts, Bảo mật RBAC/HITL L1 & Hợp đồng GoSO ↔ Copilot Chat UI. |
 | [`api-mapping.md`](./api-mapping.md) | Bảng ánh xạ API thống nhất (65 routes): AI Agents, GoClaw Providers, Knowledge Base & Ops Radar. |
 | [`legacy-mapping/mapping-ai-agent-and-goclaw-bridge.md`](./legacy-mapping/mapping-ai-agent-and-goclaw-bridge.md) | *(Legacy)* Đối soát endpoints AI Agents & GoClaw Providers bridge giai đoạn chuyển đổi. |
 | [`repository-port.md`](./repository-port.md) | Đặc tả Interface Repository tầng Domain & Bun ORM queries. |
