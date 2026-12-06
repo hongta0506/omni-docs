@@ -9,6 +9,7 @@
 Cấu hình các quy tắc tự động kích hoạt hành động khi khách hàng thực hiện sự kiện (như nhắn tin lần đầu, đặt hàng, quét nhóm xong...).
 
 ![Mục Tiêu & Chiến Dịch Kết Bạn](./assets/07-marketing-automation-and-appointments/01-triggers.png)
+![Tạo Mục Tiêu Chiến Dịch Mới](./assets/07-marketing-automation-and-appointments/01b-triggers-new.png)
 
 ### Các bước thực hiện:
 1. Vào **Marketing → Triggers** (`/marketing/triggers`).
@@ -33,6 +34,7 @@ Thiết kế chuỗi tin nhắn chăm sóc tự động nhiều bước theo m�
 Xây dựng sẵn thư viện đoạn văn bản/ảnh tái sử dụng cho Broadcast và phím tắt gõ nhanh trong khung chat `/chat`.
 
 ![Khối nội dung](./assets/07-marketing-automation-and-appointments/03-blocks.png)
+![Tạo Khối Nội Dung Mới](./assets/07-marketing-automation-and-appointments/03b-blocks-new.png)
 ![Mẫu Tin Nhắn Gõ Tắt](./assets/07-marketing-automation-and-appointments/04-templates.png)
 
 ---
@@ -52,6 +54,10 @@ Tạo tệp khách hàng (import CSV hoặc lọc từ kết quả quét Zalo/CR
 
 ![Tệp khách hàng](./assets/07-marketing-automation-and-appointments/08-lists.png)
 ![Gửi tin Hàng loạt](./assets/07-marketing-automation-and-appointments/07-broadcasts.png)
+![Soạn Chiến Dịch Gửi Tin Hàng Loạt](./assets/07-marketing-automation-and-appointments/07b-broadcasts-new.png)
+
+### Bể Phân phối Lead Marketing (`/marketing/lead-pool`)
+![Bể Phân phối Lead Marketing](./assets/07-marketing-automation-and-appointments/11-marketing-lead-pool.png)
 
 ### Các bước chạy Broadcast:
 1. Vào **Tệp khách hàng** (`/marketing/lists`) → nhấn **Import CSV** hoặc tạo tệp từ danh sách khách có sẵn.

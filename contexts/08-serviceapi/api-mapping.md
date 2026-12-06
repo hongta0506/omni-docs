@@ -42,3 +42,12 @@
 | `GET` | `/api/v1/analytics/conversions` | `analytics_handler.go:GetConversions`| `queries.GetConversionRates` | `GetConversionRates` |
 | `GET` | `/api/v1/dashboard/metrics` | `dashboard_handler.go:GetMetrics` | `queries.GetDashboardMetrics` | `GetDashboardMetrics` |
 | `GET` | `/api/v1/dashboard/export-excel`| `dashboard_handler.go:ExportExcel` | `queries.GenerateAnalyticsExcel` | `GenerateExcel` |
+
+---
+
+## Bổ Sung Endpoints Thực Tế (`omni-core/internal/serviceapi/interfaces/http/`, 2026-12 Audit)
+
+- **DLQ Admin & Ops Approval:** `/api/v1/admin/dlq`, `/api/v1/admin/dlq/redrive-all`, `ops_approval_handler.go`
+- **Analytics & Reports:** `/api/v1/analytics/{overview,conversion-funnel,conversions,custom,response-time,sla,sla/schedule,team-performance}`, `/api/v1/analytics/agents/scorecard{/export}`, `/api/v1/analytics/conversations/analyze-stream`
+- **Saved & Export Reports:** `/api/v1/reports/{appointments,audit,automation,contacts,crm-usage,engagement,export,lead-pool,messages,nick-fleet,overview,pipeline,sales-performance}`, `/api/v1/saved-reports/{id}/run`, `/api/v1/dashboard/export-excel`
+- **Service Credentials, Kill Switch & MCP:** `/api/v1/service/credentials/{id}/kill-switch`, `mcp_tools_handler.go`, `retail_search_handler.go`, `whoami_handler.go`

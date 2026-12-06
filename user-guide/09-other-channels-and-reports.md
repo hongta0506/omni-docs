@@ -9,8 +9,12 @@
 Ngoài Zalo, CRM hỗ trợ kết nối tập trung các kênh nhắn tin quốc tế và mạng xã hội phổ biến.
 
 ![Quản lý tài khoản Telegram](./assets/09-other-channels-and-reports/01-channels-telegram.png)
+![Tài khoản Telegram Bot API](./assets/09-other-channels-and-reports/01b-telegram-bot.png)
+![Proxy Telegram](./assets/09-other-channels-and-reports/01c-telegram-proxies.png)
 ![Quản lý tài khoản WhatsApp](./assets/09-other-channels-and-reports/02-channels-whatsapp.png)
+![WhatsApp Cloud API](./assets/09-other-channels-and-reports/02b-whatsapp-cloud-api.png)
 ![Quản lý tài khoản Facebook Cá nhân](./assets/09-other-channels-and-reports/03-channels-facebook.png)
+![Facebook Pages](./assets/09-other-channels-and-reports/03b-facebook-pages.png)
 
 ### Các bước kết nối nhanh:
 1. Vào **Kênh liên lạc** → chọn **Telegram** (`/channels/telegram`), **WhatsApp** (`/channels/whatsapp`) hoặc **Facebook** (`/channels/facebook`).

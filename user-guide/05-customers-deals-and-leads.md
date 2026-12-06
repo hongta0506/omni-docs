@@ -9,6 +9,7 @@
 Màn hình **Quản lý khách hàng** lưu trữ toàn bộ thông tin liên hệ thu thập từ Zalo, Facebook, Webchat, đơn hàng Website và file import.
 
 ![Quản lý khách hàng](./assets/05-customers-deals-and-leads/01-contacts.png)
+![Thêm Khách Hàng Mới](./assets/05-customers-deals-and-leads/01b-contacts-create.png)
 
 ### Các bước thực hiện:
 1. Vào menu **Khách hàng → Danh sách KH** (`/contacts`).
@@ -35,6 +36,7 @@ Quản lý thông tin các khách hàng tổ chức / doanh nghiệp và danh s�
 Quản lý cơ hội bán hàng theo dạng bảng Kanban kéo-thả qua từng bước chốt đơn.
 
 ![Phễu bán hàng Deals](./assets/05-customers-deals-and-leads/03-deals-pipeline.png)
+![Tạo Cơ Hội Bán Hàng Mới](./assets/05-customers-deals-and-leads/03b-deals-create.png)
 
 ### Các bước sử dụng:
 1. Vào menu **Khách hàng → Cơ hội (Deals)** (`/deals`).

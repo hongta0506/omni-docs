@@ -61,3 +61,11 @@
 | `GET` | `/api/v1/order-store/orders` | `orders_handler.go:ListOrders` | `queries.ListStoreOrders` | `ListStoreOrders` |
 | `POST` | `/api/v1/order-store/orders` | `orders_handler.go:CreateOrder`| `commands.CreateStoreOrder` | `CreateStoreOrder` |
 | `POST` | `/api/v1/pancake/webhook` | `orders_handler.go:PancakeWebhook`| `commands.ProcessPancakeOrder` | `ProcessPancakeOrder` |
+
+---
+
+## Bổ Sung Endpoints Thực Tế (`omni-core/internal/deal/interfaces/http/`, 2026-12 Audit)
+
+- **Catalog Admin & Public:** `/api/v1/catalog`, `/api/v1/catalog/categories/{id}/parent`, `/api/v1/catalog/products/{id}/{publish,unpublish}` (`catalog_admin_handler.go`, `catalog_public_handler.go`, `catalog_read.go`)
+- **Deals Pipeline & Approvals:** `/api/v1/deals/approvals/pending`, `/api/v1/deals/{id}/{approve,reject,transition,undo}`, `/api/v1/deals/{metrics,pipeline/summary,pipeline-view,views-count}`, `/api/v1/deals/won-loss-reasons` (`#1992`), `/api/v1/deal-stages/reorder`
+- **Quotes, Contracts & Order Platform:** `quote_approval_handler.go`, `quote_preview_handler.go`, `quote_version_tail.go`, `/api/v1/contracts`, `/api/v1/bang-gia`, `purchase_segment_handler.go`, `/api/v1/order-platform/{connection,orders,products,status}`

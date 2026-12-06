@@ -48,6 +48,7 @@ Tự động đối chiếu email/biến động giao dịch ngân hàng với c
 Tạo báo giá gửi khách hàng và chuyển đổi thành hợp đồng khi khách xác nhận.
 
 ![Quản lý Báo giá](./assets/06-orders-quotes-and-reconciliation/04-quotes.png)
+![Tạo Báo Giá Mới](./assets/06-orders-quotes-and-reconciliation/04b-quotes-create.png)
 
 ### Các bước thực hiện:
 1. Vào **Bán hàng → Báo giá** (`/quotes`) → nhấn **Tạo báo giá** → chọn khách hàng, sản phẩm/bảng giá, chiết khấu, hạn hiệu lực → xuất hoặc gửi khách qua chat.
