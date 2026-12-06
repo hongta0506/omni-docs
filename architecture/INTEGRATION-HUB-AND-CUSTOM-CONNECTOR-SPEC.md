@@ -151,10 +151,10 @@ Mọi bảng cô lập theo `tenant_id` (Zero Cross-BC Foreign Keys):
 
 | Phase | Repo & Board | Phạm vi chính | Theo dõi |
 |---|---|---|---|
-| **Phase H1** | `omni-core` (Project #11) | `pkg/fieldmap/`, DB Migrations, Catalog + Custom CRUD, SSRF Guard & Dry-Run Sandbox API | — |
-| **Phase H2** | `omni-core` (Project #11) | `CustomHTTPCarrierAdapter` + `CustomHTTPERPAdapter` + HMAC Webhook + `ExecuteWithRetry`/DLQ | — |
-| **Phase H3** | `omni-web-next` (`Development`) | Hybrid Hub `/settings/integrations`, Schema-Driven Forms, Visual Mapper & Dry-Run Sandbox (`<= 350L/file`, giữ 37 mục nav) | — |
-| **Phase H4** | `omni-web` (Project #11) | Vue 3.5 + Vuetify 4 (`hsLight`) Integration Hub & Studio parity (`#251` layout, `< 500L/SFC`) | — |
+| **Phase H1** | `omni-core` (Project #11 → `Todo`) | `pkg/fieldmap/`, DB Migrations, Catalog + Custom CRUD, SSRF Guard & Dry-Run Sandbox API | [`hongta0506/omni-core#2120`](https://github.com/hongta0506/omni-core/issues/2120) |
+| **Phase H2** | `omni-core` (Project #11 → `Todo`) | `CustomHTTPCarrierAdapter` + `CustomHTTPERPAdapter` + HMAC Webhook + `ExecuteWithRetry`/DLQ | [`hongta0506/omni-core#2121`](https://github.com/hongta0506/omni-core/issues/2121) |
+| **Phase H3** | `omni-web-next` (`Development` → `Todo`) | Hybrid Hub `/settings/integrations`, Schema-Driven Forms, Visual Mapper & Dry-Run Sandbox (`<= 350L/file`, giữ 37 mục nav) | [`omni-web-next#796`](https://gitlab.com/hong.taxuan/omni-web-next/-/work_items/796) |
+| **Phase H4** | `omni-web` (Project #11 → `Todo`) | Vue 3.5 + Vuetify 4 (`hsLight`) Integration Hub & Studio parity (`#251` layout, `< 500L/SFC`) | [`hongta0506/omni-web#282`](https://github.com/hongta0506/omni-web/issues/282) |
 
 ### Ma Trận Kiểm Thử Bắt Buộc (8 Kịch Bản Cốt Lõi)
 1. **SSRF Block:** Nhập `http://127.0.0.1:8088`, `http://goso:8088`, `http://169.254.169.254`, `http://10.0.0.5` → từ chối `400 SECURITY_SSRF_BLOCKED` ở cả CRUD lẫn Dry-Run Dialer.
