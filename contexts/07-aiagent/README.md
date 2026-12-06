@@ -28,6 +28,7 @@
 | [`clef-decision-engine-spec.md`](./clef-decision-engine-spec.md) | Đặc tả Clef Decision Engine phân loại & định tuyến phản hồi. |
 | [`specs/AGENT-HANDS-MCP-SERVICE-API-SPEC.md`](./specs/AGENT-HANDS-MCP-SERVICE-API-SPEC.md) | Đặc tả Agent Hands MCP tools & approvals. |
 | [`specs/AI-COPILOT-FLOATING-WIDGET-AND-AGENT-SELECTION-SPEC.md`](./specs/AI-COPILOT-FLOATING-WIDGET-AND-AGENT-SELECTION-SPEC.md) | Floating AI Copilot Widget & lựa chọn Agent. |
+| [`specs/AI-COPILOT-NEXTJS-CHAT-UI-DESIGN-SPEC.md`](./specs/AI-COPILOT-NEXTJS-CHAT-UI-DESIGN-SPEC.md) | **Đặc tả Thiết kế UI/UX (`SPEC-UI-COPILOT-NEXT-001`)**: Stonekitlabs Light Theme, Mockups trực quan, Tailwind v4 Tokens, Split Component `< 350L` & Handoff `#795` / `#278`. |
 | [`specs/AI-INBOUND-DEBOUNCE-AND-PROACTIVE-ENGAGEMENT-SPEC.md`](./specs/AI-INBOUND-DEBOUNCE-AND-PROACTIVE-ENGAGEMENT-SPEC.md) | Đặc tả `SPEC-ARCH-AIA-003` Inbound Debounce Buffer & Proactive Re-engagement. |
 | [`specs/COPILOT-RAG-GUIDE-AND-AUTOMATION-ACTION-HARNESS-SPEC.md`](./specs/COPILOT-RAG-GUIDE-AND-AUTOMATION-ACTION-HARNESS-SPEC.md) | Đặc tả `SPEC-AI-COPILOT-003` RAG hướng dẫn sử dụng & Action Harness. |
 | [`specs/AI-TRANSLATION-REPLY-FLOW.md`](./specs/AI-TRANSLATION-REPLY-FLOW.md) | Luồng dịch tự động tin nhắn & gợi ý trả lời đa ngôn ngữ. |
