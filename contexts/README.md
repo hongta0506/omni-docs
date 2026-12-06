@@ -1,24 +1,25 @@
-# Bounded Contexts — Đặc Tả Nghiệp Vụ & Kỹ Thuật 9 Contexts
+# Bounded Contexts — Đặc Tả Nghiệp Vụ & Kỹ Thuật 10 Contexts
 
-> Thư mục chứa toàn bộ tài liệu đặc tả nghiệp vụ chi tiết, use cases, domain model, repository ports và mapping routes của **9 Bounded Contexts** trong hệ thống **Omni Core** (`omni-core/internal/`).
+> Thư mục chứa toàn bộ tài liệu đặc tả nghiệp vụ chi tiết, use cases, domain model, repository ports và mapping routes của **10 Bounded Contexts** trong hệ thống **Omni Core** (`omni-core/internal/`).
 > Golang Core developers tra cứu trực tiếp tại từng context tương ứng để triển khai độc lập.
 
 ---
 
-## 1. Danh Mục 9 Bounded Contexts (8 đã triển khai + 1 planned)
+## 1. Danh Mục 10 Bounded Contexts
 
 | STT | Bounded Context | Thư Mục Package Go | Thư Mục Docs | Endpoints | Trọng Tâm Nghiệp Vụ |
 |:---:|---|---|---|:---:|---|
 | **01** | **Identity & Settings** | `internal/identity` | [`01-identity/`](./01-identity/) | 72 | Auth (JWT/Refresh), RBAC 4 cấp, Users, Departments, Tenant Settings. |
-| **02** | **Channel & Gateway** | `internal/channel` | [`02-channel/`](./02-channel/) | 95 | Zalo QR / sessions, Telegram MTProto, WhatsApp Cloud, Egress proxy pool. |
+| **02** | **Channel & Gateway** | `internal/channel` | [`02-channel/`](./02-channel/) | 95 | Zalo QR / sessions / phone-sync, Telegram MTProto, WhatsApp, Webchat, Egress proxy pool. |
 | **03** | **Customer & Lead** | `internal/customer` | [`03-customer/`](./03-customer/) | 92 | Unified Contact (2 cuốn sổ), Leads, Lead Pool, Segments, Appointments, Notes. |
 | **04** | **Conversation & Media** | `internal/conversation` | [`04-conversation/`](./04-conversation/) | 82 | Omni inbox, Tin nhắn đa kênh, Quick reply presets, Media library, Watermark. |
 | **05** | **Deal & E-commerce** | `internal/deal` | [`05-deal/`](./05-deal/) | 85 | Pipeline Kanban, Báo giá Quotes, Products, Pricebook, Order Store, Pancake POS. |
 | **06** | **Marketing & Automation** | `internal/marketing` | [`06-marketing/`](./06-marketing/) | 84 | Broadcast campaigns, Tags đa kênh, Nuôi dưỡng sequences, Automation flows. |
 | **07** | **AI Agent & Knowledge** | `internal/aiagent` | [`07-aiagent/`](./07-aiagent/) | 65 | AI Agents, Providers (DeepSeek/OpenAI), RAG Knowledge base, Ops Radar. |
 | **08** | **Service API & Gateway** | `internal/serviceapi` | [`08-serviceapi/`](./08-serviceapi/) | 40 | Public API cho daemons (GoClaw), HMAC Auth, Analytics SLA, Webhooks. |
-| **09** | **Storefront** `(planned)` | `internal/storefront` | [`09-storefront/`](./09-storefront/) | 0 | Giỏ hàng, Checkout session, Giữ hàng, Coupon, Shopper account. Chưa có endpoint — xem [`../architecture/STOREFRONT-BC9-SPEC.md`](../architecture/STOREFRONT-BC9-SPEC.md). |
-| | **TỔNG CỘNG** | | | **615** | Chuẩn hóa từ 792 routes thô Fastify. BC 09 chưa đóng góp endpoint nào. |
+| **09** | **Storefront** | `internal/storefront` | [`09-storefront/`](./09-storefront/) | — | Giỏ hàng, Checkout, Giữ hàng, Coupon/Promotion, Shopper, Đơn Storefront, Bank Email Reconciliation. |
+| **10** | **Content** | `internal/content` | [`10-content/`](./10-content/) | — | Editorial Content (`posts`, `pages`, `terms`, `blocks`) phục vụ Storefront & CMS CRM. |
+| | **TỔNG CỘNG (Baseline + Mở rộng)** | | | **615+** | Chuẩn hóa 615 endpoints từ Fastify + mở rộng BC 09 (`storefront`) & BC 10 (`content`). |
 
 ---
 
