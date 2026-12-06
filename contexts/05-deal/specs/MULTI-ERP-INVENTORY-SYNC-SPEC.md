@@ -6,6 +6,7 @@
 > **Ngôn ngữ tài liệu:** Tiếng Việt (mã định danh, SQL, Go package, HTTP route, status giữ nguyên tiếng Anh).  
 > **Tài liệu liên quan:**
 > - [`ECOM-ORDER-LIFECYCLE-LOGISTICS-AND-ADMIN-UI-SPEC.md`](../../09-storefront/specs/ECOM-ORDER-LIFECYCLE-LOGISTICS-AND-ADMIN-UI-SPEC.md) (`SPEC-STOREFRONT-ECOM-FLOW-001`)
+> - [`VIETQR-LIBRARY-SALES-CLOSING-AND-INVENTORY-FLOW-SPEC.md`](../../09-storefront/specs/VIETQR-LIBRARY-SALES-CLOSING-AND-INVENTORY-FLOW-SPEC.md) (`SPEC-ECOM-QR-SALES-INV-001` — Thư viện `pkg/vietqr`, chốt đơn Sales gửi QR & Saga giữ/trừ/hoàn tồn kho)
 > - [`BACKOFFICE-CRM-OPS-SALES-ACCOUNTING-PNL-SPEC.md`](../../09-storefront/specs/BACKOFFICE-CRM-OPS-SALES-ACCOUNTING-PNL-SPEC.md) (`SPEC-BACKOFFICE-OPS-PNL-001`)
 > - [`NEXTGEN-GOLANG-DDD-SPEC.md`](../../../architecture/NEXTGEN-GOLANG-DDD-SPEC.md) · [`CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md`](../../../architecture/CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md)
 

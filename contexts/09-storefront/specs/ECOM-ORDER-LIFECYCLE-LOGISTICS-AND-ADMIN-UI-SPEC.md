@@ -5,6 +5,7 @@
 > **Ngôn ngữ tài liệu:** Tiếng Việt (mã định danh, SQL, Go package, HTTP route, status giữ nguyên tiếng Anh).  
 > **Tài liệu liên quan:**
 > - [`BANK-EMAIL-RECONCILIATION-SPEC.md`](./BANK-EMAIL-RECONCILIATION-SPEC.md) (`SPEC-STOREFRONT-BANK-RECON-001`)
+> - [`VIETQR-LIBRARY-SALES-CLOSING-AND-INVENTORY-FLOW-SPEC.md`](./VIETQR-LIBRARY-SALES-CLOSING-AND-INVENTORY-FLOW-SPEC.md) (`SPEC-ECOM-QR-SALES-INV-001` — Thư viện `pkg/vietqr` PNG/SVG/Card, chốt đơn Sales & biến động tồn kho theo từng trạng thái)
 > - [`PAYMENT-METHODS-ADAPTER-SPEC.md`](./PAYMENT-METHODS-ADAPTER-SPEC.md)
 > - [`STOREFRONT-BC9-SPEC.md`](./STOREFRONT-BC9-SPEC.md)
 > - [`MULTI-ERP-INVENTORY-SYNC-SPEC.md`](../../05-deal/specs/MULTI-ERP-INVENTORY-SYNC-SPEC.md) (`SPEC-DEAL-ERP-INVENTORY-001` — Đồng bộ tồn kho & giá vốn đa ERP)
