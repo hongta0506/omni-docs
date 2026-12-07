@@ -28,8 +28,9 @@
 | `GET` | `/api/v1/storefront/orders` | `shopper_orders_handler.go:list` | Lịch sử đơn hàng của shopper đã đăng nhập |
 | `GET` | `/api/v1/storefront/orders/{code}` | `shopper_orders_handler.go:get` | Chi tiết đơn hàng của shopper |
 | `POST` | `/storefront/payment/callback` | `payment_webhook_handler.go` | Webhook nhận xác nhận thanh toán từ cổng thanh toán |
-| `GET` | `/api/v1/public/storefront/content/blocks` | `content_handler.go:publicBlocks` | Lấy danh sách content blocks đang `published` cho trang chủ |
-| `GET` | `/api/v1/public/storefront/content/pages/{slug}` | `content_handler.go:publicPage` | Lấy chi tiết trang nội dung công khai theo slug |
+| `GET` | `/api/v1/internal/storefront/resolve-host` | `webchat_public_config_handler.go` | **(Phase W1 `#2143`)** Internal resolver (`X-Omni-Internal-Secret`) ánh xạ `origin`/`host` → `{tenantId, siteKey, webchatEnabled, primaryOrigin}` từ `webchat_allowed_origins` |
+| `GET` | `/api/v1/public/storefront/content/blocks` | `content_handler.go:publicBlocks` | Lấy danh sách content blocks đang `published` cho trang chủ & Nav/Footer |
+| `GET` | `/api/v1/public/storefront/content/pages/{slug}` | `content_handler.go:publicPage` | *(DEPRECATED cho Static Pages — hợp nhất về BC 10 `GET /api/v1/content/pages/{slug}`, giữ backfill ở `#2145`)* |
 
 ---
 
@@ -98,7 +99,11 @@
 
 ---
 
-## 6. Admin Storefront Content Blocks & Pages (12 Routes)
+## 6. Admin Storefront Content Blocks & Legacy Pages (12 Routes)
+
+> **Quyết định Single Source of Truth (2026-12-07):**
+> - **BC 09 (`storefront_content_blocks`)** chỉ sở hữu **Khối Trang Chủ** và **Nav & Footer** (`/storefront/content` tabs tương ứng).
+> - **Trang tĩnh (Static Pages) & Bài viết (Posts)** được hợp nhất hoàn toàn về **BC 10 (`content_pages`, `content_posts` — `/api/v1/admin/content/{pages,posts}`)**. Nhóm route `/api/v1/storefront/admin/content/pages*` và bảng `storefront_content_pages` được đánh dấu **DEPRECATED** sau khi backfill sang `content_pages` (`omni-core#2145`, `omni-web-next#800`).
 
 | Method | Endpoint | Handler | Mô Tả Nghiệp Vụ |
 |---|---|---|---|
@@ -108,12 +113,12 @@
 | `POST` | `/api/v1/storefront/admin/content/blocks/{id}/publish` | `content_handler.go:setBlockPublished(true)` | Xuất bản block lên Storefront |
 | `POST` | `/api/v1/storefront/admin/content/blocks/{id}/unpublish` | `content_handler.go:setBlockPublished(false)` | Gỡ xuất bản block |
 | `POST` | `/api/v1/storefront/admin/content/blocks/reorder` | `content_handler.go:reorderBlocks` | Sắp xếp lại thứ tự hiển thị các blocks |
-| `GET` | `/api/v1/storefront/admin/content/pages` | `content_handler.go:adminPages` | Danh sách trang nội dung Storefront |
-| `GET` | `/api/v1/storefront/admin/content/pages/{slug}` | `content_handler.go:adminPage` | Chi tiết trang nội dung theo slug |
-| `POST` | `/api/v1/storefront/admin/content/pages` | `content_handler.go:createPage` | Tạo trang nội dung Storefront mới |
-| `PUT` | `/api/v1/storefront/admin/content/pages/{slug}` | `content_handler.go:updatePage` | Cập nhật trang nội dung |
-| `POST` | `/api/v1/storefront/admin/content/pages/{slug}/publish` | `content_handler.go:setPagePublished(true)` | Xuất bản trang |
-| `POST` | `/api/v1/storefront/admin/content/pages/{slug}/unpublish` | `content_handler.go:setPagePublished(false)` | Gỡ xuất bản trang |
+| `GET` | `/api/v1/storefront/admin/content/pages` | `content_handler.go:adminPages` | *(DEPRECATED — chuyển tab Trang tĩnh sang BC 10 `GET /api/v1/admin/content/pages`, xem `#2145`/`#800`)* |
+| `GET` | `/api/v1/storefront/admin/content/pages/{slug}` | `content_handler.go:adminPage` | *(DEPRECATED — dùng BC 10 `content_pages`)* |
+| `POST` | `/api/v1/storefront/admin/content/pages` | `content_handler.go:createPage` | *(DEPRECATED — dùng BC 10 `POST /api/v1/admin/content/pages`)* |
+| `PUT` | `/api/v1/storefront/admin/content/pages/{slug}` | `content_handler.go:updatePage` | *(DEPRECATED — dùng BC 10 `PUT /api/v1/admin/content/pages/{id}`)* |
+| `POST` | `/api/v1/storefront/admin/content/pages/{slug}/publish` | `content_handler.go:setPagePublished(true)` | *(DEPRECATED — dùng BC 10 `POST /api/v1/admin/content/pages/{id}/publish`)* |
+| `POST` | `/api/v1/storefront/admin/content/pages/{slug}/unpublish` | `content_handler.go:setPagePublished(false)` | *(DEPRECATED — dùng BC 10 `content_pages`)* |
 
 ---
 
