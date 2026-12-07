@@ -1,6 +1,6 @@
 # Hướng Dẫn Sử Dụng — Cụm 8: Trợ Lý AI, Knowledge Base, Agent Hands & Ops Radar
 
-> **Phạm vi màn hình:** Trợ lý AI & Tri thức Doanh nghiệp (`/settings/ai-assistant`), Agent Hands & Ủy quyền Tự trị (`/settings/agent-hands`), Radar Vận hành & Đo lường SLA (`/settings/ops-radar`), và Gợi ý việc theo số liệu (`/settings/crm/metric-advice-master`).
+> **Phạm vi màn hình:** Trợ lý AI & Tri thức Doanh nghiệp (`/settings/ai-assistant`), Danh sách AI Agents (`/ai-agents`), Công cụ Agent (`/ai/agents/[id]/tools`), Hàng chờ Phê duyệt AI (`/ai/approvals`), Tri thức Copilot (`/ai/copilot/knowledge`), GoSO AI Engine (`/ai/goso`), Cấu hình AI Inbound (`/ai/settings/inbound`), Agent Hands (`/settings/agent-hands`), Radar Vận hành & SLA (`/settings/ops-radar`) và Gợi ý việc theo số liệu (`/settings/crm/metric-advice-master`).
 
 ---
 
@@ -61,3 +61,14 @@ Cấu hình các quy tắc gợi ý hành động cho đội ngũ kinh doanh d�
 ### Các bước sử dụng:
 1. Vào **Cài đặt → Tư vấn chỉ số** (`/settings/crm/metric-advice-master`).
 2. Xem hoặc tùy chỉnh các ngưỡng chỉ số và nội dung khuyến nghị hiển thị cho nhân viên trên Dashboard.
+
+---
+
+## 5. Quản lý AI Agents, Công cụ MCP & Hàng chờ Phê duyệt (`/ai-agents`, `/ai/agents/[id]/tools`, `/ai/approvals`, `/ai/copilot/knowledge`, `/ai/goso`, `/ai/settings/inbound`)
+
+Bộ màn hình chuyên sâu cho AI Copilot & MCP Tools:
+1. **Danh sách AI Agents (`/ai-agents`):** Tạo và quản lý các nhân sự AI chuyên biệt (Tư vấn, Chốt đơn, CSKH), cấu hình model & trạng thái bật/tắt.
+2. **Công cụ Agent (`/ai/agents/[id]/tools`):** Bật/tắt từng tool MCP mà agent được phép gọi, kiểm tra `scope` còn thiếu (`missing_scope`) và thời gian gọi gần nhất (`last_called`).
+3. **Hàng chờ Phê duyệt AI (`/ai/approvals`):** Xem danh sách hành động mức L2/L3 do AI đề xuất (tạo đơn, gửi broadcast, cập nhật dữ liệu) và bấm **Duyệt** hoặc **Từ chối**.
+4. **Tri thức Copilot (`/ai/copilot/knowledge`):** Nạp tài liệu, kiểm tra chỉ mục vector RAG phục vụ Copilot trả lời trong chat và thanh trợ lý toàn cục.
+5. **GoSO Engine (`/ai/goso`) & AI Inbound (`/ai/settings/inbound`):** Theo dõi trạng thái kết nối GoSO Orchestrator và tinh chỉnh độ trễ gộp tin nhắn đến (Debounce) trước khi AI phản hồi.

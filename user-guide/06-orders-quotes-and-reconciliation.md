@@ -65,5 +65,13 @@ Xử lý các đơn hàng (nhất là đơn import hoặc đơn khách vãng lai
 ![Đơn Chưa Gắn Khách](./assets/06-orders-quotes-and-reconciliation/06-order-buyers.png)
 
 ### Các bước thực hiện:
-1. Vào menu **Bán hàng → Người mua hàng** (`/order-buyers`).
-2. Chọn bản ghi chưa gắn khách → gắn vào hồ sơ khách hàng có sẵn (theo SĐT/Email) hoặc tạo khách hàng mới chỉ với một thao tác.
+1. Vào menu **Bán hàng → Người mua hàng** (`/order-buyers` hoặc `/orders/buyers`).
+2. Xem các đơn chưa gắn khách tại `/orders/unlinked` hoặc phân khúc người mua tại `/orders/segments`.
+3. Chọn bản ghi chưa gắn khách → gắn vào hồ sơ khách hàng có sẵn (theo SĐT/Email) hoặc tạo khách hàng mới chỉ với một thao tác.
+
+---
+
+## 6. Đối soát COD Vận chuyển (`/orders/cod-reconciliation`) & Chi tiết Báo giá (`/quotes/[id]`)
+
+- **Đối soát COD (`/orders/cod-reconciliation`):** Đối chiếu tiền thu hộ COD hãng vận chuyển báo về với giá trị đơn thực thu (chi tiết xem [Cụm 11](./11-backoffice-operations-sales-accounting.md)).
+- **Chi tiết Báo giá (`/quotes/[id]`, `/bao-gia/[id]`):** Xem phiên bản báo giá, xuất PDF/link gửi khách và chuyển thẳng sang đơn hàng hoặc hợp đồng.

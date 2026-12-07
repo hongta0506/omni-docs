@@ -70,3 +70,17 @@
 - **Nhật ký Quản trị:** Tra cứu lịch sử đăng nhập, thay đổi quyền và thao tác nhạy cảm phục vụ kiểm toán.
 - **Thông báo Hệ thống:** Cấu hình nhận cảnh báo rớt nick, cảnh báo SLA và thông báo nội bộ.
 - **Khóa API & Webhook:** Tạo API Key và cấu hình Webhook URL để tích hợp CRM với hệ thống ERP/kế toán bên ngoài.
+
+---
+
+## 6. Cài đặt Cá nhân, Thanh toán Gói cước & Giới hạn Tốc độ Kênh
+
+1. **Cài đặt Cá nhân (`/settings/personal/*`):**
+   - `/settings/personal/profile`: Cập nhật họ tên, avatar cá nhân.
+   - `/settings/personal/password`: Đổi mật khẩu đăng nhập.
+   - `/settings/personal/notifications`: Tùy chọn bật/tắt âm thanh và thông báo tin nhắn mới.
+   - `/settings/personal/sessions`: Xem danh sách thiết bị đang đăng nhập và thu hồi phiên từ xa.
+   - `/settings/personal/theme`: Chọn giao diện Sáng / Tối / Theo hệ thống.
+2. **Thanh toán & Gói cước Tổ chức (`/settings/org/billing`):** Xem gói dịch vụ hiện tại, lịch sử hóa đơn và nâng cấp hạn mức.
+3. **Giới hạn Tốc độ Kênh (`/settings/channels/rate-limit`):** Cấu hình giãn cách gửi tin (rate limit) theo từng kênh để bảo vệ tài khoản khỏi khóa spam.
+4. **Thông báo & Vai trò (`/settings/notifications`, `/settings/roles`):** Tùy chỉnh kênh nhận thông báo hệ thống và danh sách vai trò chuẩn.

@@ -10,7 +10,7 @@
 |---|---|---|
 | **Tổng routes thô (Raw Scan)** | **792** | Quét tự động từ toàn bộ codebase Fastify/Node.js production (bao gồm biến thể params, internal, dev routes). |
 | **Routes nghiệp vụ chuẩn hóa** | **615** | Phạm vi di trú chính thức ban đầu, phân bổ trên 8 Bounded Contexts. |
-| **Routes thực tế `omni-core` (`staging`)** | **1,363 HTTP + 20 gRPC** | Đo trực tiếp từ `omni-core/internal/*/interfaces/{http,grpc}` trên cả 10 Bounded Contexts (2026-12). |
+| **Routes thực tế `omni-core` (`staging`)** | **1,442 HTTP + 20 gRPC** | Đo trực tiếp từ `omni-core/internal/*/interfaces/{http,grpc}` trên cả 10 Bounded Contexts (2026-12). |
 | **Background Workers** | **27** | Queue workers, cron jobs, đồng bộ dữ liệu và webhooks. |
 | **Bounded Contexts (BC)** | **10** | 8 BC di trú từ Fastify + BC 09 (`storefront`) & BC 10 (`content`) tại `omni-core/internal/`. |
 | **Giao thức hỗ trợ** | **Multi-Protocol** | Connect-RPC (HTTP/2 Protobuf), RESTful JSON (ServeMux Go 1.22+), SSE Stream, WebSocket Hub. |
@@ -54,9 +54,9 @@
 | **10. Content** | [`contexts/10-content/`](./contexts/10-content/) | 14 | Bài viết, Trang tĩnh, Blocks nội dung Storefront & CMS |
 
 ### 2.3 Hướng Dẫn Sử Dụng CRM AI (`user-guide/`)
-> Thư mục chi tiết: [`user-guide/README.md`](./user-guide/README.md)
+> Thư mục chi tiết: [`user-guide/README.md`](./user-guide/README.md) · **Cổng tài liệu chính thức:** [https://docs.admatrix.vn/](https://docs.admatrix.vn/)
 
-* Bộ tài liệu hướng dẫn sử dụng chi tiết 10 cụm chức năng CRM AI kèm ảnh chụp màn hình thực tế từng bước (Quét Zalo, Tồn kho Website, Content Website, Hộp thư hợp nhất, Khách hàng/Deals, Đơn hàng/Đối soát, Marketing, AI Agent, Đa kênh & Cài đặt).
+* Bộ tài liệu hướng dẫn sử dụng chi tiết **14 cụm chức năng** CRM AI kèm ảnh chụp màn hình thực tế từng bước (Quét Zalo, Tồn kho Website, Content Website, Hộp thư hợp nhất, Khách hàng/Deals, Đơn hàng/Đối soát, Marketing, AI Agent/MCP/Approvals, Đa kênh & Báo cáo, Cài đặt Tổ chức, Backoffice SLA/Sales/P&L, Browser Workers/Spy, LINE & Sức khỏe kênh, Integration Hub/Vận chuyển/Egress).
 
 ### 2.3 Đặc Tả Background Workers (`workers/`)
 > Thư mục chi tiết: [`workers/README.md`](./workers/README.md)
