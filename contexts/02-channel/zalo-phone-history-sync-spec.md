@@ -4,8 +4,8 @@
 > **Trạng thái:** DESIGN APPROVED FOR REMEDIATION — PHƯƠNG ÁN A (`wazero` Pure-Go WASM + Real Protobuf `Ho1Y`/`1y5R`)  
 > **Đối chiếu nguồn chuẩn:** `ZaloCRM` `origin/main:backend/src/modules/zalo/phone-sync/{restore,assets,frame,classify,gid,thread-id}.js` vs `omni-core` `pkg/zcago/{listener,phonesync}` & `internal/channel/infrastructure/zalo/`.  
 > **Liên kết liên quan:**
-> - [`./specs/zalo-gateway-replacement-zcago-spec.md`](./specs/zalo-gateway-replacement-zcago-spec.md)
-> - [`./specs/zalo-personal-domain-gateway-spec.md`](./specs/zalo-personal-domain-gateway-spec.md)
+> - [`./zalo-gateway-replacement-zcago-spec.md`](./zalo-gateway-replacement-zcago-spec.md)
+> - [`./zalo-personal-domain-gateway-spec.md`](./zalo-personal-domain-gateway-spec.md)
 > - [`../../operations/ZALO-HISTORY-SYNC.md`](../../operations/ZALO-HISTORY-SYNC.md) (Vận hành `CMD 510/511` & trạng thái `CMD 590/591`)
 
 ---
@@ -162,9 +162,9 @@ sequenceDiagram
 | Phase | Repo & Issue | Trạng thái Board | Nội dung trọng tâm |
 |---|---|---|---|
 | **Phase Z1** | [`omni-core#2081`](https://github.com/hongta0506/omni-core/issues/2081) | Project #11 (`Todo`) | Sửa wire frame `CMD 590` (`reqId`, Round 1 `queries`/`priority`/`batchSize`, giữ 1 `ik` chung), thêm `isLast`/`idx`/`scopes` vào `TransferSync2Event`, sửa trình tự `SplitLengthPrefixedChunks` + giữ `plaintext` của `batchType=2`, kiểm chứng prompt `"ĐỒNG BỘ NGAY"` bật thật trên điện thoại. |
-| **Phase Z2** | `omni-core` *(Pending Issue)* | Project #11 (`Todo`) | Thay AES-GCM giả trong `zproto.go` bằng pure-Go **`wazero` + `libzproto_wasm_bg.wasm`**, thay `proto_decode.go` bằng **Protobuf `Ho1Y`/`1y5R` thật**, thêm `buildThreadMap` + `/api/gid/decrypt` + merge trùng `oneone/<gid>` + `classify.go` (`0..36` types & CDN attachments). |
-| **Phase Z3** | `omni-web-next` *(Pending Issue)* | `Development` (`Todo`) | Bỏ hardcode default `mode: 'phone'` sang Dual-Mode picker (Server 510/511 mặc định vs Phone 590/591), banner `waiting_phone_confirm` nhắc bấm **"ĐỒNG BỘ NGAY"**, progress + lỗi `1_590_*` fail-fast. |
-| **Phase Z4** | `omni-web` *(Pending Issue)* | Project #11 (`Todo`) | Vue 3.5 + Vuetify 4 parity cho Dual-Mode history sync picker, cảnh báo `waiting_phone_confirm`, `v-dialog` xác nhận, error retry. |
+| **Phase Z2** | [`omni-core#2127`](https://github.com/hongta0506/omni-core/issues/2127) | Project #11 (`Todo`) | Thay AES-GCM giả trong `zproto.go` bằng pure-Go **`wazero` + `libzproto_wasm_bg.wasm`**, thay `proto_decode.go` bằng **Protobuf `Ho1Y`/`1y5R` thật**, thêm `buildThreadMap` + `/api/gid/decrypt` + merge trùng `oneone/<gid>` + `classify.go` (`0..36` types & CDN attachments). |
+| **Phase Z3** | [`omni-web-next#797`](https://gitlab.com/hong.taxuan/omni-web-next/-/work_items/797) | `Development` (`Todo`) | Bỏ hardcode default `mode: 'phone'` sang Dual-Mode picker (Server 510/511 mặc định vs Phone 590/591), banner `waiting_phone_confirm` nhắc bấm **"ĐỒNG BỘ NGAY"**, progress + lỗi `1_590_*` fail-fast. |
+| **Phase Z4** | [`omni-web#284`](https://github.com/hongta0506/omni-web/issues/284) | Project #11 (`Todo`) | Vue 3.5 + Vuetify 4 parity cho Dual-Mode history sync picker, cảnh báo `waiting_phone_confirm`, `v-dialog` xác nhận, error retry. |
 
 ### Ma Trận 10 Kịch Bản Kiểm Thử Bắt Buộc
 1. **Wire Envelope `CMD 590`:** Snapshot JSON frame kiểm tra có `"reqId"` (không có `"req_id"`), `priority: 0`, `batchSize: 2000`, `queries` non-empty ở Round 1 và cùng 1 `ik` xuyên suốt Round 1 + Round 2.
