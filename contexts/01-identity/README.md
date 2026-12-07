@@ -26,6 +26,7 @@
 | [`test-matrix.md`](./test-matrix.md) | **Ma trận kiểm thử**: Test Scenarios từ Multi-Tenant Claims, Stress Test Replay Attack, đến Invariant Boundary Tests. |
 | [`api-mapping.md`](./api-mapping.md) | Ánh xạ toàn bộ 72 endpoints từ Fastify (`auth`, `rbac`, `privacy`, `users`, `departments`, `settings`) sang Go Handlers & Connect-RPC. |
 | [`repository-port.md`](./repository-port.md) | Đặc tả Interface Repository tầng Domain: `ValidatedUser`, `ValidatedRole`, `TenantContext` và Bun ORM implementations. |
+| [`TENANT-IDENTITY-KEYS-AND-DB-INDEX-OPTIMIZATION-SPEC.md`](../../architecture/TENANT-IDENTITY-KEYS-AND-DB-INDEX-OPTIMIZATION-SPEC.md) | **Đặc tả Định danh Tenant & Tối ưu DB Index (`SPEC-ARCH-DB-IDX-001`)**: Chuẩn hóa `tax_code`, `phone`, `website_normalized` với partial unique index, contract `409 Conflict`, phân trang `GET /api/v1/admin/tenants` và tối ưu index 235 bảng. |
 
 ---
 

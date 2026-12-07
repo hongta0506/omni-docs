@@ -22,6 +22,7 @@ Hệ thống tài liệu kiến trúc kỹ thuật xuyên suốt toàn nền t�
 | [`TIERED-STORAGE-CLIENT-EDGE-CACHE-SPEC.md`](./TIERED-STORAGE-CLIENT-EDGE-CACHE-SPEC.md) | Kiến trúc phân tầng lưu trữ 4 lớp (Zero-Raw-Message, IndexedDB Dexie.js, 7-day rolling buffer, OLAP). |
 | [`ROLE-BASED-RESOURCE-QUOTA-AND-USAGE-LIMIT-SPEC.md`](./ROLE-BASED-RESOURCE-QUOTA-AND-USAGE-LIMIT-SPEC.md) | Đặc tả `SPEC-ARCH-QUOTA-001` về hạn mức tài nguyên AI và tài khoản mạng xã hội theo vai trò. |
 | [`INTEGRATION-HUB-AND-CUSTOM-CONNECTOR-SPEC.md`](./INTEGRATION-HUB-AND-CUSTOM-CONNECTOR-SPEC.md) | **Hybrid 3-Tier Integration Hub (`SPEC-ARCH-INTEGRATION-HUB-001`)**: `pkg/fieldmap/` Declarative JSONPath Mapper, Custom ERP/Carrier Connectors + SSRF Guard, Live Dry-Run Sandbox & Layout UI (`/settings/integrations`). |
+| [`TENANT-IDENTITY-KEYS-AND-DB-INDEX-OPTIMIZATION-SPEC.md`](./TENANT-IDENTITY-KEYS-AND-DB-INDEX-OPTIMIZATION-SPEC.md) | **Tenant Business Keys & PostgreSQL Index Optimization (`SPEC-ARCH-DB-IDX-001`)**: Ràng buộc duy nhất `tax_code`, `phone`, `website_normalized` + kiểm toán 160 migrations (bổ sung 11 hot-path/FK/partial indexes, drop index trùng an toàn, `scripts/db/audit_indexes.sql`). |
 | [`STANDARD-GITHUB-ISSUE-SPECIFICATION.md`](./STANDARD-GITHUB-ISSUE-SPECIFICATION.md) | Template chuẩn bắt buộc cho mọi GitHub Issue / PR của Backend và Frontend. |
 
 ---
