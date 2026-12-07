@@ -338,6 +338,12 @@ Codegen: thêm `api/proto/storefront/` rồi chạy `buf generate`; `buf.gen.yam
 
 `tenant_id` bóc từ credential ở tầng `interfaces`, đẩy xuống `application` qua context — không nhận từ body.
 
+#### 6.3.1 Host-to-Tenant Resolution cho Storefront Đa Tên Miền (`Phase W1` / `Phase W4`)
+
+- Storefront Next.js (`omni-storefront`) ánh xạ `Host`/`Origin` sang `{ tenantId, siteKey, webchatEnabled, primaryOrigin }` thông qua internal endpoint **`GET /api/v1/internal/storefront/resolve-host?origin=...`** (`X-Omni-Internal-Secret`), tra cứu tất định từ bảng **`webchat_allowed_origins` (`UNIQUE(origin)`)** của `omni-core` (`#2143`).
+- Kết quả `tenantId` từ resolver được dùng **thống nhất** cho toàn bộ Catalog (`X-Tenant-ID`), Org Branding, Content (`content_pages`/`content_posts`), Shopper Refresh (`ShopperService/Refresh`), Checkout và Webchat (`fetchChatConfig` + `X-Webchat-Site`), thay thế cặp env tách rời `OMNI_TENANT_ID` / `OMNI_WEBCHAT_TENANT_ID` (xem [`omni-storefront#274`](https://gitlab.com/hong.taxuan/omni-storefront/-/work_items/274) và [`SPEC-STOREFRONT-WEBCHAT-001`](../../02-channel/specs/STOREFRONT-WEBCHAT-CHANNEL-SPEC.md)).
+- Nguyên tắc `AGENTS.md §7` giữ nguyên: trình duyệt khách **không bao giờ** tự truyền hoặc override `tenant_id`.
+
 ### 6.4 Scope `(planned)`
 
 Bổ sung vào `internal/serviceapi/domain/credential/credential.go` (hiện có `ScopeMessagesSend` `messages:send`, `ScopeLeadsAssign` `leads:assign`, `ScopeWhoAmI` `whoami` ở `:40-42`, và `ScopeHandsWrite` `agent:hands:write`, `ScopeHandsRead` `agent:hands:read` ở `:32-33`):

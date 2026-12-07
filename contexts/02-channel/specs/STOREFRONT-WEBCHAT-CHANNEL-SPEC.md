@@ -1,7 +1,7 @@
 # STOREFRONT WEBCHAT CHANNEL SPEC — Chat từ website vào Conversation BC
 
 > **Document Code:** `SPEC-STOREFRONT-WEBCHAT-001`
-> **Status:** ACTIVE — đặc tả đủ để triển khai; backend issue [#1786](https://github.com/hongta0506/omni-core/issues/1786), admin issue [omni-web#257](https://github.com/hongta0506/omni-web/issues/257)
+> **Status:** ACTIVE — Cập nhật 2026-12: chuẩn hoá định tuyến **1 Origin = 1 Tenant** (`webchat_allowed_origins`), chống split-brain `chat-config` ↔ `session`, bổ sung Admin API & Host Resolver; historical v1 issues [#1786](https://github.com/hongta0506/omni-core/issues/1786), [omni-web#257](https://github.com/hongta0506/omni-web/issues/257); tracking Phase W issues: [`omni-core#2143`](https://github.com/hongta0506/omni-core/issues/2143) (`W1`), [`omni-core#2144`](https://github.com/hongta0506/omni-core/issues/2144) (`W2`), [`omni-web-next#801`](https://gitlab.com/hong.taxuan/omni-web-next/-/work_items/801) (`W3`), [`omni-storefront#274`](https://gitlab.com/hong.taxuan/omni-storefront/-/work_items/274) (`W4`)
 > **Liên quan:** [STOREFRONT-BC9-SPEC.md](../../09-storefront/specs/STOREFRONT-BC9-SPEC.md), [CHANNEL-GATEWAYS-ARCHITECTURE.md](../../../architecture/CHANNEL-GATEWAYS-ARCHITECTURE.md), [CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md](../../../architecture/CROSS-BC-RESILIENCE-AND-ERROR-HANDLING-SPEC.md)
 
 ---
@@ -14,23 +14,23 @@ Khách đang xem site ecom bấm nút chat, nhắn cho shop, và tin nhắn **ch
 
 | Thành phần | Repo | Ghi chú |
 |---|---|---|
-| Channel adapter, visitor session, forward vào Conversation BC, SSE | `omni-core` (Go) | `internal/channel/{domain,application,infrastructure,interfaces}` |
-| CRM inbox hiển thị hội thoại `webchat` + màn cấu hình widget | `omni-web` (Vue 3 + Vuetify) | admin; **không** chứa widget |
-| **Widget chat + trang public của site** | **repo storefront (site ecom, repo riêng)** | chỉ gọi public API, không cần biết Conversation BC |
+| Channel adapter, visitor session, origin registry, forward vào Conversation BC, SSE | `omni-core` (Go) | `internal/channel/{domain,application,infrastructure,interfaces}` |
+| CRM inbox hiển thị hội thoại `webchat` + màn cấu hình `/settings/channels/webchat` | `omni-web-next` (Next.js) / `omni-web` (Vue 3) | Admin UI theo workspace JWT; **không** chứa widget |
+| **Widget chat + trang public của site** | `omni-storefront` (Next.js, repo riêng) | Chỉ gọi BFF `/api/chat/*` → public/internal API, resolve tenant theo host |
 
 Ranh giới cứng: widget **không** được gọi API nội bộ/Connect RPC; chỉ 5 endpoint public ở §5. Storefront site **không** lưu tin nhắn lâu dài — nguồn sự thật là `omni-core`.
 
 ---
 
-## 2. Hiện trạng (đã kiểm trong code)
+## 2. Hiện trạng & các vấn đề đã kiểm toán (2026-12-07)
 
-| Thành phần | Hiện trạng trên `feat/customer-lists-archive` @ `bf27e5b3` |
-|---|---|
-| `channel_type` | chỉ có `zalo`, `facebook`, `telegram`, `whatsapp` — **không có** `webchat` |
-| Seam inbound | `InboundEventForwarder` trong `internal/channel/application/inbound/` đã tồn tại nhưng các webhook chính thức chưa nối vào (xem [#1775](https://github.com/hongta0506/omni-core/issues/1775)); webchat phải nối **đúng seam này** |
-| Endpoint chat | không có: `internal/storefront/interfaces/http/` chỉ có `cart_handler.go`, `payment_webhook_handler.go` |
-| Widget trên site | chưa có (site ecom chưa tồn tại) |
-| Inbox | `src/views/ChatView.vue` + `chatStore` render đa kênh, nhưng chưa có nhánh `webchat` |
+| Thành phần | Hiện trạng đã kiểm trong code (trước Phase W1–W4) | Hành động Phase W1–W4 |
+|---|---|---|
+| Lookup `ByOrigin` (`omni-core`) | `SettingsDirectory.ByOrigin` quét toàn bộ `channel_accounts` (`channel_type='webchat'`), `ORDER BY tenant_id` và lấy tenant đầu tiên khớp `allowed_origins` trong JSON `credentials` — **không có `UNIQUE(origin)`**, dễ bị tenant UUID nhỏ nhất (`00000000-...-0001`) cướp session nếu trùng domain hoặc wildcard | **W1 (`#2143`):** Bảng `webchat_allowed_origins` (`UNIQUE(origin)`), tra cứu O(1) tất định |
+| Split-brain `chat-config` ↔ `session` | `chat-config` đọc `?tenant=` (`ByTenant` qua `OMNI_WEBCHAT_TENANT_ID ?? OMNI_TENANT_ID`), còn `POST /session` chỉ tra `Origin` (`ByOrigin`) | **W1 (`#2143`):** `chat-config` hỗ trợ `Origin`-first & đối chiếu `?tenant=`, lệch trả `409 TENANT_ORIGIN_MISMATCH` |
+| Admin API webchat (`omni-core`) | Chỉ có `POST /api/v1/channel-accounts`; thiếu `GET`/`PUT`/`PATCH /api/v1/channel-accounts/webchat` → CRM gọi bị **404** | **W2 (`#2144`):** Bổ sung `GET`/`PUT`/`PATCH /api/v1/channel-accounts/webchat` transactional + guard `409 ORIGIN_ALREADY_CLAIMED` |
+| CRM UI `/settings/channels/webchat` (`omni-web-next`) | Bắt gõ tay `tenantSlug`, gọi route `PATCH` bị 404, chưa có trình quản lý `allowed_origins[]` | **W3 (`#801`):** Gắn JWT workspace hiện tại + manager `allowed_origins[]` + UX báo xung đột `409` |
+| Storefront resolver (`omni-storefront`) | `src/lib/tenant.ts` mới là stub `resolveHostHint()`; tách đôi `OMNI_TENANT_ID` & `OMNI_WEBCHAT_TENANT_ID` | **W4 (`#274`):** Thống nhất `resolveTenantForRequest()` qua `GET /api/v1/internal/storefront/resolve-host` |
 
 ---
 
@@ -96,25 +96,57 @@ CREATE TABLE webchat_inbound_receipts (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     PRIMARY KEY (tenant_id, client_message_id)
 );
+-- bảng ánh xạ độc quyền 1 Origin = 1 Tenant (chống cướp session giữa các tenant)
+CREATE TABLE webchat_allowed_origins (
+    id                 UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    origin             TEXT NOT NULL UNIQUE,      -- chuẩn hóa lowercase scheme://host[:port], không path
+    tenant_id          VARCHAR(64) NOT NULL,      -- khớp kiểu VARCHAR của channel_accounts.tenant_id
+    channel_account_id UUID NOT NULL REFERENCES channel_accounts (id) ON DELETE CASCADE,
+    is_primary         BOOLEAN NOT NULL DEFAULT false,
+    created_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at         TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX idx_webchat_allowed_origins_tenant ON webchat_allowed_origins (tenant_id);
+CREATE INDEX idx_webchat_allowed_origins_account ON webchat_allowed_origins (channel_account_id);
 ```
 
-- `channel_accounts`: **đúng 1** row `channel_type='webchat'` mỗi tenant, giữ `config jsonb` (`allowed_origins[]`, `title`, `greeting`, `accent_color`, `enabled`).
+- `channel_accounts`: **đúng 1** row `channel_type='webchat'` mỗi tenant, giữ cấu hình widget trong `credentials.webchat` (`enabled`, `title`, `greeting`, `accentColor`, `allowed_origins[]`) và `external_id` làm `siteKey`. Mọi ghi cập nhật `allowed_origins[]` phải đồng bộ transaction sang bảng `webchat_allowed_origins` (`UNIQUE(origin)`), cấm wildcard chồng lấn chéo tenant (`409 ORIGIN_ALREADY_CLAIMED`).
+- `SettingsDirectory.ByOrigin(origin)` tra trực tiếp bảng `webchat_allowed_origins JOIN channel_accounts` (`status = 'active'`), bỏ hoàn toàn vòng lặp quét bảng `ORDER BY tenant_id`.
 - Hội thoại/tin nhắn **dùng lại** `conversations`/`messages` với `channel_type='webchat'`; `external_thread_id = webchat_visitors.id` để agent thấy đúng người.
 - Không tạo bảng đơn hàng/hội thoại riêng cho webchat.
 
 ---
 
-## 5. Public API contract
+## 5. Public, Internal & Admin API Contract
 
-Tất cả dưới `/api/v1/public/webchat/`. Tenant resolve từ **host** (`Origin`/`Referer` khớp `allowed_origins`) hoặc `X-Webchat-Site` đã đăng ký — **không** nhận `tenant_id` từ body.
+### 5.1 Public Widget API (`/api/v1/public/webchat/*` & `/api/v1/public/storefront/chat-config`)
 
-| Method | Path | Auth | Body / Query | Trả |
+Tất cả endpoint visitor dùng **Origin** đã xác thực qua bảng `webchat_allowed_origins` (`UNIQUE(origin)`) + optional `X-Webchat-Site` (`channel_accounts.external_id`) — **tuyệt đối không** nhận `tenant_id` từ body client.
+
+| Method | Path | Auth | Body / Query / Header | Trả |
 |---|---|---|---|---|
-| POST | `/session` | origin allowlist | `{shopper_token?}` | `201 {visitorId, expiresAt}` + `Set-Cookie: wc_token=<opaque>; HttpOnly; Secure; SameSite=None; Path=/` |
-| POST | `/messages` | visitor token | `{clientMessageId, body, context?}` | `202 {messageId}` |
-| GET | `/messages?after=<id>&limit=` | visitor token | `limit ≤ 50` | `{items:[{messageId, direction, body, createdAt}]}` |
-| GET | `/stream` | visitor token | `Last-Event-ID` | `text/event-stream`, event `message`, heartbeat 15s |
-| GET | `/chat-config?tenant=<slug>` | public | — | `{enabled, title, greeting, accentColor, locale, quickReplies[], fallback}` |
+| POST | `/api/v1/public/webchat/session` | origin allowlist + optional `X-Webchat-Site` | `{shopper_token?}` | `201/200 {visitorId, expiresAt, reused}` + `Set-Cookie: wc_token=<opaque>; HttpOnly; Secure; SameSite=None; Path=/` (lệch `X-Webchat-Site` → `409 TENANT_ORIGIN_MISMATCH`) |
+| POST | `/api/v1/public/webchat/visitor/profile` | visitor token | `{name?, phone?, email?}` | `200` cập nhật định danh lead |
+| POST | `/api/v1/public/webchat/messages` | visitor token | `{clientMessageId, body, context?}` | `202 {messageId}` |
+| GET | `/api/v1/public/webchat/messages?after=<id>&limit=` | visitor token | `limit ≤ 50` | `{items:[{messageId, direction, body, createdAt}]}` |
+| GET | `/api/v1/public/webchat/stream` | visitor token | `Last-Event-ID` | `text/event-stream`, event `message`, heartbeat 15s |
+| GET | `/api/v1/public/storefront/chat-config` | public (`Origin` header ưu tiên; `?tenant=` tùy chọn fallback) | Header `Origin` / `?tenant=<id\|slug\|siteKey>` | `200 {enabled, title, greeting, accentColor}`. Nếu có cả `Origin` và `?tenant=` mà trỏ khác tenant → `409 {code: "TENANT_ORIGIN_MISMATCH", message}` |
+
+### 5.2 Internal Host-to-Tenant Resolver (`/api/v1/internal/storefront/*`)
+
+| Method | Path | Auth | Query | Trả |
+|---|---|---|---|---|
+| GET | `/api/v1/internal/storefront/resolve-host` | `X-Omni-Internal-Secret` | `?origin=` hoặc `?host=` | `200 {tenantId, siteKey, webchatEnabled, primaryOrigin}` (tra từ `webchat_allowed_origins` JOIN `channel_accounts`), hoặc `404` khi domain chưa gắn tenant |
+
+### 5.3 Admin Webchat Config API (`/api/v1/channel-accounts/webchat`)
+
+Scope 100% theo `TenantID` từ JWT staff (`auth.UserClaimsFromContext`); **bỏ qua/từ chối** mọi `tenantSlug`/`tenantId` gửi từ body. Dùng DTO struct typed (tuân thủ CI DTO ratchet, không dùng `map[string]any`).
+
+| Method | Path | Auth | Payload / Behavior | Trả |
+|---|---|---|---|---|
+| GET | `/api/v1/channel-accounts/webchat` | Staff JWT | Đọc cấu hình widget + `allowedOrigins[]` của workspace hiện tại | `200 {configured, accountId, externalId, enabled, title, greeting, accentColor, allowedOrigins, primaryOrigin, updatedAt}` |
+| PUT / PATCH | `/api/v1/channel-accounts/webchat` | Staff JWT | Validate `accentColor`, normalize `allowedOrigins[]` (`Dom.NormalizeOrigin`), upsert `channel_accounts` + đồng bộ `webchat_allowed_origins` trong 1 transaction | `200` DTO như trên; origin thuộc tenant khác → `409 {code: "ORIGIN_ALREADY_CLAIMED", origin, message}` (tuyệt đối không lộ `tenant_id`/tên workspace sở hữu); origin sai cú pháp → `422` |
 
 Bất biến:
 
@@ -159,12 +191,14 @@ Widget là **thành phần của site**, không phải của CRM. Hợp đồng 
 
 ---
 
-## 8. Phía agent (omni-web)
+## 8. Phía CRM Admin (`omni-web-next` & `omni-web`)
 
-- `ChatView` thêm nhánh `webchat`: chip kênh + icon riêng, không nhân bản cửa sổ chat.
-- Mọi hành vi hiện có dùng lại: phân công, takeover, unread, filter, trả lời nhanh, AI suggest.
-- Trạng thái "khách đang gõ" (typing) là **nice-to-have**, không nằm trong sprint này.
-- Màn cấu hình widget: bật/tắt, title, greeting, accent color, **danh sách origin cho phép** (validate scheme+host), preview.
+- Inbox: giữ luồng Conversation BC đa kênh dùng lại toàn bộ phân công, takeover, unread, filter, trả lời nhanh, AI suggest/GoSO MCP.
+- Màn cấu hình `/settings/channels/webchat` (`omni-web-next` Phase W3 `#801`):
+  - **Không** cho gõ tay `tenantSlug`; hiển thị Workspace & Tenant ID hiện tại từ JWT session, tự reload khi đổi workspace.
+  - Gọi `GET` / `PUT /api/v1/channel-accounts/webchat`.
+  - Bật/tắt widget, chỉnh `title`, `greeting`, `accentColor` (có live preview) và hiển thị `externalId` (`siteKey`).
+  - **Trình quản lý `allowed_origins[]`:** thêm/xóa origin (`http(s)://host[:port]`, chặn path), chọn `primaryOrigin`, hiện cảnh báo khi danh sách rỗng (`403` trên site), và báo lỗi rõ khi `409 ORIGIN_ALREADY_CLAIMED` ("Domain này đã được gắn cho một workspace khác trong hệ thống").
 
 ---
 
@@ -210,6 +244,24 @@ Widget là **thành phần của site**, không phải của CRM. Hợp đồng 
 
 ## 12. Rollout
 
-1. Feature flag theo tenant (`channel_accounts.config.enabled`), mặc định **tắt**.
+1. Feature flag theo tenant (`credentials.webchat.enabled`), mặc định **tắt**.
 2. Bật cho 1 tenant nội bộ → kiểm inbox + SSE → mở rộng.
 3. Widget chỉ render khi `/chat-config` trả `enabled: true` — site không cần deploy lại để tắt.
+
+---
+
+## 13. Tracking Issues & Chính Sách Tenant Pin Nam Phương (Hướng A, 2026-12-07)
+
+| Phase | Repo | Issue | Phạm vi |
+|---|---|---|---|
+| **W1** | `omni-core` | [`#2143`](https://github.com/hongta0506/omni-core/issues/2143) | Migration `webchat_allowed_origins` (`UNIQUE(origin)`), refactor `ByOrigin`, anti-split-brain `chat-config` + `session`, `GET /api/v1/internal/storefront/resolve-host` |
+| **W2** | `omni-core` | [`#2144`](https://github.com/hongta0506/omni-core/issues/2144) | Staff `GET` / `PUT` / `PATCH /api/v1/channel-accounts/webchat` transactional + guard `409 ORIGIN_ALREADY_CLAIMED` |
+| **W3** | `omni-web-next` | [`#801`](https://gitlab.com/hong.taxuan/omni-web-next/-/work_items/801) | Rebuild `/settings/channels/webchat` theo JWT workspace + manager `allowed_origins[]` + UX conflict `409` |
+| **W4** | `omni-storefront` | [`#274`](https://gitlab.com/hong.taxuan/omni-storefront/-/work_items/274) | `resolveTenantForRequest()` dùng `resolve-host` (TTL cache 60s + fallback `OMNI_TENANT_ID`), bỏ `OMNI_WEBCHAT_TENANT_ID` |
+
+### Quy ước vận hành Pin Nam Phương (Hướng A)
+- **Tenant chính thức của Pin Nam Phương:**
+  - **Local CRM (`crmlocal.stonekitlabs.com`):** `Default Workspace` (`00000000-0000-0000-0000-000000000001`, đang chứa 81 sản phẩm Pin Maxell, 479 hội thoại webchat và cấu hình `"Chat với Pin Nam Phương"`).
+  - **Staging:** `StoneKitLabs` (`5905a7aa-b66a-4904-a467-81365e19e99a`, đối chiếu `omni-storefront#269`).
+- Origin `https://pinnamphuong.stonekitlabs.com` chỉ được đăng ký duy nhất ở `Default Workspace` (`00000000-0000-0000-0000-000000000001`) trong bảng `webchat_allowed_origins`.
+- **Dọn workspace trùng tên ở local:** Tenant `pinnamphuong` (`c42323ad-eb1b-42f7-af5b-195451cd8030`) đang rỗng hoàn toàn (`0` sản phẩm, `0` webchat, `0` content) chỉ được archive/xóa sau khi chạy kiểm tra đếm 0 dòng trên `products`, `orders`, `conversations`, `channel_accounts`, `content_pages`, `content_posts` (theo runbook ở `omni-core#2145`).
