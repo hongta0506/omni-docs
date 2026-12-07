@@ -101,10 +101,10 @@ Bổ sung migration mới (`000161+`) trên `tenants`:
 
 | Mã | Repo | Phạm vi chính | Issue / Tracking Link | Board Column |
 |---|---|---|---|---|
-| **DB-1** | `hongta0506/omni-core` | Tenant `tax_code`, `phone`, `website` canonical unique, `409` contract, `GET /api/v1/admin/tenants` phân trang + audit N+1 | _Linking after issue creation_ | Project #11 · `Todo` |
-| **DB-2** | `hongta0506/omni-core` | Audit 160 migrations / 235 bảng: thêm 11 hot-path/FK/partial indexes, drop index trùng thực sự an toàn, `scripts/db/audit_indexes.sql` | _Linking after issue creation_ | Project #11 · `Todo` |
-| **DB-3** | `hong.taxuan/omni-web-next` | UI `MST`, `SĐT`, `Website` trên `/settings/organization` & Master Tenant modal, map lỗi `409` theo từng input, search & pagination, `vi/en/zh` | _Linking after issue creation_ | GitLab Board `Development` · `Todo` (`P1`) |
-| **DB-4** | `hongta0506/omni-web` | Vue 3.5 + Vuetify 4 (`hsLight`) parity trong `OrgSettings.vue` / `OrgProfilePage.vue` & Tenant dialogs, `:error-messages` `409` | _Linking after issue creation_ | Project #11 · `Todo` |
+| **DB-1** | `hongta0506/omni-core` | Tenant `tax_code`, `phone`, `website` canonical unique, `409` contract, `GET /api/v1/admin/tenants` phân trang + audit N+1 | [`omni-core#2129`](https://github.com/hongta0506/omni-core/issues/2129) | Project #11 · `Todo` |
+| **DB-2** | `hongta0506/omni-core` | Audit 160 migrations / 235 bảng: thêm 11 hot-path/FK/partial indexes, drop index trùng thực sự an toàn, `scripts/db/audit_indexes.sql` | [`omni-core#2130`](https://github.com/hongta0506/omni-core/issues/2130) | Project #11 · `Todo` |
+| **DB-3** | `hong.taxuan/omni-web-next` | UI `MST`, `SĐT`, `Website` trên `/settings/organization` & Master Tenant modal, map lỗi `409` theo từng input, search & pagination, `vi/en/zh` | [`omni-web-next#798`](https://gitlab.com/hong.taxuan/omni-web-next/-/work_items/798) | GitLab Board `Development` · `Todo` (`P1`) |
+| **DB-4** | `hongta0506/omni-web` | Vue 3.5 + Vuetify 4 (`hsLight`) parity trong `OrgSettings.vue` / `OrgProfilePage.vue` & Tenant dialogs, `:error-messages` `409` | [`omni-web#286`](https://github.com/hongta0506/omni-web/issues/286) | Project #11 · `Todo` |
 
 ---
 
