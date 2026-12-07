@@ -71,3 +71,7 @@ Quản lý lịch hẹn gặp/tư vấn với khách hàng (tự động gửi n
 
 ![Lịch hẹn và Nhắc hẹn](./assets/07-marketing-automation-and-appointments/09-appointments.png)
 ![Quản lý Công việc & Nhiệm vụ](./assets/07-marketing-automation-and-appointments/10-tasks.png)
+
+### Cài đặt & Xác nhận Lịch hẹn (`/settings/appointments`, `/appointments/action`):
+1. Vào **Cài đặt → Lịch hẹn** (`/settings/appointments`) để cấu hình khung giờ làm việc, thời gian nhắc hẹn tự động trước giờ gặp và mẫu tin nhắn nhắc lịch.
+2. Đường dẫn `/appointments/action` (hoặc `/appointment-action`) dùng để khách hàng hoặc nhân viên xác nhận, dời lịch hoặc hủy lịch hẹn nhanh qua liên kết gửi kèm.

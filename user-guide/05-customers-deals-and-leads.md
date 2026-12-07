@@ -70,3 +70,11 @@ Phát hiện tự động các khách hàng tiềm năng đã lâu chưa có nh�
 1. Vào menu **Khách hàng → Lead đình trệ** (`/leads/stuck`).
 2. Nhấn **Quét lại ngay** để cập nhật danh sách mới nhất.
 3. Chọn từng lead để mở lại khung chat xử lý hoặc điều chuyển cho nhân viên khác chăm sóc tiếp.
+
+---
+
+## 6. Hồ sơ Khách hàng 360° & Nhật ký Hoạt động (`/contacts/[id]`, `/contacts/[id]/activities`, `/contacts/[id]/profile`, `/contacts/[id]/activity-log`)
+
+Màn hình chi tiết từng khách hàng gom toàn bộ thông tin liên hệ, lịch sử tương tác đa kênh, đơn hàng và các mốc chăm sóc về một nơi:
+1. **Tổng quan Hồ sơ (`/contacts/[id]` & `/contacts/[id]/profile`):** Xem/sửa SĐT, email, thẻ (Tags), điểm Lead Score, doanh nghiệp liên kết và các kênh mạng xã hội đã hợp nhất (Zalo, Facebook, Telegram, WhatsApp, LINE).
+2. **Nhật ký Hoạt động (`/contacts/[id]/activities`, `/contacts/[id]/activity-log`):** Theo dõi dòng thời gian toàn bộ cuộc gọi, tin nhắn, ghi chú nội bộ, thay đổi giai đoạn Deal và lịch hẹn gắn với khách hàng đó.

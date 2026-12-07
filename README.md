@@ -54,7 +54,7 @@
 | **10. Content** | [`contexts/10-content/`](./contexts/10-content/) | 14 | Bài viết, Trang tĩnh, Blocks nội dung Storefront & CMS |
 
 ### 2.3 Hướng Dẫn Sử Dụng CRM AI (`user-guide/`)
-> Thư mục chi tiết: [`user-guide/README.md`](./user-guide/README.md) · **Cổng tài liệu chính thức:** [https://docs.admatrix.vn/](https://docs.admatrix.vn/)
+> Thư mục chi tiết: [`user-guide/README.md`](./user-guide/README.md) · **Cổng tài liệu chính thức:** [`/tutorial`](/tutorial) (tài liệu tích hợp trên cả `crmlocal` và `workplace`)
 
 * Bộ tài liệu hướng dẫn sử dụng chi tiết **14 cụm chức năng** CRM AI kèm ảnh chụp màn hình thực tế từng bước (Quét Zalo, Tồn kho Website, Content Website, Hộp thư hợp nhất, Khách hàng/Deals, Đơn hàng/Đối soát, Marketing, AI Agent/MCP/Approvals, Đa kênh & Báo cáo, Cài đặt Tổ chức, Backoffice SLA/Sales/P&L, Browser Workers/Spy, LINE & Sức khỏe kênh, Integration Hub/Vận chuyển/Egress).
 

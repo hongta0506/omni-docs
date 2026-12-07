@@ -1,7 +1,7 @@
 # Hướng Dẫn Sử Dụng — Cụm 11: Backoffice Vận Hành, Doanh Số & Kế Toán Lãi Lỗ
 
 > **Phạm vi màn hình:** Trung tâm Điều phối Vận hành & SLA (`/backoffice/operations`), Doanh số & Hoa hồng Đa kênh (`/backoffice/sales`), Kế toán Lãi lỗ & Khóa kỳ (`/backoffice/accounting`) và Đối soát COD Vận chuyển (`/orders/cod-reconciliation`).
-> **Cổng tài liệu chính thức:** [https://docs.admatrix.vn/](https://docs.admatrix.vn/)
+> **Cổng tài liệu chính thức:** [`/tutorial`](/tutorial) (tài liệu tích hợp trên cả `crmlocal` và `workplace`)
 
 ---
 

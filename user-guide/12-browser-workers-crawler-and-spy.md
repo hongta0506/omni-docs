@@ -1,7 +1,7 @@
 # Hướng Dẫn Sử Dụng — Cụm 12: Trình Duyệt Worker, Crawler Đa Kênh & Kho Spy Đối Thủ
 
 > **Phạm vi màn hình:** Trình duyệt Worker & Hồ sơ Sticky (`/channels/browser-workers`), Crawler Sharding & Đăng bài tự động (`/channels/browser-workers/crawler`), Kênh Instagram (`/channels/instagram`), Kênh TikTok (`/channels/tiktok`), Kho Spy Đối Thủ (`/social/spy`) và Hạ tầng Worker & Đối soát Container (`/settings/worker-infra`).
-> **Cổng tài liệu chính thức:** [https://docs.admatrix.vn/](https://docs.admatrix.vn/)
+> **Cổng tài liệu chính thức:** [`/tutorial`](/tutorial) (tài liệu tích hợp trên cả `crmlocal` và `workplace`)
 
 ---
 

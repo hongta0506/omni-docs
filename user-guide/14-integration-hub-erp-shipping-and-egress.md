@@ -1,7 +1,7 @@
 # Hướng Dẫn Sử Dụng — Cụm 14: Integration Hub, Custom Connector, ERP, Vận Chuyển & Egress Proxy
 
 > **Phạm vi màn hình:** Trung tâm Tích hợp (`/integrations` & `/settings/integrations`), Custom Connector & Mapper Sandbox (`/settings/integrations/custom`), Tích hợp ERP (`/settings/integrations/erp`), Hãng Vận chuyển & Quy tắc Ship (`/settings/shipping`) và Egress Proxy / Đường ra (`/egress`, `/settings/egress`, `/duong-ra`).
-> **Cổng tài liệu chính thức:** [https://docs.admatrix.vn/](https://docs.admatrix.vn/)
+> **Cổng tài liệu chính thức:** [`/tutorial`](/tutorial) (tài liệu tích hợp trên cả `crmlocal` và `workplace`)
 
 ---
 

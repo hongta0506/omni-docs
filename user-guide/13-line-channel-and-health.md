@@ -1,7 +1,7 @@
 # Hướng Dẫn Sử Dụng — Cụm 13: Kênh LINE (LINE Personal, LINE OA) & Sức Khỏe Kênh
 
 > **Phạm vi màn hình:** LINE Cá nhân (`/channels/line`), Tài khoản LINE Chính thức — LINE OA (`/channels/line/oa`), Sức khỏe Webhook theo kênh (`/channels/[type]/health`) và Quản lý Hồ sơ & Định danh Kênh (`/channels/profile`).
-> **Cổng tài liệu chính thức:** [https://docs.admatrix.vn/](https://docs.admatrix.vn/)
+> **Cổng tài liệu chính thức:** [`/tutorial`](/tutorial) (tài liệu tích hợp trên cả `crmlocal` và `workplace`)
 
 ---
 

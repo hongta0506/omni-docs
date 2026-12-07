@@ -70,6 +70,10 @@
 - **Nhật ký Quản trị:** Tra cứu lịch sử đăng nhập, thay đổi quyền và thao tác nhạy cảm phục vụ kiểm toán.
 - **Thông báo Hệ thống:** Cấu hình nhận cảnh báo rớt nick, cảnh báo SLA và thông báo nội bộ.
 - **Khóa API & Webhook:** Tạo API Key và cấu hình Webhook URL để tích hợp CRM với hệ thống ERP/kế toán bên ngoài.
+- **Công cụ Developer (`/settings/dev/backup`, `/settings/dev/feature-flags`, `/settings/dev/public-token`):**
+  - `/settings/dev/backup`: Tạo bản sao lưu dữ liệu cấu hình/hệ thống và khôi phục khi cần.
+  - `/settings/dev/feature-flags`: Bật/tắt các tính năng thử nghiệm (Feature Flags) theo tenant.
+  - `/settings/dev/public-token`: Quản lý Public Token phục vụ nhúng widget/Storefront hoặc gọi API công khai.
 
 ---
 

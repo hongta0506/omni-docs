@@ -1,7 +1,7 @@
 # Hướng Dẫn Sử Dụng Toàn Bộ Hệ Thống CRM AI (User Guide)
 
 > Bộ tài liệu hướng dẫn sử dụng chi tiết từng bước (kèm ảnh chụp màn hình thực tế từ hệ thống CRM) chia theo **14 cụm nghiệp vụ** bao phủ toàn bộ nền tảng **Admatrix Omni CRM AI**.
-> **Cổng tài liệu chính thức:** [https://docs.admatrix.vn/](https://docs.admatrix.vn/)
+> **Cổng tài liệu chính thức:** [`/tutorial`](/tutorial) (tài liệu tích hợp trên cả `crmlocal` và `workplace`)
 
 ---
 
