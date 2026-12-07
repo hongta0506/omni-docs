@@ -120,6 +120,8 @@ Log để tra: `SYNC_HISTORY_STARTED/INGESTED/TIMEOUT/FAILED` (có `thread_type`
 
 ## 7. Phân biệt `CMD 510/511` vs Phone-Backed Restore (`transfer-sync-v2` / `CMD 590/591`)
 
-`CMD 510/511` (`RequestOldMessages`) chỉ đọc từ buffer tạm phía server Zalo nên nhiều cuộc hội thoại DM cũ vẫn trả rỗng. Để kéo lịch sử trực tiếp từ điện thoại (bấm **"ĐỒNG BỘ NGAY"** trên app Zalo mobile, giải mã `libzproto` + giải nén `zstd` + decode Protobuf `ConvSyncChunk` / `SyncChunk`), xem đặc tả giao thức đầy đủ tại:
-
-- [`contexts/02-channel/zalo-phone-history-sync-spec.md`](../contexts/02-channel/zalo-phone-history-sync-spec.md) (tracking issue `hongta0506/omni-core#2005`).
+1. **`CMD 510/511` (`mode: "default"` — Đồng bộ nhanh từ buffer server):** Đang **hoạt động ổn định** (`#1967`, `#1996`, `#2075`, `#783`, `#794`), tự phân trang theo `lastMsgID`, tách riêng DM/Group và đếm đúng delta tin mới. Tuy nhiên Zalo server chỉ giữ buffer gần đây nên nhiều DM cũ trả rỗng.
+2. **`CMD 590/591` (`mode: "phone"` — Phone-Backed Restore từ điện thoại):** Cần người dùng mở Zalo trên điện thoại bấm **"ĐỒNG BỘ NGAY"** để kéo toàn bộ lịch sử cũ (chia cửa sổ 90 ngày, mã hóa E2EE `libzproto` + `zstd` + Protobuf).
+   - **Tình trạng kiểm toán (2026-12-07):** Đã phát hiện 5 lỗi giao thức/codec trong bản Go đầu tiên (`req_id` vs `reqId`, thiếu `queries` ở Round 1, `zproto.go` dùng AES-GCM tự đoán thay vì WASM `libzproto_wasm_bg.wasm`, `proto_decode.go` lệch schema `Ho1Y`/`1y5R`, thiếu `isLast`/`idx`/`scopes`) khiến phone sync chưa bật prompt và chưa giải mã được dữ liệu thật.
+   - **Hướng xử lý đã chốt (Phương án A — Pure-Go `wazero`):** Chi tiết kiến trúc sửa lỗi, runtime `wazero`, real Protobuf `Sync2.Conversation`/`Sync2.Message`, `/api/gid/decrypt` và kế hoạch 4 Phase (`Z1` [`#2081`](https://github.com/hongta0506/omni-core/issues/2081) → `Z2` → `Z3` Next.js → `Z4` Vue) xem tại:
+     - [`contexts/02-channel/zalo-phone-history-sync-spec.md`](../contexts/02-channel/zalo-phone-history-sync-spec.md) (`SPEC-CH-ZALO-PHONESYNC-001` v2.0).
