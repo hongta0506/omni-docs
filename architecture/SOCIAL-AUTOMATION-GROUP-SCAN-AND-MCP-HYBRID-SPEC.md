@@ -13,7 +13,7 @@ Hệ thống phân tách rõ nghiệp vụ **Social Feed / Post / Seeding / Like
 
 | Kênh | Thư viện / Engine hiện có | Nghiệp vụ chính | Trạng thái hiện tại (2026-12-13) | Khoảng trống cần hoàn thiện |
 |---|---|---|---|---|
-| **Facebook — Post Group, Seeding, Like/React, Comment (Ảnh/Video), Scan Group & Lấy Posts** | `services/camoufox-worker` (`camoufox` + Playwright + `mcp_server.py` + `fb_social_actions.py`) + `MediaStager` (R2/S3 → local staging mount `ReadOnly`) | Quét danh sách Group/Page, lấy bài viết & bình luận trong Group, **đăng bài Group kèm ảnh & video**, **comment / reply seeding kèm ảnh/video**, **like / react bài viết & comment**, **tham gia Group** | Đã có 6 MCP tool cơ bản trong `fb_social_actions.py` (`fb_list_groups`, `fb_list_pages`, `fb_crawl_posts`, `fb_crawl_comments`, `fb_publish_group_post`, `fb_reply_comment`), DB & HTTP routes `/api/v1/facebook-social/*`, UI `/marketing/facebook-social`. | **1.** `cmd/server/wire_channel.go` đang truyền `executor = nil` cho `fbSocialHandler` & chưa wire `WithExecutor`/`WithPublishExecutor` trên `fbSocialWorker`.<br>**2.** Chưa có **Like/React** (`fb_react_post`, `fb_react_comment`) và **Join Group** (`fb_join_group`).<br>**3.** `fb_reply_comment` mới nhận `text`, chưa hỗ trợ đính kèm **hình ảnh / video**; `fb_publish_group_post` chưa có `MediaStager` R2/S3 và chưa chờ tiến trình upload/encode video trước khi bấm Đăng.<br>**4.** Thao tác ghi dùng CSS selector cứng, chưa có ARIA đa ngôn ngữ + MCP Accessibility Snapshot self-healing. |
+| **Facebook — Post Group, Seeding, Like/React, Comment (Ảnh/Video), Scan Group & Lấy Posts** | `services/camoufox-worker` (`camoufox` + Playwright + `mcp_server.py` + `fb_social_actions.py`) + **Server-Direct Local Media Staging** (`/data/uploads/...`, không tốn S3/R2) | Quét danh sách Group/Page, lấy bài viết & bình luận trong Group, **đăng bài Group kèm ảnh & video**, **comment / reply seeding kèm ảnh/video**, **like / react bài viết & comment**, **tham gia Group** | Đã có 6 MCP tool cơ bản trong `fb_social_actions.py` (`fb_list_groups`, `fb_list_pages`, `fb_crawl_posts`, `fb_crawl_comments`, `fb_publish_group_post`, `fb_reply_comment`), DB & HTTP routes `/api/v1/facebook-social/*`, UI `/marketing/facebook-social`. | **1.** `cmd/server/wire_channel.go` đang truyền `executor = nil` cho `fbSocialHandler` & chưa wire `WithExecutor`/`WithPublishExecutor` trên `fbSocialWorker`.<br>**2.** Chưa có **Like/React** (`fb_react_post`, `fb_react_comment`) và **Join Group** (`fb_join_group`).<br>**3.** `fb_reply_comment` mới nhận `text`, chưa hỗ trợ đính kèm **hình ảnh / video**; `fb_publish_group_post` chưa nối luồng local server media staging và chưa chờ tiến trình upload/encode video (`timeout >= 180s`) trước khi bấm Đăng.<br>**4.** Thao tác ghi dùng CSS selector cứng, chưa có ARIA đa ngôn ngữ + MCP Accessibility Snapshot self-healing. |
 | **Facebook — Messenger Personal** | `services/fb-gateway-daemon` (`fbchat-muqit==1.2.2`) + `CamoufoxFacebookE2EEAdapter` | Chat 1-1/nhóm Messenger, sync lịch sử, bạn bè, nhóm chat | Đã hoạt động. | Không hỗ trợ Group Feed/Post/Seeding/Like (bắt buộc qua Camoufox). |
 | **Zalo Personal** | `zcago` (Native Go) | Tham gia nhóm qua link (`join-link`), quét thành viên nhóm (`group-scans`) & lưu Lead/Customer List | Đã hoàn thiện BE + UI `/marketing/group-scan`. | Giữ ổn định làm chuẩn tham chiếu cho đa kênh. |
 | **Telegram Personal** | `gotd/td` (MTProto Native Go) | Quét thành viên nhóm (`POST /api/v1/telegram-accounts/{id}/groups/{dialogId}/scan`) & thu thập Lead | Đã hoàn thiện BE + UI `/marketing/group-scan`. | Bổ sung `join-link` ở pha sau nếu cần. |
@@ -24,31 +24,35 @@ Hệ thống phân tách rõ nghiệp vụ **Social Feed / Post / Seeding / Like
 
 ## 2. Đặc tả Media (Hình ảnh & Video) & Tương tác Seeding trên Facebook
 
-### 2.1. Luồng Media Upload & Staging an toàn đa node (R2/S3 → Camoufox)
-1. **Frontend (`omni-web-next`)** upload ảnh (`image/jpeg`, `image/png`, `image/webp`) hoặc video (`video/mp4`, `video/quicktime`) lên R2/S3 thông qua Media Upload endpoint có sẵn của Omni và chỉ gửi danh sách `mediaUrls` (hoặc `mediaItems: [{ url, type: "image" | "video", mimeType, sizeBytes }]`) xuống `omni-core`.
-2. **Backend (`omni-core`)** trong `CamoufoxFacebookSocialExecutor` gọi `MediaStagerPort.StageMedia(ctx, tenantID, userID, jobID, mediaUrls)`:
-   - Kiểm tra MIME & giới hạn dung lượng (ảnh `<= 15 MB`/file, tối đa 10 ảnh/bài post hoặc 1 ảnh/comment; video `<= 100 MB`/file, tối đa 1 video/bài post hoặc 1 video ngắn/comment).
-   - Tải tệp về thư mục staging cục bộ `/data/uploads/{tenant_id}/{user_id}/{job_id}/` trên đúng Docker node chạy Camoufox (`.251` hoặc `.105`), mount vào container với `ReadOnly: true`, và luôn `defer CleanupJobDir(...)` sau khi job hoàn tất hoặc fail.
-3. **Worker (`services/camoufox-worker/fb_social_actions.py`)**:
+### 2.1. Luồng Media Upload & Staging trực tiếp trên Server (Không cần S3/R2)
+Để tránh tốn chi phí storage S3/R2 cho các tệp ảnh/video tạm dùng cho auto-post và seeding:
+1. **Frontend (`omni-web-next`)** upload trực tiếp ảnh (`image/jpeg`, `image/png`, `image/webp`, `<= 15 MB`/file, tối đa 10 ảnh/bài post hoặc 1 ảnh/comment) hoặc video (`video/mp4`, `video/quicktime`, `<= 100 MB`/file, tối đa 1 video/bài post hoặc 1 video ngắn/comment) lên **server `omni-core`** (multipart upload vào `/data/uploads/{tenant_id}/{user_id}/{job_id}/`), trả về `mediaPaths` / internal server URL.
+2. **Backend (`omni-core`)** trong `CamoufoxFacebookSocialExecutor`:
+   - **Cùng node (local `.251`):** Mount thẳng `/data/uploads/{tenant_id}/{user_id}/{job_id}/` vào container Camoufox với `ReadOnly: true`.
+   - **Khác node (remote `.105`):** Truyền ephemeral internal download token/URL từ `omni-core` (hoặc SSH stream) để `camoufox-worker` kéo trực tiếp về `/tmp/job_media/` trên node đó và xóa ngay sau khi chạy xong.
+   - **Dọn rác tự động (Zero Disk Bloat):** Luôn `defer CleanupJobDir(...)` ngay sau khi job `published`/`failed` + chạy `disk_gc.go` quét xóa mọi thư mục tạm quá `24h`.
+3. **Worker (`services/camoufox-worker/fb_social_actions.py`) & Timeout:**
    - **Đăng bài Group có Ảnh / Video (`fb_publish_group_post`)**:
+     - Dùng làm **engine đăng bài Facebook thống nhất** cho cả `/marketing/facebook-social` (BC 2) và `/social/posts` (BC 6) để tránh duy trì 2 bộ selector song song.
      - Gọi `set_input_files` với danh sách `mediaPaths` (cả ảnh lẫn video).
-     - Nếu có file video (`.mp4`, `.mov`, `.webm`): chờ Facebook upload & xử lý preview xong (kiểm tra nút `Post`/`Đăng` không còn `aria-disabled="true"` và biến mất progress bar, timeout tối đa 120s) trước khi click đăng và chụp ảnh bằng chứng `proof.png`.
+     - Nếu có file video (`.mp4`, `.mov`, `.webm`): chờ Facebook upload & xử lý preview xong (nút `Post`/`Đăng` hết `aria-disabled="true"` và biến mất progress bar, timeout tối đa `120s`; HTTP client timeout của `CamoufoxMCPClient` nâng lên `>= 180s` cho job có video) trước khi click đăng và chụp `proof.png`.
    - **Bình luận / Seeding có Ảnh / Video (`fb_reply_comment` & `fb_comment_post`)**:
-     - Cho phép truyền `mediaPaths` (ảnh/video) ngoài `text`.
+     - Cho phép truyền `mediaPaths` (ảnh/video từ server staging) ngoài `text`.
      - Click nút đính kèm ảnh/video trong ô bình luận (ARIA locator `Attach a photo or video` / `Đính kèm ảnh hoặc video`), gọi `set_input_files`, chờ preview hiển thị rồi mới gửi bình luận.
    - **Like / Thả cảm xúc (`fb_react_post` & `fb_react_comment`)**:
      - Hỗ trợ `reactionType`: `like` (mặc định), `love`, `care`, `haha`, `wow`, `sad`, `angry`.
-     - Nếu `reactionType == "like"`: click trực tiếp nút Like/Thích. Nếu cảm xúc khác: hover nút Like/Thích (600–900ms) chờ thanh cảm xúc mở rồi click đúng `aria-label` tương ứng.
+     - Nếu `reactionType == "like"`: click trực tiếp nút Like/Thích. Nếu cảm xúc khác: hover nút Like/Thích (`600–900ms`) chờ thanh cảm xúc mở rồi click đúng `aria-label` tương ứng.
    - **Tham gia nhóm (`fb_join_group`)**:
      - Điều hướng `https://www.facebook.com/groups/{groupId}/`, phát hiện trạng thái đã tham gia / đang chờ duyệt / nút `Join group` / `Tham gia nhóm`, hỗ trợ điền danh sách câu trả lời duyệt nhóm (`answers[]`) nếu hộp thoại câu hỏi xuất hiện.
 
-### 2.2. Hạn mức an toàn mặc định (Anti-Checkpoint Rate Limits)
-Mỗi tài khoản Facebook Personal đều chạy tuần tự qua Redis Account Lock + Sticky Proxy + `profile_dir` và áp trần cứng:
-- **Đăng bài Group (ảnh/video):** tối đa `3 bài/giờ`, `15 bài/ngày/nick`, jitter `45–180s`.
-- **Comment / Seeding (text + ảnh/video):** tối đa `15 comment/giờ`, `80 comment/ngày/nick`, jitter `15–45s`.
-- **Like / React (bài viết & comment):** tối đa `30 reactions/giờ`, `150 reactions/ngày/nick`, jitter `8–25s`.
-- **Tham gia nhóm (Join Group):** tối đa `2 nhóm/giờ`, `5 nhóm/ngày/nick`, jitter `60–180s`.
-- **Quét bài & bình luận (Crawl):** tối đa `30 trang/giờ/nick`.
+### 2.2. Hạn mức an toàn mặc định & Kiến trúc biên giới BC (Anti-Checkpoint & Clean DDD)
+- **Redis-backed Rate-Limit Counters:** Counter hạn mức ngày/giờ của `AccountSafetyGuard` lưu trên **Redis** (`fbsocial:limit:{tenant}:{account}:{action}:{YYYYMMDD}`, TTL 24h) để không bị reset khi `omni-core` restart:
+  - **Đăng bài Group (ảnh/video):** tối đa `3 bài/giờ`, `15 bài/ngày/nick`, jitter `45–180s`.
+  - **Comment / Seeding (text + ảnh/video):** tối đa `15 comment/giờ`, `80 comment/ngày/nick`, jitter `15–45s`.
+  - **Like / React (bài viết & comment):** tối đa `30 reactions/giờ`, `150 reactions/ngày/nick`, jitter `8–25s`.
+  - **Tham gia nhóm (Join Group):** tối đa `2 nhóm/giờ`, `5 nhóm/ngày/nick`, jitter `60–180s`.
+  - **Quét bài & bình luận (Crawl):** tối đa `30 trang/giờ/nick`.
+- **Biên giới BC 6 (`marketing/seeding`) ↔ BC 2 (`channel/fbsocial`):** `internal/marketing/application/seeding` không bao giờ import trực tiếp `internal/channel/...`; giao tiếp qua Domain Port + Adapter wire tại `cmd/server/wire_marketing.go`.
 
 ---
 
@@ -61,11 +65,9 @@ Mỗi tài khoản Facebook Personal đều chạy tuần tự qua Redis Account
 
 ```mermaid
 flowchart LR
-  UI["Next.js CRM\n(/marketing/facebook-social\n& /marketing/group-scan)"] -->|"Upload ảnh/video"| R2["R2 / S3 Storage"]
-  UI -->|"API Request (mediaUrls)"| Core["omni-core (Go DDD)"]
-  Core -->|"NSQ: social.crawler.tasks\n& social.publish.jobs"| Worker["fbsocial.QueueWorker\n+ CamoufoxFacebookSocialExecutor"]
-  Worker -->|"StageMedia (ReadOnly mount)"| R2
-  Worker -->|"DockerOrchestrator\n(Sticky Proxy + profile_dir)"| CF["camoufox-worker (/mcp)"]
+  UI["Next.js CRM\n(/marketing/facebook-social\n& /marketing/group-scan)"] -->|"Multipart Upload ảnh/video\n(không tốn S3/R2)"| Core["omni-core (Go DDD)\n+ Local /data/uploads/"]
+  Core -->|"NSQ: social.crawler.tasks\n& social.publish.jobs"| Worker["fbsocial.QueueWorker\n+ CamoufoxFacebookSocialExecutor\n(Redis Rate-Limit + Video Timeout >=180s)"]
+  Worker -->|"Local ReadOnly mount (.251)\nhoặc Internal stream (.105) + Auto-GC"| CF["camoufox-worker (/mcp)"]
   CF -->|"Read: /api/graphql/ capture"| FBRead["Facebook Groups / Posts / Comments"]
   CF -->|"Write: ARIA Locators\n+ MCP Snapshot Fallback"| FBWrite["Post (Ảnh/Video) · Comment/Seeding (Ảnh/Video)\nLike/React · Join Group"]
   Core -->|"Native Gateways\n(zcago / gotd / whatsmeow / line)"| ChatScan["Zalo / Telegram / WhatsApp / LINE\nGroup Chat Member Scan"]

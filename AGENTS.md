@@ -27,11 +27,13 @@ Before touching code or architecture, read documentation in order:
 - **Go DDD Implementation**: `joeyave/golang-ddd-skills` (`/golang-ddd`, `/golang-ddd-architecture`, `/golang-ddd-cqrs`, `/golang-ddd-infrastructure`).
 - **Testing & Quality Rigor**: `addyosmani/agent-skills` (`/test-driven-development`, `/code-review-and-quality`, `/spec-driven-development`).
 
-### 1.3 Standard Issue Creation Rules (MANDATORY)
-Every GitHub Issue created or updated for AI Agents must strictly adhere to the authoritative specification in [`STANDARD-GITHUB-ISSUE-SPECIFICATION.md`](architecture/STANDARD-GITHUB-ISSUE-SPECIFICATION.md):
-- **Backend (`omni-core`)**: Follow the 7-section structure, locking all 8 items of the Go DDD anti-pattern checklist verbatim, enforcing strict file boundary isolation, and mandating `pkg/pagination` on every list endpoint (Detailed in [Section 4.4](#44-standard-issue-specification--anti-pattern-locking-mandatory)).
-- **Frontend (`omni-web`)**: Follow the Frontend UX/UI & State Machine standard, isolating Views/Components/Composables boundaries, strictly prohibiting backend code and database DDL (Detailed in [Section 4.6](#46-standard-frontend-issue-specification-omni-web-mandatory)).
-- **Zero-Tolerance Quality Enforcement**: Truncating the 8-item anti-pattern checklist, omitting `pkg/pagination.PaginationParam` / `PageResult[T]` on collection queries, or closing issues with unchecked checkboxes (`- [ ]`) is strictly prohibited.
+### 1.3 Standard Issue Creation Rules — Anti-Garbage Gate (MANDATORY)
+Every GitHub or GitLab Issue created or updated for AI Agents must strictly adhere to the authoritative specification in [`STANDARD-GITHUB-ISSUE-SPECIFICATION.md`](architecture/STANDARD-GITHUB-ISSUE-SPECIFICATION.md) (`SPEC-ARCH-ISSUE-001`):
+- **Docs-First & Zero-Duplicate Gate:** Before creating any feature/architecture issue, search existing open issues and write/update the SSOT spec in `omni-docs/` first. Never create vague, one-liner, or duplicate "garbage" issues without an explicit spec link, file boundaries, and verifiable Acceptance Criteria.
+- **Backend (`omni-core`)**: Follow the **7-section verbatim structure** (`Context & Goal`, `Affected Submodule & Strict File Boundaries`, `Source Docs & Reference`, `Domain Invariants`, `Observability, Logging & Exception Contract`, `Go DDD Performance & Anti-Pattern Checklist`, `Acceptance Criteria` + `Git Workflow`), locking **all 8 items** of the Go DDD anti-pattern checklist verbatim and mandating `pkg/pagination.PaginationParam` + `PageResult[T]` on every list endpoint (Detailed in [Section 4.4](#44-standard-issue-specification--anti-pattern-locking-mandatory)).
+- **Frontend (`omni-web` / `omni-web-next`)**: Follow the Frontend UX/UI & 5-State Machine standard (`Loading`, `Empty`, `Error`, `Active`, `In-Action`), isolating Pages/Views/Components/Hooks/API boundaries, locking exact backend endpoints & TypeScript DTOs (Zero-Mock Anti-Cheat), and strictly prohibiting backend Go code or SQL DDL (Detailed in [Section 4.6](#46-standard-frontend-issue-specification-omni-web-mandatory)).
+- **Mandatory Board Placement (Zero Orphan Issues):** Immediately upon creating an issue, add it to the Sprint Board (`GitHub Project #11` → `Status = Todo` for `omni-core`/`omni-web`/`omni-docs`/`omni-gateway-line`; GitLab label `Todo` for `omni-web-next` and `P0/P1/P2` + `Todo` for `omni-storefront`) and verify via API/CLI before reporting completion.
+- **Zero-Tolerance Quality Enforcement**: Truncating the 8-item anti-pattern checklist, omitting `pkg/pagination.PaginationParam` / `PageResult[T]` on collection queries, skipping Board placement, or closing issues with unchecked checkboxes (`- [ ]`) is strictly prohibited.
 
 ---
 
