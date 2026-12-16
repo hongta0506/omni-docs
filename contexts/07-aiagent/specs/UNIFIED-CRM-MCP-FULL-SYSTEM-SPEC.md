@@ -7,6 +7,7 @@
 > **Ngày kiểm toán thực tế:** 2026-12-06 (đối chiếu trên `omni-core` nhánh `staging` và `omni-web-next` nhánh `main`)  
 >
 > **Tài liệu liên quan:**
+> - [`./MCP-EXTERNAL-AGENTS-AND-STOREFRONT-UPLOAD-SPEC.md`](./MCP-EXTERNAL-AGENTS-AND-STOREFRONT-UPLOAD-SPEC.md) (`SPEC-ARCH-MCP-EXT-002` — Wave 2: Mở rộng External Agents, Auto-Reply AI Agent & Storefront Product Upload)
 > - [`./AGENT-HANDS-MCP-SERVICE-API-SPEC.md`](./AGENT-HANDS-MCP-SERVICE-API-SPEC.md) (`SPEC-ARCH-GOSO-003` — nền tảng Agent Hands 5 tools)
 > - [`./COPILOT-RAG-GUIDE-AND-AUTOMATION-ACTION-HARNESS-SPEC.md`](./COPILOT-RAG-GUIDE-AND-AUTOMATION-ACTION-HARNESS-SPEC.md) (`SPEC-AI-COPILOT-003` — RAG Cẩm nang & Action Harness L1)
 > - [`./GOSO-OMNICORE-DUAL-TRANSPORT-SPEC.md`](./GOSO-OMNICORE-DUAL-TRANSPORT-SPEC.md) (`SPEC-ARCH-GOSO-005` — Dual Transport HTTP/Connect-RPC với GoSO)

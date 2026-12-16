@@ -17,10 +17,13 @@
    - Ở góc độ nghiệp vụ & kiến trúc domain, tài liệu đã phủ **~85–90% chức năng** của CRM.
    - **Hiện trạng `api-mapping.md` across 10 BCs (Đã đóng 100% khoảng trống ở đợt đồng bộ này):** Toàn bộ 6 file `api-mapping.md` trước đây bị tụt hậu hoặc ở mức index/tóm tắt (`01-identity`, `03-customer`, `04-conversation`, `05-deal`, `08-serviceapi`, `09-storefront`) cùng `02-channel`, `06-marketing`, `07-aiagent`, `10-content` nay đã được nâng cấp đầy đủ Method + Endpoint thực tế khớp với `1,363 HTTP routes + 20 gRPC/Connect servers` trên `omni-core` nhánh `origin/staging`.
 
-2. **Về tầng MCP để AI Chat (GoSO) trên CRM tương tác toàn hệ thống:**
-   - **Hiện trạng chỉ phủ < 1% tính năng CRM** và bị chia cắt thành **5 silo rời rạc** (chi tiết ở mục §3 dưới đây).
-   - Giao diện CRM Chat (`omni-web-next`) chưa render được `tool_start`/`tool_result` và chưa có `CopilotProposalCard` bấm duyệt trực tiếp cho các action ghi rủi ro cao (`T2`).
-   - Do đó bắt buộc xây dựng **Unified CRM MCP Server** (`SPEC-ARCH-MCP-FULL-001`) với **98 MCP tools**, **10 Resources (`crm://...`)** và **6 Prompts** trải đều trên toàn bộ **10 Bounded Contexts**, chạy song song qua **MCP HTTP (`POST /mcp/v1`)** và **Connect-RPC (`GOSOCRMConnectorService`)**.
+2. **Về tầng MCP để AI Chat (GoSO & External Agents) trên CRM tương tác toàn hệ thống:**
+   - **Wave 1 (`SPEC-ARCH-MCP-FULL-001` — Đã triển khai trên `omni-core` `staging`):** Đã xây dựng Unified CRM MCP Server bằng Golang (`pkg/mcp/`, `cmd/server/wire_mcp.go`) với **98 MCP tools**, **10 Resources (`crm://...`)** và **6 Prompts** qua `POST /mcp/v1` (JSON-RPC `2025-03-26`) và `GOSOCRMConnectorService` (Connect-RPC), cùng vòng lặp `runAgenticMCPLoop` cho Copilot Chat.
+   - **Wave 2 (`SPEC-ARCH-MCP-EXT-002` — Đợt kiểm toán 2026-12-17 phát hiện khoảng trống cần đóng):**
+     1. `/mcp/v1` chưa hỗ trợ `X-API-Key` (`ServiceSession`), `GET /mcp/v1` (SSE), `DELETE /mcp/v1` và `Mcp-Session-Id` cho mọi agent ngoài & GoSO runtime; **Auto-Reply AI Agent** (`GenerateReplyHandler`) chưa nối MCP.
+     2. **Storefront Product Upload & Catalog:** thiếu MCP tools cho upload media ảnh (`/api/v1/media/upload`), create/update/publish sản phẩm lên storefront, CRUD danh mục, chỉnh stock/pricebook, bulk import/WordPress sync (`POST /api/v1/products/bulk-import` HTTP đang trả `503`).
+     3. **Storefront mở rộng & Thực thi kênh thật:** thiếu MCP shipping/COD, admin pages, tạo đơn từ chat; `SendMessage`/`SyncHistory` ở MCP adapter mới ghi DB chứ chưa đẩy ra outbound channel dispatcher thật.
+   - **Đặc tả Wave 2:** [`../contexts/07-aiagent/specs/MCP-EXTERNAL-AGENTS-AND-STOREFRONT-UPLOAD-SPEC.md`](../contexts/07-aiagent/specs/MCP-EXTERNAL-AGENTS-AND-STOREFRONT-UPLOAD-SPEC.md) (`SPEC-ARCH-MCP-EXT-002`).
 
 ---
 
@@ -63,3 +66,6 @@
    - **Backend `hongta0506/omni-core` (10 issues):** Wave 1 (`M0-1` [`#2063`](https://github.com/hongta0506/omni-core/issues/2063), `M0-2` [`#2064`](https://github.com/hongta0506/omni-core/issues/2064)) → Wave 2 (`M1-1` [`#2065`](https://github.com/hongta0506/omni-core/issues/2065)) → Wave 3 (`M1-2` [`#2066`](https://github.com/hongta0506/omni-core/issues/2066)) → Wave 4 song song 10 BCs (`M2-1` [`#2067`](https://github.com/hongta0506/omni-core/issues/2067), `M2-2` [`#2068`](https://github.com/hongta0506/omni-core/issues/2068), `M3-1` [`#2069`](https://github.com/hongta0506/omni-core/issues/2069), `M3-2` [`#2070`](https://github.com/hongta0506/omni-core/issues/2070), `M3-3` [`#2071`](https://github.com/hongta0506/omni-core/issues/2071)) → Wave 5 (`M4` [`#2072`](https://github.com/hongta0506/omni-core/issues/2072)).
    - **Frontend Next.js `hong.taxuan/omni-web-next` (2 issues):** `M5A` [`#791`](https://gitlab.com/hong.taxuan/omni-web-next/-/work_items/791) → `M5B` [`#792`](https://gitlab.com/hong.taxuan/omni-web-next/-/work_items/792).
    - **Frontend Vue `hongta0506/omni-web` (1 parity issue):** `M5-Vue` [`#273`](https://github.com/hongta0506/omni-web/issues/273).
+3. **Wave 2 — Mở Chuẩn External Agents, GoSO Auto-Reply & Storefront Product Upload (`SPEC-ARCH-MCP-EXT-002`, Kiểm toán 2026-12-17):**
+   - Bổ sung 14 MCP tools mới (nâng tổng từ **98 → 112 tools**), chuẩn hóa `GET/DELETE /mcp/v1` + `X-API-Key` Auth, nối Auto-Reply AI Agent, hoàn thiện Product Bulk Import / Media Upload / Shipping / Real Outbound Dispatch và UI Setup MCP.
+   - Xem chi tiết kiến trúc & bảng issues đồng bộ GitHub ↔ GitLab tại [`../contexts/07-aiagent/specs/MCP-EXTERNAL-AGENTS-AND-STOREFRONT-UPLOAD-SPEC.md §5`](../contexts/07-aiagent/specs/MCP-EXTERNAL-AGENTS-AND-STOREFRONT-UPLOAD-SPEC.md).
