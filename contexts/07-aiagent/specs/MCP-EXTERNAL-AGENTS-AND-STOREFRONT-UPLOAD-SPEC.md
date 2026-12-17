@@ -108,12 +108,12 @@ Trên tổng **~1,289+ HTTP route patterns** across 10 BCs, 98 tools hiện tạ
 
 ## §5. Bảng Theo Dõi Issues Đồng Bộ GitHub & GitLab
 
-Các issues cho Wave 2 (`M6–M8`) đã được tạo đồng bộ trên cả GitHub (`hongta0506/omni-core`, Project #11 `Omni — Delivery Sprint Board` — `Todo`) và GitLab (`hong.taxuan/omni-core`, `hong.taxuan/omni-web-next` — label `Todo`):
+Các issues cho Wave 2 (`M6–M8`) đã được hoàn tất và đóng đồng bộ trên cả GitHub (`hongta0506/omni-core`, Project #11 `Omni — Delivery Sprint Board` — `Done`) và GitLab (`hong.taxuan/omni-core`, `hong.taxuan/omni-web-next` — label `Done`):
 
 | Phase | Phạm Vi | GitHub Issue (`hongta0506/omni-core`) | GitLab Issue (`hong.taxuan/*`) | Trạng Thái |
 |---|---|---|---|---|
-| **M6-1** | Streamable HTTP `GET/DELETE /mcp/v1` + `X-API-Key` Auth cho mọi agent | [#2513](https://github.com/hongta0506/omni-core/issues/2513) | [omni-core#66](https://gitlab.com/hong.taxuan/omni-core/-/work_items/66) | Todo |
-| **M6-2** | Auto-Reply AI Agent MCP Loop + `allowed_mcp_tools` + GoSO connector | [#2514](https://github.com/hongta0506/omni-core/issues/2514) | [omni-core#67](https://gitlab.com/hong.taxuan/omni-core/-/work_items/67) | Todo |
-| **M7-1** | Storefront Product Upload, Media Upload, Categories, Stock/Pricebook & Bulk Import | [#2515](https://github.com/hongta0506/omni-core/issues/2515) | [omni-core#68](https://gitlab.com/hong.taxuan/omni-core/-/work_items/68) | Todo |
-| **M7-2** | Storefront Shipping/Pages/From-Chat + Real Dispatch cho `SendMessage`/`SyncHistory` | [#2516](https://github.com/hongta0506/omni-core/issues/2516) | [omni-core#69](https://gitlab.com/hong.taxuan/omni-core/-/work_items/69) | Todo |
-| **M8-FE** | Next.js UI: MCP Setup Guide, Agent Tool Allowlist & Product Upload Preview | — *(mirror frozen Vue)* | [omni-web-next#864](https://gitlab.com/hong.taxuan/omni-web-next/-/work_items/864) | Todo |
+| **M6-1** | Streamable HTTP `GET/DELETE /mcp/v1` + `X-API-Key` Auth cho mọi agent | [#2513](https://github.com/hongta0506/omni-core/issues/2513) | [omni-core#66](https://gitlab.com/hong.taxuan/omni-core/-/work_items/66) | Done |
+| **M6-2** | Auto-Reply AI Agent MCP Loop + `allowed_mcp_tools` + GoSO connector | [#2514](https://github.com/hongta0506/omni-core/issues/2514) | [omni-core#67](https://gitlab.com/hong.taxuan/omni-core/-/work_items/67) | Done |
+| **M7-1** | Storefront Product Upload, Media Upload, Categories, Stock/Pricebook & Bulk Import | [#2515](https://github.com/hongta0506/omni-core/issues/2515) | [omni-core#68](https://gitlab.com/hong.taxuan/omni-core/-/work_items/68) | Done |
+| **M7-2** | Storefront Shipping/Pages/From-Chat + Real Dispatch cho `SendMessage`/`SyncHistory` | [#2516](https://github.com/hongta0506/omni-core/issues/2516) | [omni-core#69](https://gitlab.com/hong.taxuan/omni-core/-/work_items/69) | Done |
+| **M8-FE** | Next.js UI: MCP Setup Guide, Agent Tool Allowlist & Product Upload Preview | — *(mirror frozen Vue)* | [omni-web-next#864](https://gitlab.com/hong.taxuan/omni-web-next/-/work_items/864) | Done |
