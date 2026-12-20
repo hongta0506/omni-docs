@@ -36,6 +36,8 @@
 | [`ROLE-BASED-RESOURCE-QUOTA-AND-USAGE-LIMIT-SPEC.md`](./architecture/ROLE-BASED-RESOURCE-QUOTA-AND-USAGE-LIMIT-SPEC.md) | Hạn mức Tài nguyên & Định mức theo Vai trò | Quy tắc quota AI & tài khoản social xuyên suốt `identity`, `channel`, `aiagent`. |
 | [`CRM-FUNCTION-AND-MCP-COVERAGE-MATRIX.md`](./architecture/CRM-FUNCTION-AND-MCP-COVERAGE-MATRIX.md) | Ma trận kiểm toán Function & MCP 10 BCs | Đối soát `1,363 HTTP routes` thực tế trên 10 BCs, 5 silo cần hợp nhất và độ phủ MCP quy hoạch. |
 | [`UNIFIED-CRM-MCP-FULL-SYSTEM-SPEC.md`](./contexts/07-aiagent/specs/UNIFIED-CRM-MCP-FULL-SYSTEM-SPEC.md) | Đặc tả Unified CRM MCP Server toàn hệ thống | Kiến trúc Dual-Transport (MCP HTTP + Connect-RPC `GOSOCRMConnectorService`), 98 MCP Tools cho 10 BCs, RBAC/HITL & UI Copilot Chat. |
+| [`ADR-SYSTEM-ONE-LAYA-HYBRID-RAG.md`](./architecture/adr/ADR-SYSTEM-ONE-LAYA-HYBRID-RAG.md) | ADR System One (Laya/Jev) & Multi-Tenant Hybrid RAG | Kiến trúc pgvector Hybrid RAG + Laya ONNX trên server `105` cho CSKH tùy biến & tư vấn Storefront. |
+| [`ADR-TENANT-PROJECT-MULTI-STOREFRONT-CHANNEL-POOL-PNL.md`](./architecture/adr/ADR-TENANT-PROJECT-MULTI-STOREFRONT-CHANNEL-POOL-PNL.md) | ADR 2 Tầng `Tenant → Project` (Đa Storefront, Channel Pool & P&L) | Tách `Project` theo loại dự án trong 1 `Tenant`, đa Storefront domain, tách pool `crawler` (Tenant) vs `seeding/sales` (Project), và sổ Lãi/Lỗ (P&L) + External Vertical Webhook (`xskt24h`). |
 
 ### 2.2 Đặc Tả 10 Bounded Contexts (`contexts/`)
 > Thư mục chi tiết: [`contexts/README.md`](./contexts/README.md)
