@@ -3,31 +3,42 @@
 > **Context:** AI Agent, Chat Composer, Language Detection, Translation.
 > **Status:** Engineering Design Doc (Updated)
 
-## 1. Luồng xử lý mới (Agent-Centric Flow)
-Dựa trên chỉ đạo: **AI Agent sẽ chịu trách nhiệm chính** để tối ưu tốc độ và sự tiện lợi cho nhân viên.
+## 1. Luồng xử lý chuẩn (3 Quy tắc Cốt lõi — Auto-Translate Routing)
 
-### 1.1. Luồng tự động (Workflow)
-1. **Detection (Context-based)**: 
-   - AI Agent phân tích lịch sử chat (các tin nhắn gần nhất) để xác định ngôn ngữ khách hàng (`targetLanguage`).
-   - Nếu khách chat tiếng Trung/Anh/Nhật, AI ghi nhận ngữ cảnh.
-2. **Translation Service**:
-   - Khi nhân viên Reply, AI Agent nhận nội dung tiếng Việt (gốc).
-   - Agent **tự động gọi dịch** sang `targetLanguage`.
-   - Kết quả dịch được trả về để hiển thị bản nháp cho nhân viên (không lưu tin nhắn nháp vào DB).
-3. **Execution**:
-   - Nhân viên chỉ cần duyệt bản dịch, bấm **Gửi**.
-   - Khách hàng nhận tin đã dịch.
-   - Tin nhắn lưu trong DB là nội dung đã dịch (gửi cho khách), có thể lưu thêm metadata về nội dung gốc để quản lý kiểm tra.
+> **Quy tắc chốt (2026-12-21):** Việc dịch tự động áp dụng thống nhất trên **mọi kênh** (Zalo, Telegram, WhatsApp, Facebook, Instagram, LINE, Webchat, Email...).
 
-## 2. Logic cập nhật
-- **Không lưu bản dịch nháp**: Chỉ hiển thị preview bản dịch tại UI để nhân viên xác nhận.
-- **Agent đóng vai trò trung tâm**: AI Agent xử lý nội dung, trừ trường hợp nhân viên muốn trả lời/chỉnh sửa thủ công.
-- **Language Detection**: Ưu tiên lịch sử chat thay vì field language tĩnh.
+### 1.1. Ma trận quyết định 3 trường hợp
+| Nguồn tin nhắn | Điều kiện ngôn ngữ | Hành vi hệ thống | Gọi AI dịch? | `metadata.is_ai_translated` |
+|---|---|---|---|---|
+| **AI Auto-Reply** | Mọi `customerLang` | AI tự nhận diện ngôn ngữ khách và **trả lời trực tiếp bằng đúng `customerLang`**. | Không (sinh thẳng theo ngôn ngữ khách) | `false` / không gắn |
+| **Nhân viên gửi** | `staffMsgLang == customerLang` | **Gửi thẳng tự động (Zero-Token Passthrough)** nguyên văn tới khách. | **Không** | `false` / không gắn |
+| **Nhân viên gửi** | `staffMsgLang != customerLang` | **Tự động dịch qua AI sang `customerLang` rồi gửi** tới khách (bất kể nhân viên gõ tiếng Việt hay ngôn ngữ bản địa khác). | **Có** | `true` (kèm `original_content`, `translation_info`) |
+| **Nhân viên gửi** | `customerLang` = `unknown` (chưa đủ tin nhắn khách) | **Fail-safe passthrough** — gửi nguyên văn, không đoán bừa ngôn ngữ. | **Không** | `false` / không gắn |
 
-## 3. Checklist cập nhật
-- [ ] Agent Service: Bổ sung endpoint/flow xử lý: `Detect Language (Context) -> Translate (Content) -> Reply Preview`.
-- [ ] UI Composer: Hiển thị bản dịch preview dưới khung soạn thảo.
-- [ ] Workflow: Nếu nhân viên gõ trực tiếp tiếng nước ngoài (không qua Việt), AI giữ nguyên nội dung.
+### 1.2. Luồng xử lý chi tiết (Outbound Staff Reply)
+1. **Detection (Context-based)**:
+   - Hệ thống xác định `customerLang` từ lịch sử tin nhắn khách gần nhất trong hội thoại (có thể cache trên `conversations.metadata.customer_lang` và cho phép nhân viên chỉnh tay override).
+   - Hệ thống nhận diện `staffMsgLang` của nội dung nhân viên vừa bấm gửi (dùng heuristic nhanh trước để tối ưu độ trễ, fallback AI khi ngắn/mơ hồ).
+2. **Same-language Passthrough**:
+   - Nếu `staffMsgLang == customerLang` (hoặc `customerLang == unknown`, hoặc tắt công tắc tự dịch ở hội thoại): **gửi thẳng ngay**, zero-token, không đi qua AI.
+3. **Auto-Translate & Send (Cross-language)**:
+   - Nếu `staffMsgLang != customerLang`: gọi dịch tự động sang `customerLang` (ưu tiên AI Agent / endpoint `/api/v1/ai/translate` chuyên biệt).
+   - Gửi bản đã dịch tới khách trên kênh tương ứng; lưu `messages.content` = bản đã dịch và `messages.metadata` theo chuẩn `SPEC-AI-TRANS-001` để nhân viên/quản lý vẫn xem lại được bản gốc (`original_content`).
+   - Nếu AI dịch lỗi/timeout: **không gửi lén sai ngôn ngữ**; trả lỗi rõ ràng để nhân viên chọn retry hoặc gửi nguyên văn.
+
+## 2. Logic & Ràng buộc
+- **Không lưu bản dịch nháp**: Nếu dùng chế độ preview thủ công trên UI, không lưu nháp vào DB.
+- **Agent đóng vai trò trung tâm**: AI Auto-Reply luôn trả lời trực tiếp cùng ngôn ngữ khách; backend chịu trách nhiệm auto-translate xuyên mọi kênh khi nhân viên bấm Send.
+- **Language Detection**: Ưu tiên lịch sử chat thực tế thay vì field language tĩnh; luôn hỗ trợ override thủ công theo hội thoại.
+- **Cùng ngôn ngữ là zero-token**: Tuyệt đối không gọi LLM nếu `staffMsgLang == customerLang`.
+
+## 3. Checklist triển khai
+- [ ] Backend (`omni-core`): Lưu/detect `customer_lang` trên hội thoại + hỗ trợ override per-conversation (`auto_translate_enabled`, `target_lang`).
+- [ ] Backend (`omni-core`): Endpoint `POST /api/v1/ai/translate` chuyên biệt (`sourceLang`, `targetLang`, `text`, `conversationId`).
+- [ ] Backend (`omni-core`): Hook auto-translate vào pipeline gửi tin nhân viên (outbound): `staffMsgLang == customerLang` → gửi thẳng; `staffMsgLang != customerLang` → tự dịch sang `customerLang` rồi gửi + lưu `metadata`.
+- [ ] AI Auto-Reply (`omni-core` / GOSO): Prompt/context đảm bảo AI trả lời trực tiếp đúng ngôn ngữ khách (`customerLang`).
+- [ ] Frontend (`omni-web-next`): Persist công tắc auto-translate & `targetLang` theo hội thoại lên backend (thay vì state RAM cục bộ).
+- [ ] Frontend (`omni-web-next`): Hiển thị rõ badge `customerLang` / `Tự dịch: vi → en` và vẫn giữ preview/override thủ công.
 
 ## 4. Metadata Standard & Sync Representation (SPEC-AI-TRANS-001)
 
