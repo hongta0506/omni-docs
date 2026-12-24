@@ -263,3 +263,10 @@
 | `[x]` | Nút chia sẻ | NO | YES | Lợi thế `.com` |
 | `[x]` | Sản phẩm liên quan (`RelatedProducts`) | NO | YES (`RelatedProducts` component) | Đã có sẵn trong `product-detail.tsx` |
 | `[x]` | Khối FAQ trên PDP | NO | YES (4 câu hỏi VI/EN accordion) | Đã thêm `<section id="product-faq">` vào `product-detail.tsx` |
+
+### Iteration 6 — 2026-12-24 12:27+07:00 (Hoàn tất audit ảnh tin tức, banner, slider, brands, phân trang 138 sp)
+- **News body images (`content_posts`):** `EXTERNAL IMGS = 0`, `DISK_CHECK total=218 miss=0` trên `.251` (đã tải `maxell_i_battery00007.gif` `21.5 KB`). **Đã huỷ schedule `task-16346`.**
+- **News cover images (homepage):** Đã fix `mapCorePostSummary` giữ `coverUrl` + `HomeNewsSection` ưu tiên `post.coverUrl` (`omni-storefront` `2681cc97`, **đã deploy `05:08:50Z`**). Live check: `741dfb1d04485475_01MAH5TT609CD2B8F2TAX7C3ZY.jpg = True`, fallback `"Tin tức" = False`.
+- **Top banner & combo slider:** Tải banner `1920×792` (`pnp-banner-maxell-chinh-hang.jpg`, HTTP `200`) vào `storefront_content_blocks` (`region='home_hero', kind='banner', href='/thuong-hieu/maxell'`), ẩn combo demo `CB-MAXELL-DEMO1` (`status='draft'`), sửa `HeroComboSlider` theo `.hero-poster-banner` (`omni-storefront` `6c11290`).
+- **Catalog pagination & brands:** Seed `product_brands` (`Maxell`, `Pin NP`) cho CRM admin `/products/brands`; sửa `live-catalog.ts` (`fetchAllCatalogRows` loop `hasNext`, `omni-storefront` `680f939`, `build-and-push` `#19281478245` đang chạy) để hiển thị đủ **138/138 sản phẩm** (gồm `usb`, `the-nho`, `dia-cd-dvd-maxell`, `pin-tro-thinh-pr`, ...).
+- **Deploys `.251`:** `omni-core-staging` `c8ed0e86` (`04:46:33Z`), `omni-web-staging` `076c88ec` (`05:22:18Z`), `omni-storefront-staging` `2681cc97` (`05:08:50Z`, đang build `680f939`).
