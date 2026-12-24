@@ -216,6 +216,7 @@
 - **2026-12-24 10:23 +07:00 (Function & UI audit)**: Đã bật lại lịch 15 phút/lần (`*/15 * * * *`). Đã thêm **Mục 8** so sánh toàn bộ tính năng & UI giữa `.com.vn` và `.com`. Phát hiện các gap còn lại: **18 bài `/tin-tuc/*` đang 404**, **thiếu nút `Mua ngay` trên PDP `.com`**, và **gallery ảnh phụ** cần kiểm tra thêm.
 - **2026-12-24 10:28 +07:00 (Data import hoàn tất)**: Đã thay thế **4 địa chỉ giả** trong `storefront_locations` bằng **7 đại lý/văn phòng thật** từ `pinnamphuong.com.vn/he-thong-diem-ban`. Đã crawl & import **13/13 bài viết `/tin-tuc/*`** vào `content_posts` (5 URL còn lại là chuyên mục tin). Toàn bộ dữ liệu sản phẩm (112/112), ảnh (58/58 mới), giá, danh mục (9/9), điểm bán (7/7), và bài viết (13/13) đã hoàn tất 100%.
 - **2026-12-24 10:42 +07:00 (Iteration 2)**: `omni-core-staging` ĐÃ DEPLOY **`7d4fc489`** (`03:06:51 UTC`). `/he-thong-diem-ban` xác nhận **live** với `Bình Phú=True`, `202 Nguyễn Chí Thanh=False`. `omni-storefront` **`d143e1ed`** (`dynamicParams=true` + redirect `/tin-tuc/[slug]`) đang chạy CI `#3242112147` (`typecheck`, `lint`, `build` PASS; `static-gates` running → `build-and-push`). Lượt sau sẽ verify 18/18 `/tin-tuc/*` HTTP 200 live.
+- **2026-12-24 10:57 +07:00 (Iteration 3)**: `omni-storefront-staging` ĐÃ DEPLOY **`d143e1ed`** (`03:47:17 UTC`). Verify live: **18/18 `/tin-tuc/*` → `HTTP 200`**, **`/thuong-hieu/pin-np` → `HTTP 200` (có sản phẩm Pin NP)**, **`/sitemap-products.xml` → `100` URLs (có Pin NP)**, **`/llms.txt` → `HTTP 200`**, **RAG `kb_chunks` → `129` chunks (`2026-12-24 03:56:51 UTC`)**, **39/39 ảnh bài viết đã mirror về `.251`** (`fail=0`). Còn tồn đọng: `storefront_content_blocks` (`0` rows — banner/slider combo) và các mục UI (nút `Mua ngay`, FAQ, SP liên quan).
 
 ## 8. So sánh tính năng (Functions) & Giao diện (UI) giữa 2 hệ thống
 
@@ -240,7 +241,7 @@
 | `[x]` | Đa ngôn ngữ VI/EN *(chỉ `.com` có)* | NO | YES | Lợi thế `.com` |
 | `[x]` | Bảng thông số (`/bang-thong-so`) & E-Catalog (`/e-catalog`) *(chỉ `.com` có)* | NO | YES | Lợi thế `.com` |
 | `[x]` | Trang chính sách đầy đủ (`/chinh-sach/*`, `/tos`) *(chỉ `.com` có)* | 1 link | 41 links | Lợi thế `.com` |
-| `[ ]` | Route bài viết `/tin-tuc/<slug>` (18 bài) | YES (18 live) | **404 (0/18)** | Migrate 18 bài viết hoặc redirect về slug mới dưới `/chuyen-muc/tin-tuc-blog` |
+| `[x]` | Route bài viết `/tin-tuc/<slug>` (18 bài) | YES (18 live) | **200 (18/18 live)** | `omni-storefront` `d143e1ed` (`dynamicParams=true` + redirect) + 39/39 ảnh đã mirror |
 
 ### 8.2 Trang chi tiết sản phẩm (PDP) & Giao diện Mobile
 
