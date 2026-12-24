@@ -1,0 +1,214 @@
+# Pin Nam Phương Parity Checklist (`pinnamphuong.com.vn` ↔ `pinnamphuong.com`)
+
+> Cập nhật lần cuối: **2026-12-24 10:16 +07:00**  
+> Tenant ID: `01c1c6cb-faff-4dec-a2f5-4c30f9d8d6ee`  
+> Nguồn chuẩn: `https://pinnamphuong.com.vn/` (sitemap: 165 URL)  
+> Đích: `https://pinnamphuong.com/` (DB `omni_db`: **192** rows, **138** chưa xóa)
+
+## 1. Tổng quan tiến độ
+
+| Hạng mục | `.com.vn` | `.com` / DB | Đã khớp | Còn thiếu / lệch | Trạng thái |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sản phẩm (`products`) | 112 | 138 active (192 tổng) | 112 | 0 | `[x]` |
+| Giá sản phẩm khớp | 83 có giá | 0 lệch | 112 | 0 | `[x]` |
+| Hình ảnh sản phẩm | 112/112 | 0 SP thiếu ảnh | 112 | 0 | `[x]` |
+| Trạng thái publish/public | 112 | 0 ẩn/draft | 112 | 0 | `[x]` |
+| Danh mục (`/danh-muc/*`) | 9 | 15 (VI) | 7 | 2 cần rà soát | `[ ]` |
+| Trang chính & Trang chủ | 8 | 8 (đều HTTP 200) | 8 | 0 | `[x]` |
+| Bài viết (`/tin-tuc/*`) | 18 | Chưa đồng bộ hết | - | Rà soát trong lịch 15' | `[ ]` |
+| Thương hiệu (`/thuong-hieu/*`) & Thiết bị (`/thiet-bi/*`) | 18 | `/tag/*` (27 tags) | - | Map filter/redirect trong lịch 15' | `[ ]` |
+
+## 2. Trang chủ & các trang chính
+
+| Tick | Đường dẫn | `.com.vn` | `.com` | Ghi chú |
+| :---: | --- | :---: | :---: | --- |
+| `[x]` | `/` | 200 | 200 (337KB, 21 ảnh) | Trang chủ |
+| `[x]` | `/san-pham` | 200 | 200 | Listing sản phẩm |
+| `[x]` | `/combo` | 200 | 200 (366KB, 53 ảnh) | Trang combo tiết kiệm |
+| `[x]` | `/he-thong-diem-ban` | 200 | 200 (154KB) | Hệ thống điểm bán |
+| `[x]` | `/khach-hang-than-thiet` | 200 | 200 (146KB) | Kiểm tra tem QR, tích điểm |
+| `[x]` | `/gioi-thieu` | 200 | 200 (180KB) | Giới thiệu công ty |
+| `[x]` | `/lien-he` | 200 | 200 (191KB) | Liên hệ |
+| `[x]` | `/tin-tuc` | 200 | 200 (207KB, 16 ảnh) | Tin tức & kiến thức pin |
+
+## 3. Danh mục (`/danh-muc/*`)
+
+| Tick | `.com.vn` | `.com` (mapping gần nhất) | Trạng thái |
+| :---: | --- | --- | --- |
+| `[x]` | `/danh-muc/pin-than-aaaaa9vr14r20` | `/danh-muc/pin/pin-than-aa-r6`, `pin-than-aaa-r03`, `pin-trung-r14`, `pin-dai-r20`, `pin-vuong-9v` | Khớp |
+| `[x]` | `/danh-muc/Pin Kiềm Alkaline` | `/danh-muc/pin/pin-kiem` | Khớp |
+| `[ ]` | `/danh-muc/Digital XL Alkaline` | `/danh-muc/pin/pin-kiem` (kiểm tra cần tách riêng không) | Cần rà soát |
+| `[x]` | `/danh-muc/pin-dong-ho-sr` | `/danh-muc/pin/pin-dong-ho-sr` | Khớp |
+| `[x]` | `/danh-muc/Pin Cmos (CR)` | `/danh-muc/pin/pin-cmos-cr` | Khớp |
+| `[ ]` | `/danh-muc/pin-nut-lr` | `/danh-muc/pin/pin-lr` (kiểm tra gắn sản phẩm LR/AG) | Cần rà soát |
+| `[x]` | `/danh-muc/Pin Trợ Thính (PR)` | `/danh-muc/pin/pin-tro-thinh-pr` | Khớp |
+| `[x]` | `/danh-muc/tai-nghe` | `/danh-muc/tai-nghe-bluetooth` | Khớp |
+| `[x]` | `/danh-muc/dia-cd-dvd` | `/danh-muc/dia-cd-dvd-maxell` | Khớp |
+
+## 4. Bảng đối chiếu toàn bộ 112 sản phẩm (`pinnamphuong.com.vn` → `pinnamphuong.com`)
+
+| Tick | VN Slug | Tên sản phẩm | Danh mục VN | Giá VN | Trạng thái DB / `.com` | Giá DB (sale/gốc) | Ảnh (VN/DB) | Việc cần làm |
+| :---: | --- | --- | --- | ---: | --- | ---: | :---: | --- |
+| `[x]` | `dia-dvd-r-maxell-4-7gb-1b` | ĐĨA DVD-R TRẮNG MAXELL 4.7GB HỘP 1 CHIẾC | Đĩa CD/DVD | 0đ (liên hệ) | `dia-dvd-r-maxell-4-7gb-1b` (slug) | 0đ (liên hệ) | 1/2 | OK |
+| `[x]` | `dia-dvd-r-maxell-4-7gb-50b` | ĐĨA DVD-R TRẮNG MAXELL 4.7GB LỐC 50 CHIẾC | Đĩa CD/DVD | 0đ (liên hệ) | `dia-dvd-r-maxell-4-7gb-50b` (slug) | 0đ (liên hệ) | 1/1 | OK |
+| `[x]` | `pin-aa-maxell-lr6-4bkm2` | PIN KIỀM MAXELL AA LR6(GD) COMBO 6 VIÊN | Pin Kiềm (LR) | 70.000đ | `pin-kiem-maxell-aa-lr6gd-combo-6-vien` (name) | 70.000đ | 1/1 | OK |
+| `[x]` | `pin-aa-maxell-lr6-4bkm4` | PIN KIỀM MAXELL AA LR6(GD) COMBO 8 VIÊN (4 AA + 4 AAA) | Pin Kiềm (LR) | 80.000đ | `pin-aa-maxell-lr6-4bkm4` (slug) | 80.000đ | 1/1 | OK |
+| `[x]` | `pin-aa-maxell-lr6-8bkm4` | PIN KIỀM MAXELL AA LR6(GD) COMBO 12 VIÊN | Pin Kiềm (LR) | 120.000đ | `pin-kiem-maxell-aa-lr6gd-combo-12-vien` (name) | 120.000đ | 1/1 | OK |
+| `[x]` | `pin-aa-maxell-r6p-8bkm4` | PIN THAN MAXELL AA R6P COMBO 12 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 66.000đ | `pin-than-maxell-aa-r6-vi-giay-12-vien` (name) | 66.000đ | 1/6 | OK |
+| `[x]` | `pin-aaa-maxell-lr03-4bkm2` | PIN KIỀM MAXELL AAA LR03(GD) COMBO 6 VIÊN | Pin Kiềm (LR) | 70.000đ | `pin-aaa-maxell-lr03-4bkm2` (slug) | 70.000đ | 1/1 | OK |
+| `[x]` | `pin-aaa-maxell-lr03-8bkm4` | PIN KIỀM MAXELL AAA LR03(GD) COMBO 12 VIÊN | Pin Kiềm (LR) | 120.000đ | `pin-aaa-maxell-lr03-8bkm4` (slug) | 120.000đ | 1/1 | OK |
+| `[x]` | `pin-aaa-maxell-r03-4b2` | PIN THAN MAXELL AAA R03 COMBO 6 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 35.000đ | `pin-aaa-maxell-r03-4b2` (slug) | 35.000đ | 1/1 | OK |
+| `[x]` | `pin-aaa-maxell-r03-8b4` | PIN THAN MAXELL AAA R03 COMBO 12 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 66.000đ | `pin-aaa-maxell-r03-8b4` (slug) | 66.000đ | 1/1 | OK |
+| `[x]` | `pin-aaa-maxell-r6p-4b` | PIN THAN MAXELL AA R6P COMBO 4 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 28.000đ | `pin-than-maxell-aa-r6p-combo-4-vien-2` (name) | 28.000đ | 1/1 | OK |
+| `[x]` | `pin-aaa-maxell-r6p-4bkm2` | PIN THAN MAXELL AA R6P COMBO 6 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 35.000đ | `pin-than-maxell-aa-r6p-combo-6-vien` (name) | 35.000đ | 1/6 | OK |
+| `[x]` | `pin-aaa-maxell-r6p-4bkm4` | PIN THAN MAXELL AA R6P COMBO 8 VIÊN (4 AA + 4 AAA) | Pin Than (AA,AAA,9V,R14,R20) | 60.000đ | `pin-aaa-maxell-r6p-4bkm4` (slug) | 60.000đ | 1/6 | OK |
+| `[x]` | `pin-dong-ho-maxell-sr416sw-pro-1pc` | PIN MAXELL SR416SW 1 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-dong-ho-maxell-sr416sw-pro-1pc` (slug) | 0đ (liên hệ) | 2/1 | OK |
+| `[x]` | `pin-dong-ho-maxell-sr516sw-pro-1pc` | PIN MAXELL SR516SW 1 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-dong-ho-maxell-sr516sw-pro-1pc` (slug) | 0đ (liên hệ) | 2/1 | OK |
+| `[x]` | `pin-dong-ho-maxell-sr521sw-pro-1pc` | PIN MAXELL SR521SW 1 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-dong-ho-maxell-sr521sw-pro-1pc` (slug) | 0đ (liên hệ) | 2/1 | OK |
+| `[x]` | `pin-dong-ho-maxell-sr616sw-pro-1pc` | PIN MAXELL SR616SW 1 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-dong-ho-maxell-sr616sw-pro-1pc` (slug) | 0đ (liên hệ) | 2/1 | OK |
+| `[x]` | `pin-dong-ho-maxell-sr621sw-pro-1pc` | PIN MAXELL SR621SW 1 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-dong-ho-maxell-sr621sw-pro-1pc` (slug) | 0đ (liên hệ) | 2/1 | OK |
+| `[x]` | `pin-dong-ho-maxell-sr626sw-pro-1pc` | PIN MAXELL SR626SW 1 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-dong-ho-maxell-sr626sw-pro-1pc` (slug) | 0đ (liên hệ) | 2/1 | OK |
+| `[x]` | `pin-kiem-aa-np-lr6eg-combo-12-vien` | PIN KIỀM AA NP LR6(EG) COMBO 12 VIÊN | Pin Kiềm (LR) | 108.000đ | `pin-kiem-aa-np-lr6eg-combo-12-vien` (slug) | 108.000đ | 1/1 | OK |
+| `[x]` | `pin-kiem-aa-np-lr6eg-combo-2-vien` | PIN KIỀM AA NP LR6(EG) COMBO 2 VIÊN | Pin Kiềm (LR) | 26.000đ | `pin-kiem-aa-np-lr6eg-combo-2-vien` (slug) | 26.000đ | 1/1 | OK |
+| `[x]` | `pin-kiem-aa-np-lr6eg-combo-4-vien` | PIN KIỀM AA NP LR6(EG) COMBO 4 VIÊN | Pin Kiềm (LR) | 50.000đ | `pin-kiem-aa-np-lr6eg-combo-4-vien` (slug) | 50.000đ | 1/1 | OK |
+| `[x]` | `pin-kiem-aa-np-lr6eg-combo-6-vien` | PIN KIỀM AA NP LR6(EG) COMBO 6 VIÊN | Pin Kiềm (LR) | 60.000đ | `pin-kiem-aa-np-lr6eg-combo-6-vien` (slug) | 60.000đ | 1/1 | OK |
+| `[x]` | `pin-kiem-aa-np-lr6eg-combo-8-vien` | PIN KIỀM AA NP LR6(EG) COMBO 8 VIÊN (4 AA + 4 AAA) | Pin Kiềm (LR) | 72.000đ | `pin-kiem-aa-np-lr6eg-combo-8-vien` (slug) | 72.000đ | 1/1 | OK |
+| `[x]` | `pin-kiem-aaa-np-lr03eg-combo-12-vien` | PIN KIỀM AAA NP LR03(EG) COMBO 12 VIÊN | Pin Kiềm (LR) | 108.000đ | `pin-kiem-aaa-np-lr03eg-combo-12-vien` (slug) | 108.000đ | 1/1 | OK |
+| `[x]` | `pin-kiem-aaa-np-lr03eg-combo-2-vien` | PIN KIỀM AAA NP LR03(EG) COMBO 2 VIÊN | Pin Kiềm (LR) | 26.000đ | `pin-kiem-aaa-np-lr03eg-combo-2-vien` (slug) | 26.000đ | 1/1 | OK |
+| `[x]` | `pin-kiem-aaa-np-lr03eg-combo-4-vien` | PIN KIỀM AAA NP LR03(EG) COMBO 4 VIÊN | Pin Kiềm (LR) | 50.000đ | `pin-kiem-aaa-np-lr03eg-combo-4-vien` (slug) | 50.000đ | 1/1 | OK |
+| `[x]` | `pin-kiem-aaa-np-lr03eg-combo-6-vien` | PIN KIỀM AAA NP LR03(EG) COMBO 6 VIÊN | Pin Kiềm (LR) | 60.000đ | `pin-kiem-aaa-np-lr03eg-combo-6-vien` (slug) | 60.000đ | 1/1 | OK |
+| `[x]` | `pin-kiem-maxell-aa-lr6gd-combo-3-vien` | PIN KIỀM MAXELL AA LR6(GD) COMBO 3 VIÊN | Pin Kiềm (LR) | 35.000đ | `pin-kiem-maxell-aa-lr6gd-combo-3-vien` (slug) | 35.000đ | 1/1 | OK |
+| `[x]` | `pin-kiem-maxell-aaa-lr03gd-combo-3-vien` | PIN KIỀM MAXELL AAA LR03(GD) COMBO 3 VIÊN | Pin Kiềm (LR) | 35.000đ | `pin-kiem-maxell-aaa-lr03gd-combo-3-vien` (slug) | 35.000đ | 1/1 | OK |
+| `[x]` | `pin-kiem-maxell-digital-xl-aaa-lr03w-combo-4-vien` | PIN KIỀM XL MAXELL AAA LR03(W) COMBO 4 VIÊN | Pin Kiềm Cao Cấp (LR) | 79.000đ | `pin-kiem-xl-maxell-aaa-lr03-w-combo-4-vien` (name) | 79.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-6f22-pin9v` | PIN THAN MAXELL 9V 6F22 1 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 20.000đ | `pin-maxell-6f22-pin9v` (slug) | 20.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-alkaline-9v-pin-vuong` | PIN KIỀM MAXELL 9V 6LF22 1 VIÊN | Pin Kiềm (LR) | 60.000đ | `pin-maxell-alkaline-9v-pin-vuong` (slug) | 60.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-alkaline-aa-lr6w-vi-4-vien-made-in-japan` | PIN KIỀM XL MAXELL AA LR6(W) COMBO 4 VIÊN | Pin Kiềm Cao Cấp (LR) | 79.000đ | `pin-kiem-xl-maxell-aa-lr6-w-combo-4-vien` (name) | 79.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-alkaline-lr03-aaa` | PIN KIỀM MAXELL AAA LR03(GD) COMBO 2 VIÊN | Pin Kiềm (LR) | 30.000đ | `pin-kiem-maxell-aaa-lr03gd-combo-2-vien` (name) | 30.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-alkaline-lr03-aaa-4b` | PIN KIỀM MAXELL AAA LR03(GD) COMBO 4 VIÊN | Pin Kiềm (LR) | 60.000đ | `pin-kiem-maxell-aaa-lr03gd-combo-4-vien` (name) | 60.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-alkaline-lr14-pin-trung` | PIN KIỀM MAXELL TRUNG C LR14 COMBO 2 VIÊN | Pin Kiềm (LR) | 0đ (liên hệ) | `pin-maxell-alkaline-lr14-pin-trung` (slug) | 0đ (liên hệ) | 1/1 | OK |
+| `[x]` | `pin-maxell-alkaline-lr20-pin-dai` | PIN KIỀM MAXELL ĐẠI D LR20 COMBO 2 VIÊN | Pin Kiềm (LR) | 120.000đ | `pin-maxell-alkaline-lr20-pin-dai` (slug) | 120.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-alkaline-lr6-aa` | PIN KIỀM MAXELL AA LR6(GD) COMBO 2 VIÊN | Pin Kiềm (LR) | 30.000đ | `pin-kiem-maxell-aa-lr6gd-combo-2-vien` (name) | 30.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-alkaline-lr6-aa-4b` | PIN KIỀM MAXELL AA LR6(GD) COMBO 4 VIÊN | Pin Kiềm (LR) | 60.000đ | `pin-kiem-maxell-aa-lr6gd-combo-4-vien` (name) | 60.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-cr1216` | PIN MAXELL CR1216 COMBO 5 VIÊN | Pin Cmos (CR) | 140.000đ | `pin-nut-maxell-cr1216-combo-vi-5-vien-chinh-hang` (name) | 140.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-cr1216-1pc` | PIN MAXELL CR1216 1 VIÊN | Pin Cmos (CR) | 40.000đ | `pin-maxell-cr1216-1pc` (slug) | 40.000đ | 1/6 | OK |
+| `[x]` | `pin-maxell-cr1220` | PIN MAXELL CR1220 COMBO 5 VIÊN | Pin Cmos (CR) | 140.000đ | `pin-nut-maxell-cr1220-combo-vi-5-vien-chinh-hang` (name) | 140.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-cr1220-1pc` | PIN MAXELL CR1220 1 VIÊN | Pin Cmos (CR) | 40.000đ | `pin-maxell-cr1220-1pc` (slug) | 40.000đ | 1/6 | OK |
+| `[x]` | `pin-maxell-cr1616` | PIN MAXELL CR1616 COMBO 5 VIÊN | Pin Cmos (CR) | 140.000đ | `pin-nut-maxell-cr1616-combo-vi-5-vien-chinh-hang` (name) | 140.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-cr1616-1pc` | PIN MAXELL CR1616 1 VIÊN | Pin Cmos (CR) | 40.000đ | `pin-maxell-cr1616-1pc` (slug) | 40.000đ | 1/6 | OK |
+| `[x]` | `pin-maxell-cr1620` | PIN MAXELL CR1620 COMBO 5 VIÊN | Pin Cmos (CR) | 160.000đ | `pin-nut-maxell-cr1620-combo-vi-5-vien-chinh-hang` (name) | 160.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-cr1620-1pc` | PIN MAXELL CR1620 1 VIÊN | Pin Cmos (CR) | 50.000đ | `pin-maxell-cr1620-1pc` (slug) | 50.000đ | 1/6 | OK |
+| `[x]` | `pin-maxell-cr1632` | PIN MAXELL CR1632 COMBO 5 VIÊN | Pin Cmos (CR) | 150.000đ | `pin-nut-maxell-cr1632-combo-vi-5-vien-chinh-hang` (name) | 150.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-cr1632-1pc` | PIN MAXELL CR1632 1 VIÊN | Pin Cmos (CR) | 50.000đ | `pin-maxell-cr1632-1pc` (slug) | 50.000đ | 1/6 | OK |
+| `[x]` | `pin-maxell-cr2016` | PIN MAXELL CR2016 COMBO 5 VIÊN | Pin Cmos (CR) | 99.000đ | `pin-nut-maxell-cr2016-combo-vi-5-vien-chinh-hang` (name) | 99.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-cr2016-1pc` | PIN MAXELL CR2016 1 VIÊN | Pin Cmos (CR) | 30.000đ | `pin-maxell-cr2016-1pc` (slug) | 30.000đ | 1/6 | OK |
+| `[x]` | `pin-maxell-cr2025` | PIN MAXELL CR2025 COMBO 5 VIÊN | Pin Cmos (CR) | 99.000đ | `pin-nut-maxell-cr2025-combo-vi-5-vien-chinh-hang` (name) | 99.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-cr2025-1pc` | PIN MAXELL CR2025 1 VIÊN | Pin Cmos (CR) | 30.000đ | `pin-maxell-cr2025-1pc` (slug) | 30.000đ | 1/6 | OK |
+| `[x]` | `pin-maxell-cr2032-h` | PIN MAXELL CR2032H COMBO 5 VIÊN | Pin Cmos (CR) | 99.000đ | `pin-nut-maxell-cr2032h-combo-vi-5-vien-chinh-hang` (name) | 99.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-cr2032h-1pc` | PIN MAXELL CR2032H 1 VIÊN | Pin Cmos (CR) | 30.000đ | `pin-maxell-cr2032h-1pc` (slug) | 30.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-cr2032h-vi-2-vien-chinh-hang` | PIN MAXELL CR2032H COMBO 2 VIÊN | Pin Cmos (CR) | 50.000đ | `pin-nut-maxell-cr2032h-combo-vi-2-vien-chinh-hang` (name) | 50.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-cr2032s-1-vien` | PIN MAXELL CR2032S 1 VIÊN | Pin Cmos (CR) | 40.000đ | `pin-maxell-cr2032s-1-vien` (slug) | 40.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-cr2032s-combo-2-vien` | PIN MAXELL CR2032S COMBO 2 VIÊN | Pin Cmos (CR) | 79.000đ | `pin-nut-maxell-cr2032s-combo-2-vien-chinh-hang` (name) | 79.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-cr2032s-combo-4-vien` | PIN MAXELL CR2032S COMBO 4 VIÊN | Pin Cmos (CR) | 130.000đ | `pin-nut-maxell-cr2032s-combo-4-vien-chinh-hang` (name) | 130.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-exvolta-xl-lr03w-aaa` | PIN KIỀM XL MAXELL AAA LR03(W) COMBO 2 VIÊN | Pin Kiềm Cao Cấp (LR) | 42.000đ | `pin-kiem-xl-maxell-aaa-lr03-w-combo-2-vien` (name) | 42.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-exvolta-xl-lr6w-aa` | PIN KIỀM XL MAXELL AA LR6(W) COMBO 2 VIÊN | Pin Kiềm Cao Cấp (LR) | 42.000đ | `pin-kiem-xl-maxell-aa-lr6-w-combo-2-vien` (name) | 42.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-lr1130-combo-10-vien` | PIN MAXELL LR1130 COMBO 10 VIÊN | Pin Nút (LR) | 99.000đ | `pin-maxell-lr1130-combo-10-vien` (slug) | 99.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-lr41-combo-10-vien` | PIN MAXELL LR41 COMBO 10 VIÊN | Pin Nút (LR) | 99.000đ | `pin-maxell-lr41-combo-10-vien` (slug) | 99.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-lr44-combo-10-vien` | PIN MAXELL LR44 COMBO 10 VIÊN | Pin Nút (LR) | 99.000đ | `pin-maxell-lr44-combo-10-vien` (slug) | 99.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-pr41312` | PIN MAXELL PR41 COMBO 6 VIÊN | Pin Trợ Thính (PR) | 99.000đ | `pin-maxell-pr41312` (slug) | 99.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-pr44675` | PIN MAXELL PR44 COMBO 6 VIÊN | Pin Trợ Thính (PR) | 99.000đ | `pin-maxell-pr44675` (slug) | 99.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-pr4813` | PIN MAXELL PR48 COMBO 6 VIÊN | Pin Trợ Thính (PR) | 99.000đ | `pin-maxell-pr4813` (slug) | 99.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-pr53610` | PIN MAXELL PR536 COMBO 6 VIÊN | Pin Trợ Thính (PR) | 99.000đ | `pin-maxell-pr53610` (slug) | 99.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-r03-pin-aaa` | PIN THAN MAXELL AAA R03(AB) COMBO 40 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 180.000đ | `pin-maxell-r03-pin-aaa` (slug) | 180.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-r03ab-4b-pin-aaa` | PIN THAN MAXELL AAA R03(AB) COMBO 4 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 28.000đ | `pin-than-maxell-aaa-r03ab-combo-4-vien` (name) | 28.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-r14p-pin-trung` | PIN THAN MAXELL TRUNG C R14P COMBO 2 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 0đ (liên hệ) | `pin-maxell-r14p-pin-trung` (slug) | 0đ (liên hệ) | 1/1 | OK |
+| `[x]` | `pin-maxell-r20c-pin-dai` | PIN THAN MAXELL ĐẠI D R20C COMBO 2 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 24.000đ | `pin-maxell-r20c-pin-dai` (slug) | 24.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-r20p-pin-dai` | PIN THAN MAXELL ĐẠI D R20P COMBO 2 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 32.000đ | `pin-maxell-r20p-pin-dai` (slug) | 32.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-r6p-pin-aa` | PIN THAN MAXELL AA R6(AR) COMBO 40 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 180.000đ | `pin-maxell-r6p-pin-aa` (slug) | 180.000đ | 1/1 | OK |
+| `[x]` | `pin-maxell-sr416sw-pro` | PIN MAXELL SR416SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr416sw-pro` (slug) | 0đ (liên hệ) | 1/2 | OK |
+| `[x]` | `pin-maxell-sr512sw-pro` | PIN MAXELL SR512SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr512sw-pro` (slug) | 0đ (liên hệ) | 1/2 | OK |
+| `[x]` | `pin-maxell-sr516sw-pro` | PIN MAXELL SR516SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr516sw-pro` (slug) | 0đ (liên hệ) | 1/2 | OK |
+| `[x]` | `pin-maxell-sr521sw-pro` | PIN MAXELL SR521SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr521sw-pro` (slug) | 0đ (liên hệ) | 1/2 | OK |
+| `[x]` | `pin-maxell-sr616sw-pro` | PIN MAXELL SR616SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr616sw-pro` (slug) | 0đ (liên hệ) | 1/2 | OK |
+| `[x]` | `pin-maxell-sr621sw-pro` | PIN MAXELL SR621SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr621sw-pro` (slug) | 0đ (liên hệ) | 1/3 | OK |
+| `[x]` | `pin-maxell-sr626sw-pro` | PIN MAXELL SR626SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr626sw-pro` (slug) | 0đ (liên hệ) | 1/3 | OK |
+| `[x]` | `pin-maxell-sr712sw-pro` | PIN MAXELL SR712SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr712sw-pro` (slug) | 0đ (liên hệ) | 1/2 | OK |
+| `[x]` | `pin-maxell-sr716sw-pro` | PIN MAXELL SR716SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr716sw-pro` (slug) | 0đ (liên hệ) | 1/2 | OK |
+| `[x]` | `pin-maxell-sr721sw-1-vien` | PIN MAXELL SR721SW 1 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr721sw-1-vien` (slug) | 0đ (liên hệ) | 2/2 | OK |
+| `[x]` | `pin-maxell-sr721sw-pro` | PIN MAXELL SR721SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr721sw-pro` (slug) | 0đ (liên hệ) | 1/2 | OK |
+| `[x]` | `pin-maxell-sr726sw-pro` | PIN MAXELL SR726SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr726sw-pro` (slug) | 0đ (liên hệ) | 1/2 | OK |
+| `[x]` | `pin-maxell-sr916sw-pro` | PIN MAXELL SR916SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr916sw-pro` (slug) | 0đ (liên hệ) | 1/2 | OK |
+| `[x]` | `pin-maxell-sr920sw-1-vien` | PIN MAXELL SR920SW 1 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr920sw-1-vien` (slug) | 0đ (liên hệ) | 2/2 | OK |
+| `[x]` | `pin-maxell-sr920sw-pro` | PIN MAXELL SR920SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr920sw-pro` (slug) | 0đ (liên hệ) | 1/2 | OK |
+| `[x]` | `pin-maxell-sr927sw-1-vien` | PIN MAXELL SR927SW 1 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr927sw-1-vien` (slug) | 0đ (liên hệ) | 2/2 | OK |
+| `[x]` | `pin-maxell-sr927sw-combo-5-vien` | PIN MAXELL SR927SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr927sw-combo-5-vien` (slug) | 0đ (liên hệ) | 1/1 | OK |
+| `[x]` | `pin-maxell-sr936sw-combo-5-vien` | PIN MAXELL SR936SW COMBO 5 VIÊN | Pin Đồng Hồ (SR) | 0đ (liên hệ) | `pin-maxell-sr936sw-combo-5-vien` (slug) | 0đ (liên hệ) | 1/1 | OK |
+| `[x]` | `pin-than-np-9v-6f22eg-hop-10-vien` | PIN THAN NP 6F22(EG) COMBO - HỘP 10 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 150.000đ | `pin-than-np-9v-6f22eg-hop-10-vien` (slug) | 150.000đ | 3/3 | OK |
+| `[x]` | `pin-than-np-aa-r6eg-combo-12-vien` | PIN THAN NP AA R6(EG) COMBO 12 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 60.000đ | `pin-than-np-aa-r6eg-combo-12-vien` (slug) | 60.000đ | 1/1 | OK |
+| `[x]` | `pin-than-np-aa-r6eg-combo-4-vien` | PIN THAN NP AA R6(EG) COMBO 4 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 25.000đ | `pin-than-np-aa-r6eg-combo-4-vien` (slug) | 25.000đ | 1/1 | OK |
+| `[x]` | `pin-than-np-aa-r6eg-combo-6-vien` | PIN THAN NP AA R6(EG) COMBO 6 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 30.000đ | `pin-than-np-aa-r6eg-combo-6-vien` (slug) | 30.000đ | 1/1 | OK |
+| `[x]` | `pin-than-np-aa-r6eg-combo-8-vien` | PIN THAN NP AA R6(EG) COMBO 8 VIÊN (4 AA + 4 AAA) | Pin Than (AA,AAA,9V,R14,R20) | 40.000đ | `pin-than-np-aa-r6eg-combo-8-vien` (slug) | 40.000đ | 1/1 | OK |
+| `[x]` | `pin-than-np-aa-r6eg-hop-40-vien` | PIN THAN NP AA R6(EG)-HỘP 40 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 150.000đ | `pin-than-np-aa-r6eg-hop-40-vien` (slug) | 150.000đ | 3/3 | OK |
+| `[x]` | `pin-than-np-aa-r6np-combo-12-vien` | PIN THAN NP AA R6(NP) COMBO 12 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 40.000đ | `pin-than-np-aa-r6np-combo-12-vien` (slug) | 40.000đ | 1/1 | OK |
+| `[x]` | `pin-than-np-aa-r6np-combo-6-vien` | PIN THAN NP AA R6(NP) COMBO 6 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 25.000đ | `pin-than-np-aa-r6np-combo-6-vien` (slug) | 25.000đ | 1/1 | OK |
+| `[x]` | `pin-than-np-aa-r6np-combo-8-vien` | PIN THAN NP AA R6(NP) COMBO 8 VIÊN (4 AA + 4 AAA) | Pin Than (AA,AAA,9V,R14,R20) | 28.000đ | `pin-than-np-aa-r6np-combo-8-vien` (slug) | 28.000đ | 1/1 | OK |
+| `[x]` | `pin-than-np-aa-r6np-hop-40-vien` | PIN THAN NP AA R6(NP)-HỘP 40 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 100.000đ | `pin-than-np-aa-r6np-hop-40-vien` (slug) | 100.000đ | 3/3 | OK |
+| `[x]` | `pin-than-np-aaa-r03eg-combo-12-vien` | PIN THAN NP AAA R03(EG) COMBO 12 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 60.000đ | `pin-than-np-aaa-r03eg-combo-12-vien` (slug) | 60.000đ | 1/1 | OK |
+| `[x]` | `pin-than-np-aaa-r03eg-combo-4-vien` | PIN THAN NP AAA R03(EG) COMBO 4 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 25.000đ | `pin-than-np-aaa-r03eg-combo-4-vien` (slug) | 25.000đ | 1/1 | OK |
+| `[x]` | `pin-than-np-aaa-r03eg-combo-6-vien` | PIN THAN NP AAA R03(EG) COMBO 6 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 30.000đ | `pin-than-np-aaa-r03eg-combo-6-vien` (slug) | 30.000đ | 1/1 | OK |
+| `[x]` | `pin-than-np-aaa-r03eg-hop-40-vien` | PIN THAN NP AAA R03(EG)-HỘP 40 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 150.000đ | `pin-than-np-aaa-r03eg-hop-40-vien` (slug) | 150.000đ | 3/3 | OK |
+| `[x]` | `pin-than-np-aaa-r03np-combo-12-vien` | PIN THAN NP AAA R03(NP) COMBO 12 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 40.000đ | `pin-than-np-aaa-r03np-combo-12-vien` (slug) | 40.000đ | 1/1 | OK |
+| `[x]` | `pin-than-np-aaa-r03np-combo-6-vien` | PIN THAN NP AAA R03(NP) COMBO 6 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 25.000đ | `pin-than-np-aaa-r03np-combo-6-vien` (slug) | 25.000đ | 1/1 | OK |
+| `[x]` | `pin-than-np-aaa-r03np-hop-40-vien` | PIN THAN NP AAA R03(NP)-HỘP 40 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 100.000đ | `pin-than-np-aaa-r03np-hop-40-vien` (slug) | 100.000đ | 2/2 | OK |
+| `[x]` | `pin-than-np-dai-d-r20eg-hop-20-vien` | PIN THAN NP R20(EG) - HỘP 20 VIÊN | Pin Than (AA,AAA,9V,R14,R20) | 300.000đ | `pin-than-np-dai-d-r20eg-hop-20-vien` (slug) | 300.000đ | 1/1 | OK |
+| `[x]` | `tai-nghe-bluetooth-maxell-mxh-btw20` | TAI NGHE BLUETOOTH TRUE WIRELESS MAXELL MXH-BTW20 | Tai nghe | 0đ (liên hệ) | `tai-nghe-bluetooth-maxell-mxh-btw20` (slug) | 0đ (liên hệ) | 1/4 | OK |
+
+## 5. Tin tức / Bài viết (`/tin-tuc/*`)
+
+| Tick | Đường dẫn `.com.vn` | Trạng thái `.com` |
+| :---: | --- | --- |
+| `[ ]` | `/tin-tuc/huong-dan-thay-pin` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/chon-pin-theo-thiet-bi` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/so-sanh-ma-pin` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/meo-dung-pin` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/tin-pin-nam-phuong` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/bao-cong-an-canh-bao-pin-gia-maxell` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/khoa-cua-tu-dung-pin-gi` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/rui-ro-pin-gia-pin-kem-chat-luong` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/pin-kiem-maxell-vi-giay-4-8-12-vien` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/pin-maxell-cr2032s-khac-gi-cr2032` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/pin-kiem-maxell-digital-xl-khac-gi-pin-khac` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/gioi-thieu-thuong-hieu-pin-maxell-nhat-ban` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/cach-chon-pin-smartkey-o-to-xe-may-dung-ma` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/so-sanh-pin-cr2032-cr2025-cr2016-co-lap-thay-the-duoc-khong` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/huong-dan-chon-pin-alkaline-cho-khoa-cua-van-tay` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/cach-kiem-tra-tem-chinh-hang-maxell-va-tich-diem-quay-so` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/phan-biet-cac-co-pin-tro-thinh-pr44-pr48-pr41-pr70` | Cần kiểm tra/đồng bộ |
+| `[ ]` | `/tin-tuc/meo-bao-quan-pin-du-phong-trong-gia-dinh-khong-bi-chai` | Cần kiểm tra/đồng bộ |
+
+## 6. Thương hiệu (`/thuong-hieu/*`) & Thiết bị (`/thiet-bi/*`)
+
+| Tick | Đường dẫn `.com.vn` | Trạng thái `.com` |
+| :---: | --- | --- |
+| `[ ]` | `/thuong-hieu/maxell` | Cần map filter/tag/redirect |
+| `[ ]` | `/thuong-hieu/pin-np` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/smartkey-o-to-xe-may` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/dong-ho-deo-tay` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/mainboard-pc-cmos` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/dieu-khien-tv-may-lanh` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/may-tro-thinh` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/can-dien-tu` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/nhiet-ke-hong-ngoai` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/may-do-duong-huyet` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/may-do-huyet-ap` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/micro-khong-day` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/chuot-ban-phim` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/do-choi-tre-em` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/khoa-cua-van-tay` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/remote-cua-cuon` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/den-pin-cam-bien` | Cần map filter/tag/redirect |
+| `[ ]` | `/thiet-bi/may-anh-den-flash` | Cần map filter/tag/redirect |
+
+## 7. Nhật ký rà soát định kỳ (15 phút/lần)
+
+- **2026-12-24 10:13 +07:00**: Tạo bảng đối chiếu ban đầu. Tìm thấy **42 SP chưa có**, **11 SP bị xóa mềm**, **6 SP lệch giá**, **4 SP thiếu ảnh**.
+- **2026-12-24 10:16 +07:00**: Hoàn tất **Batch 1 + Batch 2 + Publish 23 SP ẩn**. Kết quả: **112/112 sản phẩm đã khớp**, `missing=0`, `price_mismatch=0`, `missing_img=0`, `hidden=0`, `58/58 ảnh` đã tải về `.251` (`fail=0`). Spot-check live `HTTP 200` OK. Lịch 15 phút/lần tiếp tục rà soát `/tin-tuc/*`, `/thuong-hieu/*`, `/thiet-bi/*` và 2 danh mục còn lại.
