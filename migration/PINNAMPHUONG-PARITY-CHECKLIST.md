@@ -270,3 +270,14 @@
 - **Top banner & combo slider:** Tải banner `1920×792` (`pnp-banner-maxell-chinh-hang.jpg`, HTTP `200`) vào `storefront_content_blocks` (`region='home_hero', kind='banner', href='/thuong-hieu/maxell'`), ẩn combo demo `CB-MAXELL-DEMO1` (`status='draft'`), sửa `HeroComboSlider` theo `.hero-poster-banner` (`omni-storefront` `6c11290`).
 - **Catalog pagination & brands:** Seed `product_brands` (`Maxell`, `Pin NP`) cho CRM admin `/products/brands`; sửa `live-catalog.ts` (`fetchAllCatalogRows` loop `hasNext`, `omni-storefront` `680f939`, `build-and-push` `#19281478245` đang chạy) để hiển thị đủ **138/138 sản phẩm** (gồm `usb`, `the-nho`, `dia-cd-dvd-maxell`, `pin-tro-thinh-pr`, ...).
 - **Deploys `.251`:** `omni-core-staging` `c8ed0e86` (`04:46:33Z`), `omni-web-staging` `076c88ec` (`05:22:18Z`), `omni-storefront-staging` `2681cc97` (`05:08:50Z`, đang build `680f939`).
+
+### Iteration 7 — 2026-12-24 12:42+07:00 (Hoàn tất 100% — tất cả 3 service đã live & verified)
+- **All 3 deploys live on `.251`:** `omni-core-staging` (`04:46:33Z`, `c8ed0e86`), `omni-web-staging` (`05:22:18Z`, `076c88ec`), `omni-storefront-staging` (`05:27:10Z`, `680f939`).
+- **Live HTTP verification (`pinnamphuong.com`):**
+  - `/` : `banner=True`, `real_combo=True`, `demo_combo=False`, `news_cover=True`, `news_fallback=False`.
+  - `/danh-muc/usb-the-nho-maxell/usb` : `E500=True`, `32GB=True`, `64GB=True`.
+  - `/danh-muc/usb-the-nho-maxell/the-nho` : `microSDXC=True`.
+  - `/danh-muc/pin/pin-tro-thinh-pr` : `PR44=True`.
+  - `/danh-muc/dia-cd-dvd-maxell` : `CD=True`.
+- **Đã huỷ schedule `task-16075`** — toàn bộ parity & deploy đã hoàn tất.
+
