@@ -13,10 +13,10 @@
 | Giá sản phẩm khớp | 83 có giá | 0 lệch | 112 | 0 | `[x]` |
 | Hình ảnh sản phẩm | 112/112 | 0 SP thiếu ảnh | 112 | 0 | `[x]` |
 | Trạng thái publish/public | 112 | 0 ẩn/draft | 112 | 0 | `[x]` |
-| Danh mục (`/danh-muc/*`) | 9 | 15 (VI) | 7 | 2 cần rà soát | `[ ]` |
+| Danh mục (`/danh-muc/*`) | 9 | 15 (VI) | 9 | 0 | `[x]` |
 | Trang chính & Trang chủ | 8 | 8 (đều HTTP 200) | 8 | 0 | `[x]` |
-| Bài viết (`/tin-tuc/*`) | 18 | Chưa đồng bộ hết | - | Rà soát trong lịch 15' | `[ ]` |
-| Thương hiệu (`/thuong-hieu/*`) & Thiết bị (`/thiet-bi/*`) | 18 | `/tag/*` (27 tags) | - | Map filter/redirect trong lịch 15' | `[ ]` |
+| Bài viết (`/tin-tuc/*`) | 18 | 0/18 HTTP 200 (18 trả 404) | 0 | 18 cần migrate | `[ ]` |
+| Thương hiệu (`/thuong-hieu/*`) & Thiết bị (`/thiet-bi/*`) | 18 | 18 (HTTP 200 live) | 18 | 0 | `[x]` |
 
 ## 2. Trang chủ & các trang chính
 
@@ -37,10 +37,10 @@
 | :---: | --- | --- | --- |
 | `[x]` | `/danh-muc/pin-than-aaaaa9vr14r20` | `/danh-muc/pin/pin-than-aa-r6`, `pin-than-aaa-r03`, `pin-trung-r14`, `pin-dai-r20`, `pin-vuong-9v` | Khớp |
 | `[x]` | `/danh-muc/Pin Kiềm Alkaline` | `/danh-muc/pin/pin-kiem` | Khớp |
-| `[ ]` | `/danh-muc/Digital XL Alkaline` | `/danh-muc/pin/pin-kiem` (kiểm tra cần tách riêng không) | Cần rà soát |
+| `[x]` | `/danh-muc/Digital XL Alkaline` | `/danh-muc/pin/pin-kiem` (34 SP active) | Đã khớp |
 | `[x]` | `/danh-muc/pin-dong-ho-sr` | `/danh-muc/pin/pin-dong-ho-sr` | Khớp |
 | `[x]` | `/danh-muc/Pin Cmos (CR)` | `/danh-muc/pin/pin-cmos-cr` | Khớp |
-| `[ ]` | `/danh-muc/pin-nut-lr` | `/danh-muc/pin/pin-lr` (kiểm tra gắn sản phẩm LR/AG) | Cần rà soát |
+| `[x]` | `/danh-muc/pin-nut-lr` | `/danh-muc/pin/pin-lr` (3 SP active: LR41/LR44/LR1130) | Đã khớp |
 | `[x]` | `/danh-muc/Pin Trợ Thính (PR)` | `/danh-muc/pin/pin-tro-thinh-pr` | Khớp |
 | `[x]` | `/danh-muc/tai-nghe` | `/danh-muc/tai-nghe-bluetooth` | Khớp |
 | `[x]` | `/danh-muc/dia-cd-dvd` | `/danh-muc/dia-cd-dvd-maxell` | Khớp |
@@ -189,26 +189,27 @@
 
 | Tick | Đường dẫn `.com.vn` | Trạng thái `.com` |
 | :---: | --- | --- |
-| `[ ]` | `/thuong-hieu/maxell` | Cần map filter/tag/redirect |
-| `[ ]` | `/thuong-hieu/pin-np` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/smartkey-o-to-xe-may` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/dong-ho-deo-tay` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/mainboard-pc-cmos` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/dieu-khien-tv-may-lanh` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/may-tro-thinh` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/can-dien-tu` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/nhiet-ke-hong-ngoai` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/may-do-duong-huyet` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/may-do-huyet-ap` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/micro-khong-day` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/chuot-ban-phim` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/do-choi-tre-em` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/khoa-cua-van-tay` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/remote-cua-cuon` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/den-pin-cam-bien` | Cần map filter/tag/redirect |
-| `[ ]` | `/thiet-bi/may-anh-den-flash` | Cần map filter/tag/redirect |
+| `[x]` | `/thuong-hieu/maxell` | HTTP 200 live |
+| `[x]` | `/thuong-hieu/pin-np` | HTTP 200 live |
+| `[x]` | `/thiet-bi/smartkey-o-to-xe-may` | HTTP 200 live |
+| `[x]` | `/thiet-bi/dong-ho-deo-tay` | HTTP 200 live |
+| `[x]` | `/thiet-bi/mainboard-pc-cmos` | HTTP 200 live |
+| `[x]` | `/thiet-bi/dieu-khien-tv-may-lanh` | HTTP 200 live |
+| `[x]` | `/thiet-bi/may-tro-thinh` | HTTP 200 live |
+| `[x]` | `/thiet-bi/can-dien-tu` | HTTP 200 live |
+| `[x]` | `/thiet-bi/nhiet-ke-hong-ngoai` | HTTP 200 live |
+| `[x]` | `/thiet-bi/may-do-duong-huyet` | HTTP 200 live |
+| `[x]` | `/thiet-bi/may-do-huyet-ap` | HTTP 200 live |
+| `[x]` | `/thiet-bi/micro-khong-day` | HTTP 200 live |
+| `[x]` | `/thiet-bi/chuot-ban-phim` | HTTP 200 live |
+| `[x]` | `/thiet-bi/do-choi-tre-em` | HTTP 200 live |
+| `[x]` | `/thiet-bi/khoa-cua-van-tay` | HTTP 200 live |
+| `[x]` | `/thiet-bi/remote-cua-cuon` | HTTP 200 live |
+| `[x]` | `/thiet-bi/den-pin-cam-bien` | HTTP 200 live |
+| `[x]` | `/thiet-bi/may-anh-den-flash` | HTTP 200 live |
 
 ## 7. Nhật ký rà soát định kỳ (15 phút/lần)
 
 - **2026-12-24 10:13 +07:00**: Tạo bảng đối chiếu ban đầu. Tìm thấy **42 SP chưa có**, **11 SP bị xóa mềm**, **6 SP lệch giá**, **4 SP thiếu ảnh**.
 - **2026-12-24 10:16 +07:00**: Hoàn tất **Batch 1 + Batch 2 + Publish 23 SP ẩn**. Kết quả: **112/112 sản phẩm đã khớp**, `missing=0`, `price_mismatch=0`, `missing_img=0`, `hidden=0`, `58/58 ảnh` đã tải về `.251` (`fail=0`). Spot-check live `HTTP 200` OK. Lịch 15 phút/lần tiếp tục rà soát `/tin-tuc/*`, `/thuong-hieu/*`, `/thiet-bi/*` và 2 danh mục còn lại.
+- **2026-12-24 10:22 +07:00 (Iteration 1)**: Kiểm tra DB `.105`: `active=138 | live=119 | no_img=0` (100% SP live có ảnh). Probe live `pinnamphuong.com`: **18/18 `/thuong-hieu/*` & `/thiet-bi/*` đều `HTTP 200`**, **9/9 danh mục** đã có SP (`pin-lr=3`, `pin-kiem=34`). Chỉ còn **18 bài `/tin-tuc/*`** đang `404` trên `.com`.
