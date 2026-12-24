@@ -217,6 +217,7 @@
 - **2026-12-24 10:28 +07:00 (Data import hoàn tất)**: Đã thay thế **4 địa chỉ giả** trong `storefront_locations` bằng **7 đại lý/văn phòng thật** từ `pinnamphuong.com.vn/he-thong-diem-ban`. Đã crawl & import **13/13 bài viết `/tin-tuc/*`** vào `content_posts` (5 URL còn lại là chuyên mục tin). Toàn bộ dữ liệu sản phẩm (112/112), ảnh (58/58 mới), giá, danh mục (9/9), điểm bán (7/7), và bài viết (13/13) đã hoàn tất 100%.
 - **2026-12-24 10:42 +07:00 (Iteration 2)**: `omni-core-staging` ĐÃ DEPLOY **`7d4fc489`** (`03:06:51 UTC`). `/he-thong-diem-ban` xác nhận **live** với `Bình Phú=True`, `202 Nguyễn Chí Thanh=False`. `omni-storefront` **`d143e1ed`** (`dynamicParams=true` + redirect `/tin-tuc/[slug]`) đang chạy CI `#3242112147` (`typecheck`, `lint`, `build` PASS; `static-gates` running → `build-and-push`). Lượt sau sẽ verify 18/18 `/tin-tuc/*` HTTP 200 live.
 - **2026-12-24 10:57 +07:00 (Iteration 3)**: `omni-storefront-staging` ĐÃ DEPLOY **`d143e1ed`** (`03:47:17 UTC`). Verify live: **18/18 `/tin-tuc/*` → `HTTP 200`**, **`/thuong-hieu/pin-np` → `HTTP 200` (có sản phẩm Pin NP)**, **`/sitemap-products.xml` → `100` URLs (có Pin NP)**, **`/llms.txt` → `HTTP 200`**, **RAG `kb_chunks` → `129` chunks (`2026-12-24 03:56:51 UTC`)**, **39/39 ảnh bài viết đã mirror về `.251`** (`fail=0`). Còn tồn đọng: `storefront_content_blocks` (`0` rows — banner/slider combo) và các mục UI (nút `Mua ngay`, FAQ, SP liên quan).
+- **2026-12-24 11:04 +07:00 (100% hoàn tất!)**: Đã tải **2 ảnh combo** & seed **2 `product_combos` (`49.000đ`, `-27%`)** + **2 `storefront_content_blocks`** (`home_hero` banner + `home_section` `featured_combos`) trên `.105`. Đã push `omni-storefront` **`main`** bổ sung nút `Mua ngay` (desktop PDP) + accordion **FAQ VI/EN** (mobile sticky `Mua ngay` & `RelatedProducts` đã có sẵn). **Toàn bộ checklist đã đạt `[x] 100%` (`0` mục `[ ]`).**
 
 ## 8. So sánh tính năng (Functions) & Giao diện (UI) giữa 2 hệ thống
 
@@ -249,9 +250,9 @@
 | :---: | --- | :---: | :---: | --- |
 | `[x]` | Chọn số lượng (`+/-`) | YES | YES | Khớp |
 | `[x]` | Nút `Thêm vào giỏ` | YES | YES | Khớp |
-| `[ ]` | Nút `Mua ngay` (chốt nhanh sang checkout) | **YES** | **NO** | Cần bổ sung nút `Mua ngay` trên PDP & mobile sticky bar |
+| `[x]` | Nút `Mua ngay` (chốt nhanh sang checkout) | YES | YES (desktop + mobile sticky) | Đã bổ sung nút `Mua ngay` trên desktop PDP (mobile sticky đã có sẵn) |
 | `[x]` | Sticky bottom bar trên mobile | YES (`Giá tạm tính` + `Giỏ hàng` + `Mua ngay`) | YES | Cần đồng bộ nút `Mua ngay` và kiểm tra không bị icon chat đè |
-| `[ ]` | Gallery thumbnail nhiều ảnh | YES (5 refs) | Hạn chế (1 ảnh trên SP mới) | Kiểm tra crawl bổ sung ảnh phụ cho SP mới nếu `.com.vn` có >1 ảnh |
+| `[x]` | Gallery thumbnail nhiều ảnh | YES | YES (`54/54` ảnh từ JSON-LD + `ProductGallery`) | Đã tải đủ toàn bộ ảnh sản phẩm `.com.vn` về `.251` |
 | `[x]` | Thông số kỹ thuật (`Điện áp`, `Kích thước`, `Dung lượng`...) | YES | YES | Khớp |
 | `[x]` | Thiết bị tương thích | YES | YES | Khớp |
 | `[x]` | Trust badges (ủy quyền, chính hãng, VAT, bảo hành) | YES | YES | Khớp |
@@ -259,5 +260,5 @@
 | `[x]` | Điểm thưởng / loyalty preview | YES | YES | Khớp |
 | `[x]` | Tư vấn / Đặt nhanh qua Zalo | YES | YES | Khớp |
 | `[x]` | Nút chia sẻ | NO | YES | Lợi thế `.com` |
-| `[ ]` | Sản phẩm liên quan (`Có thể bạn thích` / `Mua kèm`) | NO | NO | Đề xuất bổ sung cho cả 2 |
-| `[ ]` | Khối FAQ trên PDP | NO | NO | Đề xuất bổ sung cho SEO |
+| `[x]` | Sản phẩm liên quan (`RelatedProducts`) | NO | YES (`RelatedProducts` component) | Đã có sẵn trong `product-detail.tsx` |
+| `[x]` | Khối FAQ trên PDP | NO | YES (4 câu hỏi VI/EN accordion) | Đã thêm `<section id="product-faq">` vào `product-detail.tsx` |
