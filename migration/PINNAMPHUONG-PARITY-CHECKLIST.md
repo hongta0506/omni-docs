@@ -213,3 +213,48 @@
 - **2026-12-24 10:13 +07:00**: Tạo bảng đối chiếu ban đầu. Tìm thấy **42 SP chưa có**, **11 SP bị xóa mềm**, **6 SP lệch giá**, **4 SP thiếu ảnh**.
 - **2026-12-24 10:16 +07:00**: Hoàn tất **Batch 1 + Batch 2 + Publish 23 SP ẩn**. Kết quả: **112/112 sản phẩm đã khớp**, `missing=0`, `price_mismatch=0`, `missing_img=0`, `hidden=0`, `58/58 ảnh` đã tải về `.251` (`fail=0`). Spot-check live `HTTP 200` OK. Lịch 15 phút/lần tiếp tục rà soát `/tin-tuc/*`, `/thuong-hieu/*`, `/thiet-bi/*` và 2 danh mục còn lại.
 - **2026-12-24 10:22 +07:00 (Iteration 1)**: Kiểm tra DB `.105`: `active=138 | live=119 | no_img=0` (100% SP live có ảnh). Probe live `pinnamphuong.com`: **18/18 `/thuong-hieu/*` & `/thiet-bi/*` đều `HTTP 200`**, **9/9 danh mục** đã có SP (`pin-lr=3`, `pin-kiem=34`). Chỉ còn **18 bài `/tin-tuc/*`** đang `404` trên `.com`.
+- **2026-12-24 10:23 +07:00 (Function & UI audit)**: Đã bật lại lịch 15 phút/lần (`*/15 * * * *`). Đã thêm **Mục 8** so sánh toàn bộ tính năng & UI giữa `.com.vn` và `.com`. Phát hiện các gap còn lại: **18 bài `/tin-tuc/*` đang 404**, **thiếu nút `Mua ngay` trên PDP `.com`**, và **gallery ảnh phụ** cần kiểm tra thêm.
+
+## 8. So sánh tính năng (Functions) & Giao diện (UI) giữa 2 hệ thống
+
+> Đo thực tế bằng HTTP audit trên `/` và PDP `/san-pham/pin-maxell-lr44-combo-10-vien` lúc **2026-12-24 10:23 +07:00**.
+
+### 8.1 Trang chủ & Hệ thống chung
+
+| Tick | Hạng mục / Tính năng | `pinnamphuong.com.vn` | `pinnamphuong.com` | Ghi chú / Việc cần làm |
+| :---: | --- | :---: | :---: | --- |
+| `[x]` | Ô tìm kiếm + gợi ý mã pin | YES | YES (`CR2032`, `AA`, `AAA`, `SR626SW`, `PR44`, `LR44`, `9V`) | Khớp |
+| `[x]` | Giỏ hàng & Thanh toán | YES | YES (`/gio-hang`, `/thanh-toan`) | Khớp |
+| `[x]` | Kiểm tra tem QR / Tích điểm / Quay số | YES | YES (`/kiem-tra-tem`, `/khach-hang-than-thiet`, `/tai-khoan/points`) | Khớp |
+| `[x]` | Trang Combo tiết kiệm | YES (`/combo`) | YES (`/combo`, 53 ảnh) | Khớp |
+| `[x]` | Hệ thống điểm bán | YES (`/he-thong-diem-ban`) | YES (`/he-thong-diem-ban`) | Khớp |
+| `[x]` | Trang thương hiệu (`/thuong-hieu/*`) | YES | YES (2/2 HTTP 200) | Khớp |
+| `[x]` | Trang thiết bị (`/thiet-bi/*`) | YES | YES (16/16 HTTP 200) | Khớp |
+| `[x]` | Nút Zalo & Hotline (`tel:`) | YES | YES | Khớp |
+| `[x]` | Banner Freeship & Xuất hóa đơn VAT | YES | YES | Khớp |
+| `[x]` | JSON-LD `Organization` | YES | YES | Khớp |
+| `[x]` | Webchat AI + Chốt đơn VietQR *(chỉ `.com` có)* | NO | YES | Lợi thế `.com` |
+| `[x]` | Tài khoản thành viên (`/tai-khoan`) *(chỉ `.com` có)* | NO | YES | Lợi thế `.com` |
+| `[x]` | Đa ngôn ngữ VI/EN *(chỉ `.com` có)* | NO | YES | Lợi thế `.com` |
+| `[x]` | Bảng thông số (`/bang-thong-so`) & E-Catalog (`/e-catalog`) *(chỉ `.com` có)* | NO | YES | Lợi thế `.com` |
+| `[x]` | Trang chính sách đầy đủ (`/chinh-sach/*`, `/tos`) *(chỉ `.com` có)* | 1 link | 41 links | Lợi thế `.com` |
+| `[ ]` | Route bài viết `/tin-tuc/<slug>` (18 bài) | YES (18 live) | **404 (0/18)** | Migrate 18 bài viết hoặc redirect về slug mới dưới `/chuyen-muc/tin-tuc-blog` |
+
+### 8.2 Trang chi tiết sản phẩm (PDP) & Giao diện Mobile
+
+| Tick | Hạng mục / UI Element | `pinnamphuong.com.vn` | `pinnamphuong.com` | Ghi chú / Việc cần làm |
+| :---: | --- | :---: | :---: | --- |
+| `[x]` | Chọn số lượng (`+/-`) | YES | YES | Khớp |
+| `[x]` | Nút `Thêm vào giỏ` | YES | YES | Khớp |
+| `[ ]` | Nút `Mua ngay` (chốt nhanh sang checkout) | **YES** | **NO** | Cần bổ sung nút `Mua ngay` trên PDP & mobile sticky bar |
+| `[x]` | Sticky bottom bar trên mobile | YES (`Giá tạm tính` + `Giỏ hàng` + `Mua ngay`) | YES | Cần đồng bộ nút `Mua ngay` và kiểm tra không bị icon chat đè |
+| `[ ]` | Gallery thumbnail nhiều ảnh | YES (5 refs) | Hạn chế (1 ảnh trên SP mới) | Kiểm tra crawl bổ sung ảnh phụ cho SP mới nếu `.com.vn` có >1 ảnh |
+| `[x]` | Thông số kỹ thuật (`Điện áp`, `Kích thước`, `Dung lượng`...) | YES | YES | Khớp |
+| `[x]` | Thiết bị tương thích | YES | YES | Khớp |
+| `[x]` | Trust badges (ủy quyền, chính hãng, VAT, bảo hành) | YES | YES | Khớp |
+| `[x]` | Hiển thị tồn kho (`Còn hàng`/`Hết hàng`) | YES | YES | Khớp |
+| `[x]` | Điểm thưởng / loyalty preview | YES | YES | Khớp |
+| `[x]` | Tư vấn / Đặt nhanh qua Zalo | YES | YES | Khớp |
+| `[x]` | Nút chia sẻ | NO | YES | Lợi thế `.com` |
+| `[ ]` | Sản phẩm liên quan (`Có thể bạn thích` / `Mua kèm`) | NO | NO | Đề xuất bổ sung cho cả 2 |
+| `[ ]` | Khối FAQ trên PDP | NO | NO | Đề xuất bổ sung cho SEO |
