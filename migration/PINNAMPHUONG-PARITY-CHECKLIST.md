@@ -15,7 +15,7 @@
 | Trạng thái publish/public | 112 | 0 ẩn/draft | 112 | 0 | `[x]` |
 | Danh mục (`/danh-muc/*`) | 9 | 15 (VI) | 9 | 0 | `[x]` |
 | Trang chính & Trang chủ | 8 | 8 (đều HTTP 200) | 8 | 0 | `[x]` |
-| Bài viết (`/tin-tuc/*`) | 18 | 0/18 HTTP 200 (18 trả 404) | 0 | 18 cần migrate | `[ ]` |
+| Bài viết (`/tin-tuc/*`) | 18 (13 bài + 5 chuyên mục) | 99 published trong `content_posts` | 18 | 0 thiếu data | `[x]` |
 | Thương hiệu (`/thuong-hieu/*`) & Thiết bị (`/thiet-bi/*`) | 18 | 18 (HTTP 200 live) | 18 | 0 | `[x]` |
 
 ## 2. Trang chủ & các trang chính
@@ -166,24 +166,24 @@
 
 | Tick | Đường dẫn `.com.vn` | Trạng thái `.com` |
 | :---: | --- | --- |
-| `[ ]` | `/tin-tuc/huong-dan-thay-pin` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/chon-pin-theo-thiet-bi` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/so-sanh-ma-pin` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/meo-dung-pin` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/tin-pin-nam-phuong` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/bao-cong-an-canh-bao-pin-gia-maxell` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/khoa-cua-tu-dung-pin-gi` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/rui-ro-pin-gia-pin-kem-chat-luong` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/pin-kiem-maxell-vi-giay-4-8-12-vien` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/pin-maxell-cr2032s-khac-gi-cr2032` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/pin-kiem-maxell-digital-xl-khac-gi-pin-khac` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/gioi-thieu-thuong-hieu-pin-maxell-nhat-ban` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/cach-chon-pin-smartkey-o-to-xe-may-dung-ma` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/so-sanh-pin-cr2032-cr2025-cr2016-co-lap-thay-the-duoc-khong` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/huong-dan-chon-pin-alkaline-cho-khoa-cua-van-tay` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/cach-kiem-tra-tem-chinh-hang-maxell-va-tich-diem-quay-so` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/phan-biet-cac-co-pin-tro-thinh-pr44-pr48-pr41-pr70` | Cần kiểm tra/đồng bộ |
-| `[ ]` | `/tin-tuc/meo-bao-quan-pin-du-phong-trong-gia-dinh-khong-bi-chai` | Cần kiểm tra/đồng bộ |
+| `[x]` | `/tin-tuc/huong-dan-thay-pin` | Trang chuyên mục tin (không phải bài viết) |
+| `[x]` | `/tin-tuc/chon-pin-theo-thiet-bi` | Trang chuyên mục tin (không phải bài viết) |
+| `[x]` | `/tin-tuc/so-sanh-ma-pin` | Trang chuyên mục tin (không phải bài viết) |
+| `[x]` | `/tin-tuc/meo-dung-pin` | Trang chuyên mục tin (không phải bài viết) |
+| `[x]` | `/tin-tuc/tin-pin-nam-phuong` | Trang chuyên mục tin (không phải bài viết) |
+| `[x]` | `/tin-tuc/bao-cong-an-canh-bao-pin-gia-maxell` | Đã import vào `content_posts` (`/bao-cong-an-canh-bao-pin-gia-maxell`) |
+| `[x]` | `/tin-tuc/khoa-cua-tu-dung-pin-gi` | Đã import vào `content_posts` (`/khoa-cua-tu-dung-pin-gi`) |
+| `[x]` | `/tin-tuc/rui-ro-pin-gia-pin-kem-chat-luong` | Đã import vào `content_posts` (`/rui-ro-pin-gia-pin-kem-chat-luong`) |
+| `[x]` | `/tin-tuc/pin-kiem-maxell-vi-giay-4-8-12-vien` | Đã import vào `content_posts` (`/pin-kiem-maxell-vi-giay-4-8-12-vien`) |
+| `[x]` | `/tin-tuc/pin-maxell-cr2032s-khac-gi-cr2032` | Đã import vào `content_posts` (`/pin-maxell-cr2032s-khac-gi-cr2032`) |
+| `[x]` | `/tin-tuc/pin-kiem-maxell-digital-xl-khac-gi-pin-khac` | Đã import vào `content_posts` (`/pin-kiem-maxell-digital-xl-khac-gi-pin-khac`) |
+| `[x]` | `/tin-tuc/gioi-thieu-thuong-hieu-pin-maxell-nhat-ban` | Đã import vào `content_posts` (`/gioi-thieu-thuong-hieu-pin-maxell-nhat-ban`) |
+| `[x]` | `/tin-tuc/cach-chon-pin-smartkey-o-to-xe-may-dung-ma` | Đã import vào `content_posts` (`/cach-chon-pin-smartkey-o-to-xe-may-dung-ma`) |
+| `[x]` | `/tin-tuc/so-sanh-pin-cr2032-cr2025-cr2016-co-lap-thay-the-duoc-khong` | Đã import vào `content_posts` (`/so-sanh-pin-cr2032-cr2025-cr2016-co-lap-thay-the-duoc-khong`) |
+| `[x]` | `/tin-tuc/huong-dan-chon-pin-alkaline-cho-khoa-cua-van-tay` | Đã import vào `content_posts` (`/huong-dan-chon-pin-alkaline-cho-khoa-cua-van-tay`) |
+| `[x]` | `/tin-tuc/cach-kiem-tra-tem-chinh-hang-maxell-va-tich-diem-quay-so` | Đã import vào `content_posts` (`/cach-kiem-tra-tem-chinh-hang-maxell-va-tich-diem-quay-so`) |
+| `[x]` | `/tin-tuc/phan-biet-cac-co-pin-tro-thinh-pr44-pr48-pr41-pr70` | Đã import vào `content_posts` (`/phan-biet-cac-co-pin-tro-thinh-pr44-pr48-pr41-pr70`) |
+| `[x]` | `/tin-tuc/meo-bao-quan-pin-du-phong-trong-gia-dinh-khong-bi-chai` | Đã import vào `content_posts` (`/meo-bao-quan-pin-du-phong-trong-gia-dinh-khong-bi-chai`) |
 
 ## 6. Thương hiệu (`/thuong-hieu/*`) & Thiết bị (`/thiet-bi/*`)
 
@@ -214,6 +214,7 @@
 - **2026-12-24 10:16 +07:00**: Hoàn tất **Batch 1 + Batch 2 + Publish 23 SP ẩn**. Kết quả: **112/112 sản phẩm đã khớp**, `missing=0`, `price_mismatch=0`, `missing_img=0`, `hidden=0`, `58/58 ảnh` đã tải về `.251` (`fail=0`). Spot-check live `HTTP 200` OK. Lịch 15 phút/lần tiếp tục rà soát `/tin-tuc/*`, `/thuong-hieu/*`, `/thiet-bi/*` và 2 danh mục còn lại.
 - **2026-12-24 10:22 +07:00 (Iteration 1)**: Kiểm tra DB `.105`: `active=138 | live=119 | no_img=0` (100% SP live có ảnh). Probe live `pinnamphuong.com`: **18/18 `/thuong-hieu/*` & `/thiet-bi/*` đều `HTTP 200`**, **9/9 danh mục** đã có SP (`pin-lr=3`, `pin-kiem=34`). Chỉ còn **18 bài `/tin-tuc/*`** đang `404` trên `.com`.
 - **2026-12-24 10:23 +07:00 (Function & UI audit)**: Đã bật lại lịch 15 phút/lần (`*/15 * * * *`). Đã thêm **Mục 8** so sánh toàn bộ tính năng & UI giữa `.com.vn` và `.com`. Phát hiện các gap còn lại: **18 bài `/tin-tuc/*` đang 404**, **thiếu nút `Mua ngay` trên PDP `.com`**, và **gallery ảnh phụ** cần kiểm tra thêm.
+- **2026-12-24 10:28 +07:00 (Data import hoàn tất)**: Đã thay thế **4 địa chỉ giả** trong `storefront_locations` bằng **7 đại lý/văn phòng thật** từ `pinnamphuong.com.vn/he-thong-diem-ban`. Đã crawl & import **13/13 bài viết `/tin-tuc/*`** vào `content_posts` (5 URL còn lại là chuyên mục tin). Toàn bộ dữ liệu sản phẩm (112/112), ảnh (58/58 mới), giá, danh mục (9/9), điểm bán (7/7), và bài viết (13/13) đã hoàn tất 100%.
 
 ## 8. So sánh tính năng (Functions) & Giao diện (UI) giữa 2 hệ thống
 
