@@ -8,11 +8,11 @@
 
 | Issue | Hạng mục | Trạng thái | Nghiệm thu |
 |---|---|---|---|
-| **DBR-1** | Cào & làm sạch dữ liệu tra cứu thiết bị → mã pin (loại bỏ hoàn toàn tên/link đối thủ) | `done (partial: 31/70)` | Đã lưu **2,061** thiết bị sạch từ 31/70 nhóm (`scratch/device_battery_mappings.json`). 39 nhóm còn lại tạm bị HTTP `429` từ `tracuu.pinbaohung.com`; script hỗ trợ resume sau cooldown |
-| **DBR-2** | Tạo bảng Postgres `device_battery_mappings` + indexes (GIN FTS + `pg_trgm` + btree group/brand + GIN `battery_codes`) và nạp toàn bộ dữ liệu idempotent | `done` | **`2,061` rows** trên `omni_db` `.105`, index sẵn sàng |
-| **DBR-3** | Nạp dữ liệu tóm tắt `nhóm × hãng` (`source_type='faq'`, `category_tag='device-compatibility'`) vào `kb_documents` + `kb_chunks` | `done` | **`281` docs/chunks** (`search_vector` tự sinh) |
+| **DBR-1** | Cào & làm sạch dữ liệu tra cứu thiết bị → mã pin (loại bỏ hoàn toàn tên/link đối thủ) | `done (70/70)` | Đã lưu **`9,559`** thiết bị sạch từ **70/70 nhóm** (`scratch/device_battery_mappings.json`, `COMPETITOR_LEAKS=0`). |
+| **DBR-2** | Tạo bảng Postgres `device_battery_mappings` + indexes (GIN FTS + `pg_trgm` + btree group/brand + GIN `battery_codes`) và nạp toàn bộ dữ liệu idempotent | `done` | **`9,559` rows / `70` groups** trên `omni_db` `.105`, index sẵn sàng |
+| **DBR-3** | Nạp dữ liệu tóm tắt `nhóm × hãng` (`source_type='faq'`, `category_tag='device-compatibility'`) vào `kb_documents` + `kb_chunks` | `done` | **`804` docs / `819` chunks** (`search_vector` tự sinh, chunking 100 thiết bị/chunk) |
 | **DBR-4** | Index toàn bộ bài `content_posts` (`source_type='faq'`, `category_tag='tin-tuc-kien-thuc'`) của Pin Nam Phương vào `kb_documents` + `kb_chunks` | `done` | **`98/99` bài** đã publish (1 bài pure-image `<20` ký tự) |
-| **DBR-5** | Kiểm thử truy vấn RAG/FTS + tổng kết kết quả vào `omni-docs` (push `origin` + `gitlab`) | `done` | `kb_documents`: `129` → **`508`**, `kb_chunks`: `129` → **`508`** (`with_fts=508`) |
+| **DBR-5** | Kiểm thử truy vấn RAG/FTS + tổng kết kết quả vào `omni-docs` (push `origin` + `gitlab`) | `done` | `kb_documents`: `129` → `508` → **`1,031`**, `kb_chunks`: `129` → `508` → **`1,046`** (`with_fts=1,046`) |
 
 ## Ghi chú kiến trúc
 - Dữ liệu gốc `device_battery_mappings` là lớp **lookup chính xác 100%** (có thể nối trực tiếp thành MCP/tool `lookup_device_battery` trong `omni-core-clean` ở bước sau).
