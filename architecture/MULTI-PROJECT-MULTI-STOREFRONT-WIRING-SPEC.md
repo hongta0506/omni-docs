@@ -380,17 +380,21 @@ Before enabling strict `project_id` resolution on public storefront endpoints, i
 
 ---
 
-## 9. Project Template Selection, SEO & GEO Architecture
+## 9. Multi-Repo Storefront Template Strategy, SEO & GEO Architecture
 
-### 9.1. Verdict: Does Selecting a Template Per Project Make SEO & GEO Easier?
+### 9.1. Deployment Strategy Decision (Updated 2026-12-27)
 
-**Yes — significantly easier and safer**, *provided* templates are **SSR/RSC config-driven React components** backed by a single typed **SEO/GEO Contract**.
+**Decision:** Prefer **1 repository per distinct storefront / project type** (clone from a clean starter repo when launching a new e-com or vertical site), rather than stuffing all unrelated templates into a single `omni-storefront` repo.
 
-| Approach | SEO Impact (Google / Bing) | GEO Impact (ChatGPT / Perplexity / Gemini / Claude) | Maintainability |
-|---|---|---|---|
-| **SSR/RSC Template Registry + `seo_config` per Project (Recommended)** | **High.** Every template inherits semantic HTML5, Core Web Vitals, dynamic `generateMetadata`, JSON-LD, per-host `sitemap.xml`, `robots.txt`, and strict `canonical`. | **High.** Every template automatically exposes clean entity structure, specs tables, FAQs, and per-host `/llms.txt` + `/llms-full.txt` scoped to `project_id`. | **Easy.** 1 Next.js deployment serves N projects; fix an SEO/CWV bug once and all N templates/storefronts benefit. |
-| **Client-side only (CSR) / drag-and-drop raw HTML builder** | **Poor.** Slow LCP/CLS, missing SSR meta tags, broken heading hierarchy (`h1`/`h2`), arbitrary scripts hurting PageSpeed. | **Poor.** AI crawlers skip heavy JS rendering and parse unstructured HTML poorly. | **Hard.** Must patch SEO issues per-merchant template. |
-| **Sharing 1 global `sitemap.xml` / `robots.txt` / `metadata` across domains** | **Critical bug.** Domain B serves Domain A's URLs and canonicals → de-indexing and cannibalization. | **Critical bug.** AI engines attribute Project A's products/policies to Brand B. | Unusable for multi-storefront. |
+**Why this works cleanly with `Tenant → Project`:**
+- **Zero backend change:** Every cloned repo (whether full e-com, landing page, or custom vertical) connects to the **same `omni-core`** via `GET /api/v1/internal/storefront/resolve-host` → `(tenantId, projectId, primaryOrigin)` and scopes every API call with `project_id`.
+- **Isolated builds & styles:** Each repo has its own CSS, fonts, dependencies, CI/CD, and deploy lifecycle — a bug or heavy library in Project B never slows down or breaks Project A.
+- **No accidental cross-project leak:** Static assets, theme CSS, and custom landing sections stay physically isolated per repo.
+- **Optional fallback:** Multiple very similar e-com shops *can* still share one deployed `omni-storefront` instance if desired (`resolve-host` supports both 1-app-N-domains and 1-repo-1-domain identically).
+
+**Guardrail when cloning repos:**
+- Immediately replace any brand-specific env/defaults (`NEXT_PUBLIC_SITE_URL`, `siteKey`, logo, `seo_config`) and never copy hardcoded `.json` fallback corpora or another project's domain into the cloned repo.
+- Keep **API contracts** (`resolve-host`, catalog, cart, order, webchat, `kb.catalog.sync`) versioned and driven by `omni-core` so cloned repos stay thin UI shells.
 
 ### 9.2. Data Model Extension on `projects` (Additive)
 
