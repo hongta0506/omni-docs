@@ -374,3 +374,143 @@ Before enabling strict `project_id` resolution on public storefront endpoints, i
 | **CRM Switcher UX** | Switch `ProjectSwitcher`: `All` → `Project A` → `Project B` | Products, Orders, Content, Chat, P&L update cleanly with no stale cache |
 | **Order → P&L Attribution** | Place order on `domain-b` | `storefront_orders.project_id = Project B`; P&L rolls into Project B and Tenant total |
 | **Contract Gate** | `node scripts/contract-route-audit.mjs --gate` (in `omni-web-next`) | PASS (no unregistered routes) |
+| **Template Isolation** | Set Project A = `battery-industrial`, Project B = `retail-minimal` | Same codebase renders two distinct RSC layouts & themes strictly per host |
+| **Per-Host SEO Endpoints** | `curl https://<domain-b>/robots.txt`, `/sitemap.xml`, `/llms.txt` | Only Brand B's `primaryOrigin`, products, categories, pages, and FAQ/brand facts appear |
+| **Canonical & JSON-LD** | Inspect `<head>` & `<script type="application/ld+json">` on both domains | Canonical matches current `primaryOrigin`; valid `Product` / `Organization` / `BreadcrumbList` / `FAQPage` |
+
+---
+
+## 9. Project Template Selection, SEO & GEO Architecture
+
+### 9.1. Verdict: Does Selecting a Template Per Project Make SEO & GEO Easier?
+
+**Yes — significantly easier and safer**, *provided* templates are **SSR/RSC config-driven React components** backed by a single typed **SEO/GEO Contract**.
+
+| Approach | SEO Impact (Google / Bing) | GEO Impact (ChatGPT / Perplexity / Gemini / Claude) | Maintainability |
+|---|---|---|---|
+| **SSR/RSC Template Registry + `seo_config` per Project (Recommended)** | **High.** Every template inherits semantic HTML5, Core Web Vitals, dynamic `generateMetadata`, JSON-LD, per-host `sitemap.xml`, `robots.txt`, and strict `canonical`. | **High.** Every template automatically exposes clean entity structure, specs tables, FAQs, and per-host `/llms.txt` + `/llms-full.txt` scoped to `project_id`. | **Easy.** 1 Next.js deployment serves N projects; fix an SEO/CWV bug once and all N templates/storefronts benefit. |
+| **Client-side only (CSR) / drag-and-drop raw HTML builder** | **Poor.** Slow LCP/CLS, missing SSR meta tags, broken heading hierarchy (`h1`/`h2`), arbitrary scripts hurting PageSpeed. | **Poor.** AI crawlers skip heavy JS rendering and parse unstructured HTML poorly. | **Hard.** Must patch SEO issues per-merchant template. |
+| **Sharing 1 global `sitemap.xml` / `robots.txt` / `metadata` across domains** | **Critical bug.** Domain B serves Domain A's URLs and canonicals → de-indexing and cannibalization. | **Critical bug.** AI engines attribute Project A's products/policies to Brand B. | Unusable for multi-storefront. |
+
+### 9.2. Data Model Extension on `projects` (Additive)
+
+Extend `projects` (or keep inside a separate migration `000216_projects_template_and_seo.{up,down}.sql`):
+
+```sql
+ALTER TABLE projects
+    ADD COLUMN IF NOT EXISTS template_key varchar(64) NOT NULL DEFAULT 'storefront-default',
+    ADD COLUMN IF NOT EXISTS theme_config jsonb NOT NULL DEFAULT '{}'::jsonb,
+    ADD COLUMN IF NOT EXISTS seo_config jsonb NOT NULL DEFAULT '{}'::jsonb;
+
+CREATE INDEX IF NOT EXISTS idx_projects_tenant_template
+    ON projects (tenant_id, template_key);
+```
+
+**Recommended JSONB shapes:**
+
+- `theme_config`:
+  ```json
+  {
+    "brandName": "Pin Nam Phương",
+    "logoUrl": "/api/v1/media/files/...",
+    "faviconUrl": "/api/v1/media/files/...",
+    "primaryColor": "#0f172a",
+    "accentColor": "#dc2626",
+    "fontFamily": "Inter",
+    "headerVariant": "mega-menu",
+    "heroVariant": "slider-with-quick-finder"
+  }
+  ```
+- `seo_config`:
+  ```json
+  {
+    "siteTitleTemplate": "%s | Pin Nam Phương",
+    "defaultTitle": "Pin Nam Phương — Pin Maxell, Panasonic Chính Hãng",
+    "defaultDescription": "Nhà phân phối pin chính hãng có hóa đơn VAT...",
+    "ogImageUrl": "/api/v1/media/files/...",
+    "robotsIndex": true,
+    "googleSiteVerification": "",
+    "organization": {
+      "legalName": "CÔNG TY TNHH TM DV Pin Nam Phương",
+      "phone": "+84931313979",
+      "email": "contact@pinnamphuong.com",
+      "sameAs": ["https://facebook.com/...", "https://zalo.me/..."]
+    },
+    "geo": {
+      "enabled": true,
+      "brandSummary": "Chuyên phân phối pin đồng hồ, pin remote xe máy, pin công nghiệp chính hãng...",
+      "serviceAreas": ["TP.HCM", "Toàn quốc"],
+      "warrantyPolicy": "Đổi trả 1-1 nếu lỗi nhà sản xuất...",
+      "shippingPolicy": "Miễn phí vận chuyển đơn từ 150.000đ..."
+    }
+  }
+  ```
+
+### 9.3. `resolve-host` Additive Projection for Template & SEO
+
+Extend `HostResolution` (Section 4.1) so `omni-storefront` resolves **both** project scope and template/brand metadata in one cached round-trip (TTL 60s):
+
+```json
+{
+  "tenantId": "...",
+  "projectId": "...",
+  "projectCode": "pin-nam-phuong",
+  "projectType": "storefront",
+  "templateKey": "battery-industrial",
+  "siteKey": "pk_live_...",
+  "webchatEnabled": true,
+  "primaryOrigin": "https://pinnamphuong.com"
+}
+```
+
+### 9.4. `omni-storefront` Template Registry (Config-Driven RSC)
+
+Organize templates under `src/templates/<template_key>/` with a single registry map:
+
+```ts
+// src/templates/registry.ts
+export type StorefrontTemplateKey =
+  | "storefront-default"
+  | "battery-industrial"
+  | "retail-minimal"
+  | "landing-single-product";
+
+export interface StorefrontTemplate {
+  key: StorefrontTemplateKey;
+  HomeView: ComponentType<HomeViewProps>;
+  CategoryView: ComponentType<CategoryViewProps>;
+  ProductDetailView: ComponentType<ProductDetailViewProps>;
+  Header: ComponentType<HeaderProps>;
+  Footer: ComponentType<FooterProps>;
+}
+```
+
+**Mandatory SEO/GEO Contract (enforced OUTSIDE templates in shared App Router layouts/routes):**
+1. **Shared Metadata Builder** (`src/lib/seo/metadata.ts`): generates `<title>`, `description`, `openGraph`, `twitter`, `alternates.canonical` strictly from `resolution.primaryOrigin` + `project.seo_config`. Templates CANNOT accidentally hardcode another brand's domain or OG tags.
+2. **Shared JSON-LD Injector** (`src/lib/seo/jsonld.tsx`): emits validated Schema.org graphs per page type:
+   - Homepage: `Organization` + `WebSite` (`SearchAction`) + `LocalBusiness` (from `storefront_locations` scoped by `project_id`).
+   - Category page: `CollectionPage` + `BreadcrumbList`.
+   - Product detail page: `Product` (SKU, brand, image URLs, `Offer` with live VND price & `InStock`/`OutOfStock` availability) + `BreadcrumbList` + optional `FAQPage`.
+   - News/guide page: `Article` (`datePublished`, `dateModified`, `author`, `image`).
+3. **Per-Host Crawler Endpoints (Dynamic Route Handlers):**
+   - `GET /robots.txt`: generates `Sitemap: ${primaryOrigin}/sitemap.xml` and respects `seo_config.robotsIndex`.
+   - `GET /sitemap.xml`: queries ONLY active products, categories, combos, news, and static pages belonging to `(tenantId, projectId)`.
+   - `GET /llms.txt` & `GET /llms-full.txt` (**GEO**): serves clean Markdown summary of the brand, policies, categories, top SKUs with specs/price/stock/URL, and compatibility FAQs — strictly scoped to `projectId`.
+4. **Semantic & Performance Guardrails Inside Every Template:**
+   - Exactly one `<h1>` per page.
+   - Explicit image `width`/`height` or `aspect-*` (prevent CLS) and `priority` on the hero LCP image only.
+   - Never inject arbitrary merchant HTML into `<head>` or render critical product description/specs only after client-side hydration.
+
+### 9.5. Multi-Storefront Duplicate Content Guardrail (Crucial for SEO)
+
+When **1 Tenant runs multiple storefronts** with separate domains (`domain-a.com`, `domain-b.com`):
+- **Distinct product lines / niches** (recommended): each project owns its own `products`, `categories`, `pages`, `news` → zero duplicate content risk; each domain builds independent topical authority and GEO citation trust.
+- **Overlapping SKUs across two domains**:
+  - Give the secondary storefront unique product titles, descriptions, and FAQ copy (do NOT copy-paste identical HTML verbatim across domains).
+  - Or explicitly set `canonical` to the primary authoritative domain if the second site is only a campaign landing page (or set `robotsIndex: false` for short-lived ad-testing landing projects).
+
+### 9.6. When to Add Template & SEO/GEO Fields (Recommended Sequence)
+
+1. **Now (with Step 1–3 of Section 6):** Add `template_key`, `theme_config`, `seo_config` on `projects` + return `templateKey` in `resolve-host` + keep metadata/JSON-LD/`robots.txt`/`sitemap.xml`/`llms.txt` **outside** individual templates.
+2. **Next:** Start with **2 clean templates** (`storefront-default` + `battery-industrial` extracted from current Pin Nam Phương layout) before expanding to `retail-minimal` or `landing-single-product`.
+3. **Later (CRM Admin UI):** Add a **Template & SEO/GEO** tab inside `projects-settings-workspace.tsx` so operators can pick a template, preview colors/logo, edit brand summary/policies for `/llms.txt`, and verify sitemap/schema health per project.
