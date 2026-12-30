@@ -1,27 +1,61 @@
-# ADR-003: Phương án PHP Storefront + KiotViet SSOT + Omni Webchat Plugin
+# ADR-003: Kiến trúc PHP Storefront (`pinnamphuong.com`) + KiotViet SSOT + SePay tại PHP + Omni Webchat Plugin
 
-- **Status:** Proposed (tạm ghi nhận để quay lại sau khi hoàn tất RAG tư vấn thiết bị → mã pin)
-- **Date:** 2026-12-26
-- **Context:** Pin Nam Phương (`01c1c6cb-faff-4dec-a2f5-4c30f9d8d6ee`) đang có 2 domain `pinnamphuong.com.vn` (PHP/Laravel) và `pinnamphuong.com` (`omni-storefront` Next.js).
+- **Status:** Accepted
+- **Date:** 2026-12-26 (Updated: 2026-12-30)
+- **Context:** Pin Nam Phương (`tenant_id = 01c1c6cb-faff-4dec-a2f5-4c30f9d8d6ee`) thống nhất bỏ bản Next.js `omni-storefront` cho `.com` và chạy duy nhất source PHP/Laravel 12 (`Rum2001/PinNamPhuong`) trên domain chính **`https://pinnamphuong.com`**.
 
-## Quyết định đang cân nhắc
-Nếu chọn phương án **không host `omni-storefront`** mà để team PHP host cả 2 domain về cùng 1 source `.com.vn`:
+## Quyết định đã chốt
 
-1. **Domain & SEO:**
-   - Bắt buộc **301 redirect** 1 domain về domain chính (tránh duplicate content giữa `.com` và `.com.vn`).
-   - Toàn bộ canonical, sitemap, schema, OG URL trỏ về 1 domain duy nhất.
+### 1. Domain & SEO / GEO
+- **Domain chính duy nhất:** `https://pinnamphuong.com`.
+- **301 Redirect:** Toàn bộ traffic từ `pinnamphuong.com.vn` (và `www.`) redirect **301** giữ nguyên path + query string về `https://pinnamphuong.com` ở tầng Nginx/Cloudflare.
+- Toàn bộ `APP_URL`, `<link rel="canonical">`, `og:url`, `/sitemap.xml`, `/robots.txt`, `/feeds/google-shopping.xml`, `/llms.txt` và `/llms-full.txt` trỏ về `https://pinnamphuong.com`.
+- Các URL cũ của bản Next.js `.com` (nếu khác slug PHP) được ánh xạ qua bảng `url_redirects` (301) trong PHP.
+- **GEO (AI Search / LLM Citation):** Cung cấp dynamic `/llms.txt` và `/llms-full.txt`, mở quyền crawl trong `/robots.txt` cho AI bots (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`), bổ sung JSON-LD `FAQPage` và `CollectionPage`.
 
-2. **Tồn kho & RAG (SSOT = KiotViet):**
-   - `KiotViet` là nguồn sự thật duy nhất (SSOT) cho tồn kho/giá.
-   - `omni-core-clean` đã có khung `internal/deal/application/erpsync/` (`connection_service.go`, `stock_ledger_service.go`, `sync_worker.go`, `webhook_handler.go`) để đồng bộ KiotViet → `omni_db` → tự động bắn `kb.catalog.sync` cập nhật Hybrid RAG (`kb_chunks`).
+### 2. Ranh giới SSOT giữa PHP – `omni-core` – KiotViet
 
-3. **Giao tiếp PHP ↔ `omni-core`:**
-   - `omni-core-clean` đã có sẵn gRPC interfaces ở `internal/deal/interfaces/grpc` và `internal/aiagent/interfaces/grpc`.
-   - Tuy nhiên, nếu PHP chạy hosting/FPM thường (không cài sẵn PECL `grpc.so` + `protobuf`), khuyến nghị dùng **HTTPS REST/JSON (hoặc Connect-RPC JSON)** với API key/HMAC theo tenant cho đơn giản và ổn định. Chỉ dùng gRPC khi PHP chạy trên VPS riêng đã kiểm soát extension.
+```mermaid
+flowchart LR
+    U["Khách hàng (pinnamphuong.com)"] --> PHP["PHP / Laravel 12 Storefront\n(SEO/GEO + Giỏ hàng + Voucher + SePay + Loyalty)"]
+    U <--> WC["Omni Webchat Widget\n(<script> nhúng vào PHP)"]
+    WC <-->|"X-Webchat-Site (siteKey)"| CORE["omni-core (CRM AI)"]
+    WC -->|"onAddToCart(sku, qty)"| PHP
+    PHP -->|"HTTPS REST + HMAC\n(đẩy đơn ngay + paid + RAG catalog)"| CORE
+    CORE -->|"Webhook cập nhật stock/price\n& trạng thái đơn"| PHP
+    KV["KiotViet (SSOT Giá & Tồn kho)"] <-->|"erpsync / webhook"| CORE
+    CORE -->|"kb.catalog.sync"| RAG["Hybrid RAG (kb_chunks)\nTư vấn thiết bị → mã pin"]
+    RAG --> WC
+```
 
-4. **Khung chat nhúng vào PHP dạng Plugin:**
-   - Đóng gói webchat thành 1 `<script>` embed độc lập (kiểu Intercom/Crisp, isolated CSS/Shadow DOM) xác thực bằng `siteKey`/domain.
-   - Hỗ trợ callback/URL sang giỏ hàng PHP (ví dụ `onAddToCart(sku, qty)` hoặc link `/gio-hang/them?sku=...`) để nút thêm giỏ trong chat hoạt động mượt với giỏ hàng PHP.
+| Dữ liệu | Nguồn sự thật (SSOT) | Luồng đồng bộ |
+|---|---|---|
+| **Catalog SEO & Chuyên môn** (tên, slug, ảnh, `battery_code`, `equivalent_codes`, thông số kỹ thuật, `devices ↔ products`, bài viết, chính sách) | **PHP** | PHP → `omni-core` (Catalog + RAG `kb_chunks`) |
+| **Tồn kho (`stock_quantity`) & Giá niêm yết (`base_price`)** | **KiotViet** (qua `omni-core`) | KiotViet → `omni-core` (`erpsync`) → webhook cập nhật `stock_quantity` + `base_price` xuống PHP theo `sku` |
+| **Discount web (Voucher / Combo)** | **PHP** (tạm chốt 2 lớp) | PHP giữ logic voucher/combo, khi đẩy đơn gửi tường minh `unit_price`, `discount_amount`, `voucher_code`, `final_total` |
+| **Khóa định danh chung** | **`sku` (khớp 1-1 Mã hàng KiotViet)** | Bắt buộc chuẩn hóa trên `products` & `product_variants` |
 
-## Ưu tiên hiện tại
-Tạm gác việc triển khai PHP plugin để ưu tiên **bổ sung dữ liệu RAG tư vấn thiết bị → mã pin phù hợp** (đang thiếu dữ liệu theo hãng/model cụ thể).
+### 3. Thanh toán SePay & Luồng đơn hàng (Giai đoạn hiện tại)
+- **SePay chạy chính tại PHP** (đã có sẵn VietQR động + webhook `POST /api/v1/payments/sepay/webhook` với API key, IP allowlist, `Cache::lock` + `lockForUpdate` idempotent, polling trạng thái trên `/dat-hang/trang-thai-thanh-toan/{code}`).
+- **Các phương thức thanh toán trên PHP:** `cod` (COD) và `bank_transfer` (VietQR/SePay).
+- **Đẩy đơn ngay sang `omni-core`:**
+  1. Khách đặt trên `/dat-hang` PHP (bao gồm khách đi từ Webchat qua `onAddToCart`) → PHP lưu đơn DB local + dispatch Laravel Queue Job **ngay lập tức** đẩy đơn sang `omni-core` (idempotent theo `order_code`, kèm `tenant_id`, `project_id`, `omni_visitor_id`, `omni_conversation_id`).
+  2. Khi SePay webhook xác nhận `paid`, PHP đẩy tiếp event `payment_status = paid` sang `omni-core`.
+  3. `omni-core` ghi nhận đơn CRM, đồng bộ/trừ kho KiotViet và tính P&L.
+  4. Khi Sale thay đổi trạng thái đơn trên CRM (`omni-core`), bắn webhook ngược về PHP để cập nhật `/tra-cuu-don-hang` và cộng điểm Loyalty khi `completed`.
+
+> **Lưu ý kiến trúc giai đoạn sau:** Nếu mở rộng chốt đơn trực tiếp từ nhiều kênh (Webchat / Facebook / Zalo) chung 1 tài khoản SePay, có thể cân nhắc chuyển webhook SePay về `omni-core` làm cổng thanh toán trung tâm duy nhất (hoặc tách sub-account/prefix nội dung chuyển khoản riêng cho web PHP).
+
+### 4. Giao tiếp PHP ↔ `omni-core`
+- Dùng **HTTPS REST/JSON** kèm chữ ký **HMAC-SHA256** (`X-Omni-Signature`) / API key theo `(tenant_id, project_id)` để không phụ thuộc PECL `grpc.so` trên PHP-FPM.
+- `omni-core-clean` đã có sẵn khung `internal/deal/application/erpsync/` (`connection_service.go`, `stock_ledger_service.go`, `sync_worker.go`, `webhook_handler.go`) và gRPC interfaces (`internal/deal/interfaces/grpc`, `internal/aiagent/interfaces/grpc`).
+
+### 5. Omni Webchat Plugin trên PHP
+- Đóng gói webchat thành 1 `<script>` embed độc lập (isolated CSS / Shadow DOM hoặc iframe) xác thực bằng `siteKey` / domain.
+- Nhúng vào layout chung `resources/views/layouts/public.blade.php` kèm callback `onAddToCart(sku, qty)` chạy trên origin `pinnamphuong.com` (dùng sẵn session cookie + `X-CSRF-TOKEN` của Laravel) để thêm vào giỏ PHP mà không vướng CORS/CSRF.
+- Lưu `omni_visitor_id` & `omni_conversation_id` vào Laravel session để gửi kèm khi khách chốt đơn ở `/dat-hang` (đảm bảo attribution chat → đơn → P&L).
+- Gửi context trang đang xem (`url`, `product_slug`, `battery_code`, `sku`) vào widget để RAG tư vấn đúng sản phẩm/thiết bị.
+
+### 6. Hạ tầng Docker Local (PHP)
+- Repo `PinNamPhuong` đã có `Dockerfile` (Node 22 Vite build + PHP 8.3-FPM), `docker-compose.yml` (`pnp-app`, `pnp-nginx:8088`, `pnp-mysql:8.4` port `3308`, `pnp-queue`).
+- Production PHP dùng **MySQL**, test Pest dùng **SQLite `:memory:`**.
