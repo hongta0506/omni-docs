@@ -22,5 +22,7 @@
   7. **Best Sellers / Today's Picks Grid (Hybrid):** Editorial serif heading + 4-column white bordered product cards with sage `-X%` badge, emerald `"Còn hàng"` pill, forest-green price & `"Thêm vào giỏ"` CTA.
   8. **Brand Promises Band + Beauty Journal (`HomeNewsSection`):** 4 botanical trust pillars before the editorial news grid.
 
+![Approved Live Build — Hybrid Desktop 1440px](./assets/giaminhcosmetics-hybrid-desktop.png)
+![Approved Live Build — Hybrid Mobile 390px](./assets/giaminhcosmetics-hybrid-mobile.png)
 ![Primary Palette Reference — Option 2 Botanical Sage](./assets/giaminhcosmetics-option2-sage-clinical.jpg)
 ![Editorial Structure Reference — Option 1 Luxury Layout](./assets/giaminhcosmetics-option1-luxury-ivory.jpg)
