@@ -1,101 +1,26 @@
-# Gia Minh Cosmetics Storefront — Approved Design & Implementation Spec (Option 1)
+# Gia Minh Cosmetics Storefront — Approved Design & Implementation Spec (Hybrid Layout + Option 2 Sage Green Palette)
 
-- **Status:** Approved by user (2026-12-30) — **Option 1: Minimal Luxury Rose-Gold & Ivory Editorial**
+- **Status:** Approved by user (2026-12-30) — **Hybrid Layout (Option 1 Editorial Luxury Structure + Option 2 Clinical Botanical Sage & Forest Green Primary Palette)**
 - **Domain:** `https://giaminhcosmetics.com/`
-- **Repository:** `hong.taxuan/giaminhcosmetics-fe` (private, `main@ee12c05`, local `/mnt/data/Company/Admatrix/giaminhcosmetics-fe`)
+- **Repository:** `hong.taxuan/giaminhcosmetics-fe` (private, local `/mnt/data/Company/Admatrix/giaminhcosmetics-fe`)
 - **Tracking Issue:** `omni-storefront #323` (`https://gitlab.com/hong.taxuan/omni-storefront/-/work_items/323`)
 - **Architecture SSOT:** [`MULTI-PROJECT-MULTI-STOREFRONT-WIRING-SPEC.md`](./MULTI-PROJECT-MULTI-STOREFRONT-WIRING-SPEC.md)
-- **Boundary Rule:** **Separate `tenant_id`** from Pin Nam Phương (`pinnamphuong.com` / `omni-storefront` stays 100% untouched). **Do NOT migrate production data yet** — build the UI shell & API wiring first; migrate real data, 301 redirects, and DNS at production launch.
+- **Boundary Rule:** **Separate `tenant_id`** from Pin Nam Phương (`pinnamphuong.com` / `omni-storefront` stays 100% untouched). **Do NOT migrate production data yet.**
 
 ---
 
-## 1. Approved Visual Reference
+## 1. Approved Visual Direction
 
-![Gia Minh Cosmetics — Option 1 Minimal Luxury Rose-Gold & Ivory Editorial](./assets/giaminhcosmetics-option1-luxury-ivory.jpg)
+- **Primary Color System (Option 2):** Clinical Clean White (`#FFFFFF` / `#FAFBFA`), Soft Linen (`#F5F6F2`), Muted Botanical Sage (`#6B8F79`), Soft Sage Surface (`#EDF2EE`), Deep Botanical Forest Green CTAs (`#244B38` / hover `#1B3B2B`), Champagne Gold subtle accent (`#C5A86E`).
+- **Combined Layout Structure (Option 1 + Option 2):**
+  1. **Tier 1 Utility Bar (Option 2):** Muted sage (`#6B8F79`) with 3 trust promises (`Hàng chính hãng có tem phụ`, `Đổi trả trong 7 ngày`, `Tư vấn da liễu miễn phí`).
+  2. **Tier 2 Main Header (Option 2):** Botanical logo + wide pill search bar (`Tìm tên sản phẩm, hoạt chất: B5, Retinol, SPF50+...`) + Hotline pill + Account + Cart.
+  3. **Tier 3 Desktop Editorial Nav (Option 1):** Clean horizontal category/brand navigation + Mega Menu on white with sage hairline.
+  4. **Split Editorial Hero (Hybrid):** Cormorant Garamond serif display `<h1>` + 3 Option 2 trust pills (`100% Authentic`, `Hóa đơn VAT`, `Giao nhanh 2H`) + dual CTA (`Mua sắm ngay` forest green + `Tư vấn da miễn phí` outline) + sunlit botanical studio skincare photography (`/brand/hero-skincare.jpg`).
+  5. **Circular Category Showcase (Option 1, Sage-tinted):** 6 rounded-full botanical category cards (`Chăm sóc da mặt`, `Làm sạch & Chống nắng`, `Combo chăm sóc da`, `Chăm sóc cơ thể`, `Nước hoa Pháp`, `Bộ đôi nước hoa`).
+  6. **Quick Filter Pill Band (Option 2):** Horizontal skin-concern & category pills on `#EDF2EE`.
+  7. **Best Sellers / Today's Picks Grid (Hybrid):** Editorial serif heading + 4-column white bordered product cards with sage `-X%` badge, emerald `"Còn hàng"` pill, forest-green price & `"Thêm vào giỏ"` CTA.
+  8. **Brand Promises Band + Beauty Journal (`HomeNewsSection`):** 4 botanical trust pillars before the editorial news grid.
 
----
-
-## 2. Design Tokens (CSS Variables / Tailwind Theme)
-
-Define tokens inside `src/app/globals.css` (isolated to `giaminhcosmetics-fe`):
-
-| Token | Value | Usage |
-|---|---|---|
-| `--gm-charcoal` | `#2B2623` | Announcement bar, primary CTA button, main headings |
-| `--gm-ivory` | `#FAF7F2` | Page background / hero soft canvas |
-| `--gm-alabaster` | `#F3EDE4` | Product card background, subtle section tint |
-| `--gm-blush` | `#EEDFD7` | Soft editorial accent backdrop |
-| `--gm-rose-gold` | `#B88A72` | Discount badges, hover accents, active border, chat bubble accent |
-| `--gm-rose-gold-deep` | `#9A6E58` | Hover state for accents / links |
-| `--gm-text-primary` | `#2B2623` | Body headings, product names, prices |
-| `--gm-text-muted` | `#6E655F` | Subtitles, meta copy, crossed-out original price |
-| `--gm-border` | `#E5DDD3` | Subtle dividers, card hairlines, inputs |
-| `--gm-white` | `#FFFFFF` | Sticky header, dropdown surfaces, buttons |
-
-**Typography:**
-- **Headings / Wordmark:** Refined editorial serif (e.g. `Playfair Display` or `Cormorant Garamond` via `next/font/google`, `subsets: ["vietnamese", "latin"]`, `display: "swap"`).
-- **Body / UI / Prices:** Clean sans-serif (e.g. `Inter` or `Be Vietnam Pro` via `next/font/google`, `subsets: ["vietnamese", "latin"]`).
-- **Rule:** Load fonts strictly via `next/font/google` for zero CLS and fast LCP.
-
-**Shape & Elevation:**
-- Border radius: `rounded-full` for category thumbnails & pills; `rounded-lg` (`10–12px`) for product cards & buttons.
-- Shadows: Very restrained / flat editorial feel (`border border-[var(--gm-border)]` preferred over heavy drop shadows).
-
----
-
-## 3. Section-by-Section Homepage & Layout Spec
-
-1. **Top Announcement Bar** (`#2B2623`, white text, compact `32–36px`):
-   - Copy driven from config/CMS (default fallback: `"Miễn phí vận chuyển đơn từ 499.000đ · Cam kết chính hãng 100%"`).
-2. **Sticky Header** (`#FFFFFF` + bottom hairline `--gm-border`):
-   - Left: Refined serif wordmark `"GIA MINH COSMETICS"` (logo image/SVG optional from `theme_config`).
-   - Center: Clean single-line Vietnamese nav (`Chăm sóc da`, `Trang điểm`, `Chống nắng`, `Chăm sóc tóc`, `Thương hiệu`, `Cẩm nang làm đẹp`).
-   - Right: Search toggle/drawer, Account icon, Cart icon with live count badge.
-   - Mobile: Responsive menu drawer + sticky cart/search icons (no horizontal overflow).
-3. **Editorial Hero Banner** (`--gm-ivory` / `--gm-blush` gradient, full width):
-   - Exactly **one `<h1>`** on the homepage (e.g., `"Vẻ Đẹp Thuần Khiết, Chính Hãng Mỗi Ngày"`).
-   - Supporting subtext + primary CTA button (`#2B2623`, `"Khám phá ngay"`) + secondary link (`"Tư vấn da miễn phí"` opening webchat).
-   - Hero image MUST have explicit `width`/`height` or `aspect-*` and `priority` (LCP element).
-4. **Category Strip (6 Circular Thumbnails)**:
-   - 6 rounded-full category thumbnails (`Sữa rửa mặt`, `Serum & Tinh chất`, `Kem dưỡng`, `Chống nắng`, `Trang điểm`, `Mặt nạ`), loaded dynamically from `omni-core` categories API.
-5. **Best Sellers Grid (`"Sản phẩm bán chạy"`)**:
-   - 4-column desktop / 2-column mobile grid on `--gm-alabaster` cards.
-   - Each card: studio product image (`aspect-square`, `object-contain`), subtle discount badge (`-20%`, `--gm-rose-gold`), star rating (when real reviews exist), brand/name, live VND price + crossed-out compare price, compact `"Thêm vào giỏ"` button.
-   - **Never fabricate fake stock counts, reviews, or hardcoded products.** When DB has 0 products before prod migration, render a clean empty/loading state.
-6. **Footer & Trust Band**:
-   - Store policies (shipping, return/authentic guarantee, contact, social links) from `seo_config` / `storefront_content_pages`.
-7. **Floating Webchat Bubble (Bottom-Right)**:
-   - Styled in `#2B2623` / `--gm-rose-gold` matching the storefront palette; connects strictly to Gia Minh Cosmetics' `siteKey` resolved from `omni-core`.
-
----
-
-## 4. Cleanup Checklist (Mandatory Before First Release)
-
-Remove all inherited Pin Nam Phương artifacts from `giaminhcosmetics-fe`:
-- [ ] Replace Pin Nam Phương logos, favicons, brand names, hotlines, emails, addresses, and `public/` brand images.
-- [ ] Replace hardcoded domains (`pinnamphuong.com`, `pinnamphuong.com.vn`, `npbattery.vn`) and hardcoded WordPress PDF URL (`src/app/[locale]/(shop)/e-catalog/page.tsx:55`).
-- [ ] Remove the 8 static `.json` corpus fallback readers in `src/lib/content/` (`products.ts`, `posts.ts`, `static-pages.ts`, `product-category-terms.ts`, `media.ts`, `corpus.ts`, `media-manifest.ts`, `body-images.ts`) and remove `content/` static Pin Nam Phương corpus.
-- [ ] Update `AGENTS.md`, `CLAUDE.md`, `.gitlab-ci.yml`, `Dockerfile`, and `.env.example` for `giaminhcosmetics-fe` (`https://giaminhcosmetics.com`).
-
----
-
-## 5. Multi-Tenant `omni-core`, SEO & GEO Requirements
-
-- **Domain Resolution:** `src/lib/tenant-resolver.ts` calls `GET /api/v1/internal/storefront/resolve-host` → `{ tenantId, projectId, templateKey, siteKey, primaryOrigin }`.
-- **Cache Partitioning:** All Next.js fetch cache tags & ISR keys MUST include `tenantId` / `projectId` / normalized `origin`.
-- **SEO & GEO (Per-Host Dynamic):**
-  - `generateMetadata` with `alternates.canonical` strictly from `https://giaminhcosmetics.com` (`resolution.primaryOrigin`).
-  - JSON-LD: `Organization`, `WebSite`, `Product` (live VND price + `InStock`/`OutOfStock`), `BreadcrumbList`, `Article`, optional `FAQPage`.
-  - Dynamic `/robots.txt`, `/sitemap.xml`, `/llms.txt`, and `/llms-full.txt` scoped strictly to Gia Minh Cosmetics' `tenantId` (+ `projectId`).
-- **No Production Data Migration Yet:** Do NOT touch prod DB `.105` or migrate Pin Nam Phương data. Leave real catalog/content migration + 301 redirect map + DNS cutover for launch phase.
-
----
-
-## 6. Verification Gates
-
-- [ ] `pnpm typecheck` / `tsc --noEmit` PASS
-- [ ] `pnpm lint` PASS
-- [ ] `pnpm build` PASS
-- [ ] Zero references to `pinnamphuong` / `Maxell` / `PNP-` remaining in `src/`, `public/`, or configs
-- [ ] Desktop (1440px) & mobile (390px) screenshots verified against Option 1 mockup
-- [ ] Push clean commits to `hong.taxuan/giaminhcosmetics-fe` (`main`)
+![Primary Palette Reference — Option 2 Botanical Sage](./assets/giaminhcosmetics-option2-sage-clinical.jpg)
+![Editorial Structure Reference — Option 1 Luxury Layout](./assets/giaminhcosmetics-option1-luxury-ivory.jpg)
