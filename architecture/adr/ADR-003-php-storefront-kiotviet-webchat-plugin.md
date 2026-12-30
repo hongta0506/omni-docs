@@ -38,11 +38,14 @@ flowchart LR
 ### 3. Thanh toán SePay & Luồng đơn hàng (Giai đoạn hiện tại)
 - **SePay chạy chính tại PHP** (đã có sẵn VietQR động + webhook `POST /api/v1/payments/sepay/webhook` với API key, IP allowlist, `Cache::lock` + `lockForUpdate` idempotent, polling trạng thái trên `/dat-hang/trang-thai-thanh-toan/{code}`).
 - **Các phương thức thanh toán trên PHP:** `cod` (COD) và `bank_transfer` (VietQR/SePay).
-- **Đẩy đơn ngay sang `omni-core`:**
-  1. Khách đặt trên `/dat-hang` PHP (bao gồm khách đi từ Webchat qua `onAddToCart`) → PHP lưu đơn DB local + dispatch Laravel Queue Job **ngay lập tức** đẩy đơn sang `omni-core` (idempotent theo `order_code`, kèm `tenant_id`, `project_id`, `omni_visitor_id`, `omni_conversation_id`).
-  2. Khi SePay webhook xác nhận `paid`, PHP đẩy tiếp event `payment_status = paid` sang `omni-core`.
-  3. `omni-core` ghi nhận đơn CRM, đồng bộ/trừ kho KiotViet và tính P&L.
-  4. Khi Sale thay đổi trạng thái đơn trên CRM (`omni-core`), bắn webhook ngược về PHP để cập nhật `/tra-cuu-don-hang` và cộng điểm Loyalty khi `completed`.
+- **Đẩy đơn sang `omni-core` (lưu chính ở PHP):**
+  1. Toàn bộ quá trình tạo đơn, giữ giỏ, áp voucher/combo, sinh mã đơn `DH...`, tạo QR SePay, đối soát webhook thanh toán, tra cứu đơn và cộng điểm Loyalty đều xử lý trọn vẹn tại **PHP**.
+  2. **Thời điểm sync về `omni-core`:**
+     - Đơn **`bank_transfer` (SePay):** dispatch Laravel Queue Job sync về `omni-core` **ngay khi SePay xác nhận `paid`** (tránh đơn ảo/chưa thanh toán làm rác CRM, P&L và reserve nhầm kho KiotViet).
+     - Đơn **`cod`:** dispatch Laravel Queue Job sync về `omni-core` **ngay lúc khách đặt đơn** để CRM/KiotViet xử lý giao hàng và trừ kho.
+  3. Payload sync idempotent theo `order_code`, kèm `tenant_id`, `project_id`, `unit_price`, `discount_amount`, `voucher_code`, `final_total`, và `omni_visitor_id` / `omni_conversation_id` (nếu khách đi từ webchat).
+  4. `omni-core` ghi nhận đơn CRM, đồng bộ/trừ kho KiotViet và tính P&L.
+  5. Khi Sale thay đổi trạng thái đơn trên CRM (`omni-core`), bắn webhook ngược về PHP để cập nhật `/tra-cuu-don-hang` và cộng điểm Loyalty khi `completed`.
 
 > **Lưu ý kiến trúc giai đoạn sau:** Nếu mở rộng chốt đơn trực tiếp từ nhiều kênh (Webchat / Facebook / Zalo) chung 1 tài khoản SePay, có thể cân nhắc chuyển webhook SePay về `omni-core` làm cổng thanh toán trung tâm duy nhất (hoặc tách sub-account/prefix nội dung chuyển khoản riêng cho web PHP).
 
