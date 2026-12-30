@@ -13,12 +13,15 @@
 - **Concept Accent (Sốt Tắc Ớt):** Chili Red (`#8B1E1A`)
 - **Typography:** `Baloo 2` (display headings) + `Be Vietnam Pro` (body)
 
-## 2. SEO & GEO Architecture
-- Single-page SSR/SSG (`/` static prerendered for ultra-fast LCP).
-- Full OpenGraph, Twitter Card, canonical URL, Vietnamese `lang="vi"`.
-- JSON-LD: `Organization`, `Product` + `Offer`, `FAQPage`.
-- Machine-readable endpoints: `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`.
-- Expansion path: add `/san-pham/[slug]` and `/mon-ngon/[slug]` later if scaling long-tail SEO without refactoring.
+## 2. Routes & SEO / GEO Architecture (18/18 Static/SSG Pages)
+- `/` — Landing page (Hero, Trust strip, Products & Combos, Pairing guide, Brand story & label transparency, Wholesale banner, News preview, FAQ)
+- `/gio-hang` — Dedicated Cart page synced with Cart Drawer & Header (`localStorage` persistence)
+- `/thanh-toan` — Dedicated Checkout page (COD / VietQR)
+- `/ban-si-dai-ly` — Wholesale / Agent / CTV tiers & inquiry form
+- `/tin-tuc` & `/tin-tuc/[slug]` — News & Recipes SEO hub + Article detail with JSON-LD `Article`
+- `/[slug]` — Static trust/legal pages: `/gioi-thieu`, `/chinh-sach-giao-hang`, `/chinh-sach-doi-tra`, `/chinh-sach-bao-mat`, `/lien-he`
+- Machine-readable endpoints: `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`
+- JSON-LD: `Organization`, `Product` + `Offer`, `FAQPage`, `Article`
 
 ## 3. Integration Roadmap (Next)
 1. Confirm official SKU prices & replace preview product/label images with final photography.
