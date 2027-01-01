@@ -163,6 +163,35 @@ flowchart LR
 ---
 
 ## 5. An toàn & quy ước
-- **Zero secret leaks:** Telegram bot token, Grafana password, Sentry DSN chỉ lưu trong `.env` / secret manager.
+- **Zero secret leaks:** Telegram bot token, Grafana password, Sentry DSN, Cloudflare tunnel token chỉ lưu trong `.env` / secret manager.
 - **Không phá tài nguyên local:** đặt `mem_limit` (`loki: 256m`, `promtail: 128m`, `prometheus: 256m`, `grafana: 256m`) và retention ngắn (`72h`).
 - **Tài liệu duy nhất tại `omni-docs`** (push đồng bộ `origin` GitHub + `gitlab`).
+
+---
+
+## 6. Snapshot kiểm tra thực tế (2027-01-01)
+
+Kết quả audit trực tiếp trên **Local** và **VPS `251` (`posedius`)** trước khi triển khai Phase 1:
+
+### 6.1. Hiện trạng stack Monitoring / Logs
+- **Chưa chạy** container monitoring nào ở cả **local** lẫn **`251`** (`Loki`, `Promtail`, `Grafana`, `Prometheus`, `Alertmanager`, `Uptime Kuma`, `Sentry` = `0`).
+- **Có sẵn trong repo:** `omni-core-clean/docker-compose.yml` (`lines 187–223`) đã khai báo `omni-loki` (`grafana/loki:3.0.0`, `:3100`), `omni-promtail` (`grafana/promtail:3.0.0`), `omni-grafana` (`grafana/grafana:10.4.0`, `:3000`).
+- **Có sẵn endpoint `/metrics` trong `omni-growth`:** `api` (`cmd/api/wire_growth.go:136`) và `worker` (`cmd/worker/wire_workers.go:86`) đã expose `GET /metrics` (Prometheus).
+- **Có sẵn metrics cho `cloudflared`:** `cloudflared-standby.service` trên local đã bật `--metrics 127.0.0.1:20251` (Prometheus scrape được ngay).
+- **Structured JSON logs:** `omni-growth/pkg/logger/logger.go` xuất JSON chuẩn Loki (`trace_id`, `tenant_id`, `bounded_context`, `submodule`, `action_taken`, `execution_duration_ms`, `error_classification`).
+
+### 6.2. Ràng buộc hạ tầng đã phát hiện
+- **Port conflict local:** `0.0.0.0:3000` đang bị `next-server` chiếm → **Grafana bắt buộc map `127.0.0.1:3300:3000`**.
+- **Dung lượng đĩa local:** `/` còn `6.8G` (`89%`), `/mnt/data` còn `11G` (`93%`), `/var/lib/docker-mnt` còn `4.2G` (`85%`) — đủ kéo `loki + promtail + grafana` (~`820 MB`), cần giới hạn retention `72h`.
+- **Truy cập `105` (`10.40.96.3`):** HTTP `:8095` (Laya) và `:8096` (Embedding) thông qua SSH tunnel local (`172.24.0.1`), nhưng `ssh root@10.40.96.3` từ `251` trả `Permission denied (publickey)` → khi triển khai Phase 4 (Promtail / `node_exporter` trên `105`) cần dùng đúng user/SSH key quản trị `105`.
+- **Nginx trên `251`:** `/etc/nginx/sites-enabled/` có `new-frontend.posedius.vn` (rà thêm `/etc/nginx/conf.d/` khi bật tail log + SSL probe ở Phase 2/4).
+- **Local user systemd & cron bổ sung:** `cloudflared-standby.service` (`:20251/metrics`), `cloudflared-watchdog.service`, `dsh.service`, `antigravity-cli-daemon.service`, `football-dev.service` (`:3001`), crontab `*/5 * * * * /home/hongta/.dsh/logs/dsh-safety-net.sh`.
+- **NSQ DLQ thực tế đang tồn tại trên local (`:4151/stats`):** `meta.inbound.dlq`, `meta.outbound.dlq`, `social.crawler.dlq` — cần rule alert `depth > 0`.
+- **NSQ channels `growth.action_plan.approved`:** `omni-core-growth-action-plan` (của `omni-core`) và `omni-growth-kpi` (của `omni-growth-worker`) tách biệt hoàn toàn.
+
+### 6.3. Checklist hành động tiếp theo
+1. [ ] **Phase 1 (Local):** Dựng compose observability riêng (`Loki` + `Promtail` JSON + regex fallback + `Grafana` trên `127.0.0.1:3300:3000`, retention `72h`, `mem_limit` chặt) — không sửa `omni-core-clean/docker-compose.yml` khi có session khác đang làm.
+2. [ ] **Phase 2:** Thêm `Prometheus` + `Blackbox Exporter` (scrape `omni-core`, `omni-growth-api/worker`, `cloudflared :20251`, `nsqd :4151/stats` DLQ, probe `omni-goso`, `105:8095/8096`, `omni-optimizer:8097`, `growth.stonekitlabs.com`) + **Telegram Bot** cho 18 alert rules.
+3. [ ] **Phase 3:** Gắn **GlitchTip / Sentry** cho `omni-web-next`, `omni-growth/web`, `omni-storefront` + SQL data-quality checks.
+4. [ ] **Phase 4:** Deploy cross-node (`251` ↔ `105`), tail `nginx` + `journald` (`omni-webhook`, host `postgres`), dead-man ping cho `/root/mail-backup.sh` và chính `Grafana`.
+
