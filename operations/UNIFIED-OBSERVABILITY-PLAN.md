@@ -101,6 +101,20 @@ flowchart LR
 | **Cloudflare Tunnel & `ai-traffic-worker`** | External HTTPS probe (`growth.stonekitlabs.com`, `growth-api.stonekitlabs.com`, `workplace.stonekitlabs.com`) + CF Worker errors | `502`/`521`/`522`/`530`/`1010` |
 | **Host Disk / RAM / CPU** | `/`, `/mnt/data`, `/var/lib/docker-mnt` (local + `251` + `105`) | Đầy đĩa Docker, OOM kill container |
 
+### 2.6. Dịch vụ Host (Systemd), Nginx, Cron, Storefronts & Nghiệp vụ bổ sung
+*(Phát hiện thêm sau khi rà soát `251` systemd/crontab/ports và toàn bộ repos trong workspace)*
+
+| Thành phần | Nơi chạy | Tín hiệu bắt buộc | Lỗi đặc trưng cần bắt |
+|---|---|---|---|
+| **`nginx.service`** (reverse proxy `:80/:443`) | `251` | Access/error log (file tail qua Promtail) + **TLS cert expiry** | **`502`/`504` upstream**, SSL hết hạn `< 14 ngày`, reload fail |
+| **`omni-webhook.service`** (Staging CD Webhook) | `251` (systemd native) | `journald` / Promtail + `/healthz` | Crash, webhook GitHub/GitLab fail → deploy tự động dừng im lặng |
+| **Host `postgres` (`:5432`)** | `251` (native systemd) | `postgres_exporter` / connection & WAL disk | Khác với Docker PG — down, cạn connection, backup lỗi |
+| **Cron backup** (`/root/mail-backup.sh` `30 3 * * *`) | `251` | File log / exit code → dead-man ping (`Healthchecks.io`) | Backup fail hoặc dừng chạy im lặng nhiều ngày |
+| **Tenant Storefronts & vệ tinh** (`PinNamPhuong`: `pnp-app`, `pnp-queue`, `pnp-nginx`, `pnp-mysql`; `alopin-fe`, `giaminhcosmetics-fe`, `nhachamda-fe`, `landing-page`) | Local / prod | HTTP probe `200`, `pnp-queue` backlog/failed jobs, `pnp-mysql` health | Web sập, queue Laravel kẹt/fail job, lỗi thanh toán/đơn hàng |
+| **Business critical flows** (`internal/finance` bank-alert email → payment, `internal/deal` orders, `internal/aiagent` AI reply) | `omni-core` | LogQL/metrics theo bounded context (`finance`, `deal`, `aiagent`) | Bank-alert email ngừng đọc, order/webhook thanh toán lỗi, AI reply timeout/skip hàng loạt |
+| **Dev/Tooling** (`cloudflared`, `rem-graph-mcp.service`, SSH tunnel `105`) | Local | Process/port check (`:8111`, `:8095`, `:8096`) | Rớt tunnel → `growth.stonekitlabs.com` trả `502/530` hoặc mất Laya/Embedding |
+| **Server `105` container/host** | `10.40.96.3` | Node exporter + Docker state + Promtail đẩy về trung tâm | CPU saturation (ONNX), OOM, disk đầy |
+
 ---
 
 ## 3. Bộ Alert Rules chuẩn (bắn Telegram theo mức độ)
@@ -121,6 +135,10 @@ flowchart LR
 | **P1** | `NSQBacklogHigh` | Channel depth `> 500` hoặc tăng liên tục `15m` | Tất cả NSQ channels |
 | **P1** | `DataQualityAnomaly` | `growth_kb_chunks WHERE embedding IS NULL` tăng hoặc `audit_crawled_pages = 0` khi `completed` | `omni-growth` |
 | **P2** | `DiskAlmostFull` | `/`, `/mnt/data`, `/var/lib/docker-mnt` `> 88%` | Local / `251` / `105` |
+| **P1** | `TLSCertExpiringSoon` | `probe_ssl_earliest_cert_expiry - time() < 14*86400` | Mọi domain `nginx` / Cloudflare |
+| **P1** | `BackupOrCronMissed` | `/root/mail-backup.sh` không ping thành công trong `26h` | `251` cron backup |
+| **P1** | `SystemdUnitDown` | `nginx`, `omni-webhook`, `postgresql` không active | `251` host services |
+| **P1** | `StorefrontQueueFailed` | `pnp-queue` failed jobs `> 0` hoặc `pnp-app` HTTP `!= 200` | `PinNamPhuong` & các storefront |
 
 ---
 
