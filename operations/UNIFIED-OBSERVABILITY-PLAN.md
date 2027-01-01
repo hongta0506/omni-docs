@@ -1,110 +1,150 @@
-# Unified Observability & Alerting Plan (Omni Platform)
+# Unified Observability & Alerting Plan (Omni Platform — Full Inventory)
 
-Kế hoạch hợp nhất hệ thống giám sát (Logs + Metrics + Uptime + Alerting) cho toàn bộ hệ sinh thái **Omni** (`omni-core-clean`, `omni-growth`, `omni-goso`, `omni-web-next`, `omni-storefront`, server `105` AI Plane, NSQ, Postgres, Cloudflare Tunnel).
+Kế hoạch hợp nhất hệ thống giám sát (**Logs + Metrics + Uptime + Channel/DLQ Health + Frontend Errors + External Dead-man + Alerting**) cho **toàn bộ** hệ sinh thái Omni trên cả **Local**, **VPS `251`**, **AI Plane `105`** và **Cloudflare Edge**.
 
-> Mở rộng từ thiết kế log cơ bản tại [OBSERVABILITY-LOGS-GRAFANA.md](../architecture/OBSERVABILITY-LOGS-GRAFANA.md) vốn chỉ mới có `Loki + Promtail + Grafana` cho `omni-core` và **chưa** có Metrics, Uptime probe hay Alerting.
+> Mở rộng từ [OBSERVABILITY-LOGS-GRAFANA.md](../architecture/OBSERVABILITY-LOGS-GRAFANA.md). Tài liệu này là **SSOT** để dựng stack monitoring & alert rules không bỏ sót bất kỳ service hay kênh nào.
 
 ---
 
-## 1. Kiến trúc tổng thể (1 stack, 3 trụ cột)
+## 1. Kiến trúc 4 lớp (Không bỏ sót điểm mù)
 
 ```mermaid
 flowchart LR
-  subgraph Workloads["Workloads (Local / VPC 251 + 105)"]
-    CORE["omni-core (:8080/metrics)"]
-    GOSO["omni-goso"]
-    GW["meta / line gateways"]
-    GAPI["omni-growth-api (:8098/metrics)"]
-    GWRK["omni-growth-worker (:8081/metrics)"]
-    GOPT["omni-optimizer (:8097/healthz)"]
-    GWEB["omni-growth-web (:3240)"]
-    LAYA["105 Laya ONNX (:8095/healthz)"]
-    EMB["105 Embedding (:8096/healthz)"]
-    NSQ["NSQ (:4151/stats)"]
-    PG["Postgres / pgvector"]
+  subgraph L1["Lớp 1: Backend & Infra Containers"]
+    CORE["omni-core / omni-core-staging"]
+    GOSO["omni-goso (502 / upstream check)"]
+    GW["meta / fb-daemon / line / mailserver"]
+    CAMO["camoufox-worker (browser/AIO/seeding)"]
+    GROWTH["omni-growth (api/web/worker/optimizer)"]
+    AI105["105: Laya ONNX (:8095) & Embedding (:8096)"]
+    INFRA["NSQ + DLQ / Redis / Postgres / pgvector"]
+    CF["Cloudflare Tunnel & ai-traffic-worker"]
   end
 
-  subgraph Collect["Thu thập"]
-    PROMTAIL["Promtail (docker.sock JSON)"]
-    PROM["Prometheus (scrape /metrics)"]
-    BB["Blackbox Exporter (HTTP probe)"]
+  subgraph L2["Lớp 2: Thu thập & Probes"]
+    PROMTAIL["Promtail (JSON + regex fallback)"]
+    PROM["Prometheus (metrics + NSQ + PG)"]
+    BB["Blackbox Exporter (HTTP/TLS/502 probe)"]
+    DLQ["NSQ DLQ & Channel Silence Watcher"]
   end
 
-  subgraph Store["Lưu trữ & Hiển thị"]
-    LOKI["Loki (:3100, retention 14d)"]
-    GRAF["Grafana (:3300 local / nội bộ)"]
+  subgraph L3["Lớp 3: Frontend & External"]
+    FE["GlitchTip / Sentry (web-next, growth/web, storefront)"]
+    DM["External Dead-man Ping (Healthchecks.io / UptimeRobot)"]
   end
 
-  subgraph Alert["Cảnh báo"]
-    GA["Grafana Alerting / Alertmanager"]
-    TG["Telegram Bot Ops Channel"]
+  subgraph L4["Lớp 4: Lưu trữ & Cảnh báo"]
+    LOKI["Loki (:3100)"]
+    GRAF["Grafana (:3300 local / VPN prod)"]
+    TG["Telegram Ops Channel (P0 / P1 / P2)"]
   end
 
-  Workloads -->|"stdout JSON"| PROMTAIL --> LOKI --> GRAF
-  CORE & GAPI & GWRK & GOPT & NSQ --> PROM --> GRAF
-  GWEB & LAYA & EMB & CORE & GAPI --> BB --> PROM
-  LOKI --> GA
-  PROM --> GA
-  GA --> TG
+  L1 -->|"stdout/stderr"| PROMTAIL --> LOKI --> GRAF
+  CORE & GOSO & GROWTH & INFRA --> PROM --> GRAF
+  CORE & GOSO & GW & CAMO & GROWTH & AI105 & CF --> BB --> PROM
+  INFRA --> DLQ --> PROM
+  FE --> TG
+  LOKI --> GRAF
+  PROM --> GRAF
+  GRAF -->|"Alert Rules"| TG
+  GRAF -.->|"heartbeat 1m"| DM -.->|"nếu monitoring chết"| TG
 ```
 
-**Vì sao không tách lẻ nhiều tool?**
-- `Grafana` là màn hình **duy nhất** (xem cả LogQL từ Loki lẫn PromQL từ Prometheus và quản lý Alert Rules bắn Telegram).
-- **Không** chạy trùng với `next-server:3000`: bind Grafana ở **`127.0.0.1:3300:3000`** trên local (trên production `251` bind qua VPN/Tailscale hoặc Cloudflare Access, không public trực tiếp).
-
 ---
 
-## 2. Phạm vi giám sát theo từng lớp
+## 2. Danh mục kiểm kê toàn bộ thành phần cần monitor
 
-| Lớp | Thành phần | Tín hiệu thu thập | Nguồn |
+### 2.1. Core Backend & Microservices
+| Service | Nơi chạy | Tín hiệu bắt buộc | Lỗi đặc trưng cần bắt |
 |---|---|---|---|
-| **Logs tập trung** | Toàn bộ container `omni-*` và `compose-*` | JSON `level`, `msg`, `bounded_context`, `submodule`, `action_taken`, `execution_duration_ms`, `error_classification` | `Promtail` đọc `/var/run/docker.sock` → `Loki` |
-| **Metrics ứng dụng** | `omni-core`, `omni-growth-api`, `omni-growth-worker` | Request rate, error rate (5xx), latency p95/p99, Go heap/goroutines | `Prometheus` scrape `GET /metrics` |
-| **Uptime / Readiness** | `growth.stonekitlabs.com`, `growth-api.stonekitlabs.com`, `omni-optimizer:8097`, `105:8095` (Laya), `105:8096` (Embedding), `omni-core:8080` | HTTP status 200, TLS/Tunnel sống, probe latency | `Blackbox Exporter` → `Prometheus` |
-| **Queue / DB** | `omni-nsqd`, `omni-postgres`, `compose-postgres-1` | NSQ depth/requeue/timeout; PG connections, disk usage, pgvector query health | NSQ `/stats`, Postgres exporter / healthcheck |
-| **Business / AI Pipeline** | `omni-growth` Auto-Audit & `omni-core` AI reply | `AUDIT_RUN_FAILED`, `AUDIT_RAG_EMBED_FAILED`, `AUDIT_ACTION_PLAN_OPTIMIZE_FAILED`, circuit breaker open, LLM 429/5xx | LogQL alert rules trên `Loki` |
+| `omni-core` / `omni-core-staging` | Local + `251` | `/healthz`, `/metrics`, JSON logs | 5xx, panic, DB pool cạn, gọi GoSo/AI/gateway trả `502`/`504`/timeout, AI reply không chạy |
+| **`omni-goso`** | Local + `251` | `/healthz`, `/metrics` (hoặc reverse-proxy probe), logs | **502 Bad Gateway**, upstream timeout khi `omni-core` gọi sang GoSo, lỗi DB init/schema, 401/403/5xx từ LLM/provider bên trong GoSo |
+| `omni-web` / `omni-web-staging` (`omni-web-next`) | Local + `251` | HTTP `200`, SSR error logs, **GlitchTip/Sentry** | Next.js SSR 500, API proxy 502, hydration/JS runtime errors, CORS |
+| `omni-storefront-staging` | `251` | HTTP `200`, SSR logs, **GlitchTip/Sentry** | Checkout/catalog lỗi, 5xx, chậm tải trang |
+| `omni-gitlab-runner` | `251` | Container state, logs | Runner offline / kẹt CI job |
 
----
-
-## 3. Bộ Alert Rules chuẩn (bắn Telegram)
-
-| Mức | Rule | Điều kiện kích hoạt | Ý nghĩa |
+### 2.2. Omni Growth & GEO OS (`omni-growth`)
+| Service | Nơi chạy | Tín hiệu bắt buộc | Lỗi đặc trưng cần bắt |
 |---|---|---|---|
-| **P0 (Critical)** | `ServiceDown` | `probe_success == 0` trong `1m` | `api`, `web`, `omni-optimizer`, `laya`, `embed` hoặc `omni-core` sập |
-| **P0 (Critical)** | `AuditPipelineFailing` | `>= 3` log `AUDIT_RUN_FAILED` trong `10m` | Auto-Audit đang lỗi liên tiếp |
-| **P1 (Warning)** | `CircuitBreakerOpen` | Log chứa `circuit breaker open` (`>= 1` trong `5m`) | Upstream (Laya/LLM/Embedding) mất kết nối hoặc 401/5xx |
-| **P1 (Warning)** | `RAGOrOptimizerDegraded` | `AUDIT_RAG_EMBED_FAILED` hoặc `AUDIT_ACTION_PLAN_OPTIMIZE_FAILED` trong `10m` | Audit vẫn hoàn tất nhưng mất enrichment RAG/OR |
-| **P1 (Warning)** | `High5xxRate` | Tỷ lệ HTTP 5xx `> 5%` trong `5m` | Lỗi backend tăng đột biến |
-| **P1 (Warning)** | `NSQBacklogHigh` | Channel depth `> 500` hoặc tăng liên tục `15m` | Worker kẹt / consumer chết |
-| **P2 (Info/Cap)** | `DiskAlmostFull` | `/`, `/mnt/data` hoặc `/var/lib/docker-mnt` `> 88%` | Sắp đầy đĩa (nguy cơ PG/Docker crash) |
+| `omni-growth-api` (`compose-api-1`) | Local (sau lên VPC) | `/healthz`, `/readyz`, `/metrics`, JSON logs | `AUDIT_RUN_FAILED`, `AUDIT_RAG_EMBED_FAILED`, `AUDIT_ACTION_PLAN_OPTIMIZE_FAILED`, circuit breaker open, 5xx |
+| `omni-growth-worker` (`compose-worker-1`) | Local (sau lên VPC) | `:8081/healthz`, `:8081/metrics`, logs | Mất kết nối `nsqd`, topic consumer lỗi, retry/DLQ tăng |
+| `omni-growth-web` (`compose-web-1`) | Local (sau lên VPC) | HTTP `200` qua `growth.stonekitlabs.com`, **GlitchTip/Sentry** | SSR/client 500, Cloudflare `1010`/`502`/`521`, API timeout |
+| `omni-optimizer` (OR-Tools CP-SAT) | Local (sau lên VPC) | `:8097/healthz`, `solve_time_ms`, logs | `INFEASIBLE` bất thường, `DEGRADED_FALLBACK`, timeout, OOM (`mem_limit 1024m`) |
+| `compose-postgres-1` (`omni_growth_db` + pgvector) | Local (sau lên VPC) | `pg_isready`, connections, disk, SQL check | Đầy đĩa, `growth_kb_chunks WHERE embedding IS NULL` bất thường, query lỗi |
+
+### 2.3. Gateways & Toàn bộ kênh Omni
+| Kênh / Service | Nơi chạy | NSQ Topics / DLQ | Lỗi đặc trưng cần bắt |
+|---|---|---|---|
+| **Meta / Messenger / IG** (`omni-meta-gateway`) | Local + `251` | `meta.inbound.events`, `meta.outbound.messages`, `meta.sync.tasks`, **`meta.inbound.dlq`**, **`meta.outbound.dlq`** | Token hết hạn (`OAuthException 190`), webhook đứt, rate limit, DLQ `> 0` |
+| **Facebook Automation** (`omni-fb-gateway-daemon`) | `251` | `facebook.sync.tasks`, `social.publish.jobs`, `social.seeding.tasks` | Cookie/session die, checkpoint, publish fail liên tiếp |
+| **Line** (`omni-line-gateway` / `line-gateway`) | Local + `251` | `line.sync.tasks` | Channel token lỗi, webhook `401`/`5xx`, sync treo |
+| **Zalo** | Qua `omni-core` / worker | `zalo.outbound.messages`, `zalo.phonesync.ingest`, `zalo.sync.tasks` | Mất session, outbound fail, sync ngừng chạy |
+| **WhatsApp** | Qua `omni-core` / worker | `whatsapp.history.sync`, `whatsapp.outbound.messages`, `whatsapp.sync.tasks` | Mất kết nối/disconnect, outbound fail |
+| **Telegram** | Qua `omni-core` / worker | `telegram.outbound.messages`, `telegram.sync.tasks` | Bot token/403 blocked/429 flood |
+| **Email** (`mailserver` / `webmail` + IMAP/SMTP) | `251` | `email.inbound.events`, `email.outbound.messages` | IMAP/SMTP auth fail, bounce tăng, bank-alert email parser lỗi |
+| **Autoreply / Conversation** | Qua `omni-core` | `autoreply.outbound.messages`, `conversation.sync.buffer`, `channel.receipt.events` | AI reply bật nhưng outbound fail / kẹt buffer |
+
+### 2.4. Crawler, Browser Automation & AI Plane
+| Service | Nơi chạy | Tín hiệu bắt buộc | Lỗi đặc trưng cần bắt |
+|---|---|---|---|
+| **`camoufox-worker`** | `omni-core-clean/services/camoufox-worker` (khi deploy) | Container state, `/healthz`, `social.crawler.tasks`, **`social.crawler.dlq`**, logs | Crash Chromium/Camoufox, OOM/zombie tabs, proxy/IP block, captcha gate, `social.crawler.dlq > 0` |
+| **Laya ONNX** (`system-one-laya`) | `105:8095` | `:8095/healthz`, latency, HTTP 401/5xx | Down, circuit breaker open, `SYSTEM_ONE_SECRET` sai (`401`), CPU quá tải |
+| **Embedding Service** (`MiniLM-L12-v2`, 512d) | `105:8096` | `:8096/healthz`, latency, HTTP 5xx | Down, timeout, sai dimension (`!= 512`) |
+| **LLM Provider** (`darkapi.dev` / Router9) | External API | HTTP status (`401/402/429/5xx`), latency, empty/invalid JSON | Hết quota/key lỗi, timeout, trả JSON sai schema |
+| **KB / RAG Workers** | Qua `omni-core` | `kb.catalog.sync`, `kb.ingest.jobs` | Ingest lỗi, catalog sync dừng, embedding thiếu |
+
+### 2.5. Hạ tầng dữ liệu, Queue & Edge
+| Thành phần | Tín hiệu bắt buộc | Lỗi đặc trưng cần bắt |
+|---|---|---|
+| `omni-nsqd` + `omni-nsqlookupd` | `:4151/stats` (depth, requeue, timeout, in_flight, DLQ) | Consumer disconnect, backlog tăng, DLQ `> 0` |
+| `omni-postgres` / `omni-redis` | Healthcheck, connections, memory, disk | Down, OOM Redis, pool saturation, disk `> 88%` |
+| **Cloudflare Tunnel & `ai-traffic-worker`** | External HTTPS probe (`growth.stonekitlabs.com`, `growth-api.stonekitlabs.com`, `workplace.stonekitlabs.com`) + CF Worker errors | `502`/`521`/`522`/`530`/`1010` |
+| **Host Disk / RAM / CPU** | `/`, `/mnt/data`, `/var/lib/docker-mnt` (local + `251` + `105`) | Đầy đĩa Docker, OOM kill container |
 
 ---
 
-## 4. Lộ trình triển khai 3 giai đoạn
+## 3. Bộ Alert Rules chuẩn (bắn Telegram theo mức độ)
 
-### Phase 1 — Local Stack (tái sử dụng `omni-core-clean/deploy/observability/`)
-- Bật **`loki` + `promtail` + `grafana`** (Grafana map `127.0.0.1:3300:3000` để tránh đụng `next-server:3000`).
-- Dự trù dung lượng: ~`820 MB` image (`/var/lib/docker-mnt` hiện còn `~4.2G` trống → còn dư `~3.4G`).
-- Giới hạn retention Loki: `72h` trên local để không phình đĩa.
-- Xác nhận LogQL đọc được cả `{service="omni-core"}` lẫn `{container="compose-api-1"}` (`action_taken="AUDIT_RAG_EMBEDDED"`, `AUDIT_ACTION_PLAN_OPTIMIZED`).
+| Mức | Rule | Điều kiện | Kênh/Scope |
+|---|---|---|---|
+| **P0** | `ServiceDown` | `probe_success == 0` trong `1m` | `omni-core`, `omni-goso`, `omni-meta-gateway`, `line-gateway`, `omni-fb-gateway-daemon`, `camoufox-worker`, `growth-api`, `growth-web`, `omni-optimizer`, `laya`, `embed` |
+| **P0** | `GoSo502OrUpstreamError` | `omni-core` gọi `omni-goso` trả `502`/`503`/`504` hoặc timeout (`>= 3` lần / `5m`) | `omni-core` ↔ `omni-goso` |
+| **P0** | `NSQDLQNonEmpty` | `meta.inbound.dlq`, `meta.outbound.dlq`, hoặc `social.crawler.dlq` depth `> 0` | Meta / Camoufox / Crawler |
+| **P0** | `AuditPipelineFailing` | `AUDIT_RUN_FAILED >= 3` trong `10m` | `omni-growth` |
+| **P0** | `MonitoringDeadMan` | External ping ngừng nhận trong `3m` | Chính stack monitoring / host |
+| **P1** | `CircuitBreakerOpen` | Log `circuit breaker open` `>= 1` trong `5m` | Laya / LLM / Embedding / OR |
+| **P1** | `ChannelTokenOrAuthError` | Log `OAuthException 190`, `401 unauthorized`, `checkpoint`, `auth rejected` | Meta / FB / Line / Zalo / WhatsApp / Telegram / Email / Laya / darkapi |
+| **P1** | `ChannelSilence` | Kênh đang bật có `0` inbound/outbound hoặc `outbound_failed >= 3` trong khung giờ hoạt động | Toàn bộ kênh Omni |
+| **P1** | `CamoufoxFailureSpike` | Crash/OOM/timeout/captcha `>= 3` lần / `15m` | `camoufox-worker` |
+| **P1** | `RAGOrOptimizerDegraded` | `AUDIT_RAG_EMBED_FAILED` hoặc `AUDIT_ACTION_PLAN_OPTIMIZE_FAILED` trong `10m` | `omni-growth` |
+| **P1** | `High5xxRate` | HTTP 5xx `> 5%` trong `5m` | Tất cả HTTP APIs |
+| **P1** | `NSQBacklogHigh` | Channel depth `> 500` hoặc tăng liên tục `15m` | Tất cả NSQ channels |
+| **P1** | `DataQualityAnomaly` | `growth_kb_chunks WHERE embedding IS NULL` tăng hoặc `audit_crawled_pages = 0` khi `completed` | `omni-growth` |
+| **P2** | `DiskAlmostFull` | `/`, `/mnt/data`, `/var/lib/docker-mnt` `> 88%` | Local / `251` / `105` |
 
-### Phase 2 — Metrics + Uptime + Telegram Alerting
-- Thêm `prometheus` + `blackbox-exporter` vào compose observability (dùng chung 1 file `deploy/observability/docker-compose.yml` có thể chạy độc lập với `omni-core` và `omni-growth`).
-- Tạo provision sẵn:
-  - Datasources: `Loki` + `Prometheus`.
-  - Dashboards: `Omni Overview (All Services)`, `Omni Growth Auto-Audit & AI Plane`, `NSQ & Postgres Health`.
-  - Contact point: **Telegram Bot** (token/chat_id đọc từ `.env`, **không** commit vào git).
-  - Bật 7 Alert Rules ở mục 3.
+---
 
-### Phase 3 — Production (`251` + `105` / K3s)
-- Deploy stack monitoring tập trung (khuyến nghị đặt trên `105` hoặc node ops riêng để `251` chết vẫn bắn được cảnh báo).
-- Mở Promtail trên cả `251` và `105` đẩy về Loki trung tâm qua VPC `10.40.96.x`.
-- Đặt retention Loki `14–30` ngày, Prometheus `15` ngày, backup dashboard provisioning trong Git.
-- Không expose Grafana/Loki/Prometheus ra internet công khai (chỉ qua VPN/Tailscale hoặc Cloudflare Access).
+## 4. Lộ trình triển khai 4 giai đoạn
+
+1. **Phase 1 — Local Logs (`Loki + Promtail + Grafana`):**
+   - Compose tách riêng tại `deploy/observability/` (không đụng `omni-core-clean/docker-compose.yml` khi có session khác sửa).
+   - Grafana map **`127.0.0.1:3300:3000`** (tránh trùng `next-server:3000`).
+   - Promtail parse **JSON (`level`, `msg`, `bounded_context`, `action_taken`, `error_classification`) + regex fallback (`ERROR|FATAL|panic|Exception|502 Bad Gateway|OAuthException|circuit breaker open`)** để bắt cả container không ghi JSON (`postgres`, `nginx`, `next`, `camoufox`).
+   - Retention Loki trên local: `72h`.
+2. **Phase 2 — Metrics + Probes + DLQ + Telegram Alerting:**
+   - Thêm `Prometheus` + `Blackbox Exporter` + exporter/script nhẹ scrape `omni-nsqd /stats` (bao gồm cả **3 DLQ**) và probe `/healthz` cho `omni-core`, `omni-goso`, gateways, `camoufox-worker`, `growth`, `105:8095`, `105:8096`.
+   - Cấu hình `Grafana Alerting` → Telegram Bot với đủ bảng rule mục 3.
+3. **Phase 3 — Frontend Errors & Data Quality:**
+   - Gắn **GlitchTip / Sentry** cho `omni-web-next`, `omni-growth/web`, `omni-storefront`.
+   - Thêm SQL check định kỳ cho RAG embedding thiếu / audit rỗng / AI reply không gửi.
+4. **Phase 4 — Production Cross-Node (`251` ↔ `105`):**
+   - Đặt Monitoring trung tâm trên **`105`** (hoặc ops node riêng) để theo dõi **`251`**, và `Promtail` trên cả hai máy đẩy về qua VPC `10.40.96.x`.
+   - Gắn 1 external dead-man ping (Healthchecks.io / UptimeRobot free) canh chính Grafana.
+   - Không public trực tiếp Grafana/Loki/Prometheus ra internet (chỉ VPN/Tailscale hoặc Cloudflare Access).
 
 ---
 
 ## 5. An toàn & quy ước
-- **Zero secret leaks:** Telegram bot token, Grafana admin password, Bearer tokens chỉ nằm trong `.env` / secret manager.
-- **Tách biệt repo:** tài liệu kiến trúc & runbook observability của toàn hệ thống Omni lưu duy nhất tại `omni-docs` (`origin` GitHub + `gitlab`).
-- **Tài nguyên tối thiểu trên local:** luôn giới hạn `mem_limit` (`loki: 256m`, `promtail: 128m`, `prometheus: 256m`, `grafana: 256m`) và `retention` ngắn.
+- **Zero secret leaks:** Telegram bot token, Grafana password, Sentry DSN chỉ lưu trong `.env` / secret manager.
+- **Không phá tài nguyên local:** đặt `mem_limit` (`loki: 256m`, `promtail: 128m`, `prometheus: 256m`, `grafana: 256m`) và retention ngắn (`72h`).
+- **Tài liệu duy nhất tại `omni-docs`** (push đồng bộ `origin` GitHub + `gitlab`).
