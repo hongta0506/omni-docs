@@ -108,6 +108,8 @@ flowchart TD
 
 ## 4. Liên Kết Nhanh
 - Kiến trúc GitLab Polyrepo Federated Microservices: [`ADR-004-gitlab-polyrepo-federated-microservices.md`](./adr/ADR-004-gitlab-polyrepo-federated-microservices.md)
+- Contract Catalog (NSQ & Internal Sync APIs): [`OMNI-CONTRACTS-CATALOG.md`](./OMNI-CONTRACTS-CATALOG.md)
+- JWT, Entitlement & Service Auth Spec: [`JWT-ENTITLEMENT-AND-SERVICE-AUTH-SPEC.md`](./JWT-ENTITLEMENT-AND-SERVICE-AUTH-SPEC.md)
 - Roadmap & Status Matrix: [`OMNI-GROWTH-STATUS-MATRIX.md`](./OMNI-GROWTH-STATUS-MATRIX.md)
 - Master Blueprint Go DDD: [`MASTER-ARCHITECTURE-BLUEPRINT.md`](./MASTER-ARCHITECTURE-BLUEPRINT.md)
 - Project KPI & P&L Spec: [`PROJECT-KPI-PNL-SPEC.md`](./PROJECT-KPI-PNL-SPEC.md)
