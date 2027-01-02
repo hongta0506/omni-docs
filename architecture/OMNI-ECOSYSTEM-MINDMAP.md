@@ -42,10 +42,11 @@ flowchart LR
 
   %% Branch 4: AI & Compute Plane
   ROOT --> AI["AI & Compute Plane"]
-  AI --> GOSO["omni-goso\n(LLM Router / Agent Runtime)"]
+  AI --> GOSO["omni-goso\n(LLM Router / Agent Runtime - S2)"]
+  AI --> ROUTER9["router9 (:20128)\n(LLM Proxy / upstream API)"]
   AI --> LAYA["Laya ONNX (:8095)\n(System One 2 Cổng)"]
   AI --> EMB["Embedding ONNX (:8096)"]
-  AI --> OPT["OR-Tools Optimizer (:8097)"]
+  AI --> OPT["omni-optimizer (:8097)\n(OR-Tools CP-SAT/LP)"]
   AI --> LLM["Upstream LLM API\n(darkapi.dev / glm-5.3-flash)"]
 
   %% Branch 5: Data & Messaging
@@ -106,6 +107,7 @@ flowchart TD
 ---
 
 ## 4. Liên Kết Nhanh
+- Kiến trúc GitLab Polyrepo Federated Microservices: [`ADR-004-gitlab-polyrepo-federated-microservices.md`](./adr/ADR-004-gitlab-polyrepo-federated-microservices.md)
 - Roadmap & Status Matrix: [`OMNI-GROWTH-STATUS-MATRIX.md`](./OMNI-GROWTH-STATUS-MATRIX.md)
 - Master Blueprint Go DDD: [`MASTER-ARCHITECTURE-BLUEPRINT.md`](./MASTER-ARCHITECTURE-BLUEPRINT.md)
 - Project KPI & P&L Spec: [`PROJECT-KPI-PNL-SPEC.md`](./PROJECT-KPI-PNL-SPEC.md)
