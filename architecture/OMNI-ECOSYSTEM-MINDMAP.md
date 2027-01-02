@@ -103,7 +103,7 @@ flowchart TD
 | **Google GSC / GA4 OAuth** | `omni-growth` | `BLOCKED` | Chờ 4 env vars của `geolytis.com` (Issue `#27`) |
 | **Storefronts & Brand Repos** | `omni-storefront`, `alopin-fe`, `giaminhcosmetics-fe`, `nhachamda-fe`, `PinNamPhuong` | `ACTIVE` | Multi-project scoping & riêng từng repo |
 | **Docs SSOT** | `omni-docs` | `ACTIVE` | Consolidation còn lại ở Issue `#25` |
-| **Foundation Repos** | `omni-contracts`, `omni-pkg` | `BOOTSTRAPPED` | GitLab private repos (`hong.taxuan/omni-contracts` `7842672`, `hong.taxuan/omni-pkg` `v0.1.0`, `go test` PASS) |
+| **Foundation Repos** | `omni-contracts`, `omni-pkg`, `omni-service-template` | `BOOTSTRAPPED` | GitLab private repos: `omni-contracts` (`7842672`), `omni-pkg` (`v0.1.0`), `omni-service-template` (Go DDD + K3s, `go test` & 3 builds PASS) |
 
 ---
 
