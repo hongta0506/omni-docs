@@ -1,8 +1,11 @@
 # Omni Contracts Catalog (NSQ Events & Internal Sync APIs)
 
 > **Single Source of Truth (`omni-docs`).** Updated: `2027-01-02`.
-> Tài liệu nền để tách repo **`omni-contracts`** theo [`ADR-004`](./adr/ADR-004-gitlab-polyrepo-federated-microservices.md).
-> **Lưu ý hiện trạng:** hiện tại chưa có repo `omni-contracts`; các struct & tên topic đang được mirror ở `omni-core-clean/internal/marketing/application/growthbridge/` và `omni-growth/internal/*`. Mọi thay đổi schema từ nay phải cập nhật tài liệu này trước.
+> Repo nền đã khởi tạo trên GitLab theo [`ADR-004`](./adr/ADR-004-gitlab-polyrepo-federated-microservices.md):
+> - **`omni-contracts`:** `https://gitlab.com/hong.taxuan/omni-contracts` (8 NSQ JSON Schemas, 21 proto files, `openapi/internal-sync.yaml`, `buf.yaml`)
+> - **`omni-pkg`:** `https://gitlab.com/hong.taxuan/omni-pkg` (`v0.1.0` — `auth`, `errors`, `logger`, `migrate`, `outbox`, `pagination`, `resilience`, `uid`)
+>
+> **Bước tiếp theo:** chuyển `omni-core-clean` và `omni-growth` sang import trực tiếp `omni-pkg` / generated code từ `omni-contracts` theo từng PR nhỏ (không cắt ngang các service đang chạy).
 
 ---
 
