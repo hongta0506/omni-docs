@@ -97,7 +97,7 @@ flowchart TD
 | Trụ cột | Repo / Service | Trạng thái | Ghi chú / Tài liệu liên quan |
 |---|---|---|---|
 | **CRM Core & Multi-Project** | `omni-core-clean` | `LIVE` | `main` `71a2346b`, `000229` (94 FK indexes → 0 missing), healthcheck added |
-| **Growth & GEO Engine** | `omni-growth` | `LIVE (Local)` | `main` `d656a29`, Slices 1–5 done, 5 SERP engines, `0` unindexed FKs |
+| **Growth & GEO Engine** | `omni-growth` | `LIVE (Local)` | `omni-pkg v0.1.0` migrated (89 files, `pkg/` duplicate removed), Slices 1–5 done, 5 SERP engines, `0` unindexed FKs |
 | **Growth Readiness Bridge** | `omni-core-clean` ↔ `omni-growth` | `LOCAL OK / PROD PENDING` | PR `#2785`/`#2786` merged; cần redeploy `.251` + set `OMNI_CORE_SERVICE_TOKEN` |
 | **K3s Release Packaging** | `omni-growth/deploy/k8s` | `READY` | Xem [`K3S-RELEASE-RUNBOOK.md`](../operations/K3S-RELEASE-RUNBOOK.md) |
 | **Google GSC / GA4 OAuth** | `omni-growth` | `BLOCKED` | Chờ 4 env vars của `geolytis.com` (Issue `#27`) |

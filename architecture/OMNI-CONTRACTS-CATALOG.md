@@ -5,7 +5,7 @@
 > - **`omni-contracts`:** `https://gitlab.com/hong.taxuan/omni-contracts` (8 NSQ JSON Schemas, 21 proto files, `openapi/internal-sync.yaml`, `buf.yaml`)
 > - **`omni-pkg`:** `https://gitlab.com/hong.taxuan/omni-pkg` (`v0.1.0` — `auth`, `errors`, `logger`, `migrate`, `outbox`, `pagination`, `resilience`, `uid`)
 >
-> **Bước tiếp theo:** chuyển `omni-core-clean` và `omni-growth` sang import trực tiếp `omni-pkg` / generated code từ `omni-contracts` theo từng PR nhỏ (không cắt ngang các service đang chạy).
+> **Bước tiếp theo:** `omni-growth` đã chuyển xong sang `gitlab.com/hong.taxuan/omni-pkg v0.1.0` (đã xóa `omni-growth/pkg/` duplicate, toàn bộ test + 3 binary PASS). Còn lại: chuyển `omni-core-clean` (khi hết batch PR đang mở) và generate/verify struct từ `omni-contracts`.
 
 ---
 
